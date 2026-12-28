@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rebuilding a 550-triangle soldier</title>
+<meta name="claude:search" content="An illustrated, interactive walkthrough of rebuilding the trooper from Gunman Chronicles (2000) for Unreal Engine 5 by directing AI agents. Scrub through eleven stages, see which agent held which tool, compare mistakes before and after, and read a real prompt taken apart.">
+<meta name="description" content="How one person with no modeling experience rebuilt a character from Gunman Chronicles (2000) for Unreal Engine 5 by directing AI agents: the stages, the mistakes and the prompts.">
+<meta property="og:title" content="Rebuilding a 550-triangle soldier">
+<meta property="og:description" content="The stages, the mistakes and the prompts behind an AI-directed game character.">
+<meta property="og:image" content="https://dylanisom1-lgtm.github.io/Lessons-Learned/gunman-trooper/img/share.jpg">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="hero" id="stages" aria-label="Stages of the build">
+  <div class="scene" aria-hidden="true"></div>
+  <div class="hero-in">
+    <header>
+      <a class="home" href="../">Lessons learned</a>
+      <h1>Rebuilding a 550&#8209;triangle soldier</h1>
+      <p>One person with no modeling experience, directing AI agents to remake a trooper from <cite>Gunman Chronicles</cite> (2000) for Unreal Engine 5. Drag through the build.</p>
+    </header>
+    <div class="figure" id="figure"></div>
+    <div class="stage" id="stage" aria-live="polite">
+      <h2></h2>
+      <p class="did"></p>
+      <h3>Why it’s its own stage</h3>
+      <p class="why"></p>
+    </div>
+    <div class="scrub">
+      <button type="button" id="prev" aria-label="Previous stage"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+      <div class="track">
+        <input type="range" id="range" min="0" step="1" value="0" aria-label="Build stage">
+        <ol id="ticks"></ol>
+      </div>
+      <button type="button" id="next" aria-label="Next stage"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="wool" id="team">
+  <div class="wrap">
+    <h2>Three agents, two programs, one rule</h2>
+    <div class="cols">
+      <p>The rule: only one agent uses a program at a time. Blender and Unreal are separate programs, so two agents could work side by side without ever touching each other’s files.</p>
+      <p>Splitting off the head was the director’s idea, and it paid off most. The face went through four tries while the uniform kept moving, and neither agent had to hold the other’s job in memory.</p>
+    </div>
+    <ul class="people">
+      <li><b>Director</b> A person. Sets the goal, looks at every result, decides.</li>
+      <li><b>Reviewer</b> Claude. Measures results against the design, writes the next prompt.</li>
+      <li class="k blender"><b>Blender agent</b> Uniform, gear and hair.</li>
+      <li class="k head"><b>Head agent</b> Face, skin and face rig.</li>
+      <li class="k level"><b>Level agent</b> Test scenes and light.</li>
+    </ul>
+    <div class="lanes" id="lanes" tabindex="0" role="group" aria-label="Which agent used which program, in order"></div>
+    <div class="job" id="job" aria-live="polite"></div>
+    <p class="fine">Reads left to right in the order things happened. Widths show rounds of review, not hours. All three agents are GPT&#8209;6.3 Astra, run through Codex and connected to Blender and Unreal.</p>
+  </div>
+</section>
+
+<section class="paper" id="tests">
+  <div class="wrap">
+    <h2>Test small, then build big</h2>
+    <p class="lead">Every large stage was cut into smaller ones that ended with “stop and show me.” The first piece was always the cheapest one that could prove the idea wrong.</p>
+    <div class="tests" id="tests-list"></div>
+  </div>
+</section>
+
+<section class="sheet" id="problems">
+  <div class="wrap">
+    <h2>What went wrong</h2>
+    <p class="lead">Quite often, an agent had done exactly what it was told, and the instructions were the problem.</p>
+
+    <article class="case">
+      <div class="faces" id="faces"></div>
+      <div class="told">
+        <h3>The face took four tries</h3>
+        <p>Words like “hooked” and “hooded” went in, and a cartoon came out, then a sleepy man. The director called out the eyes, brow, beard and complexion on the second try.</p>
+        <p>Pushing points around had run out of road, so the next prompt threw that head away and blended MetaHuman’s own preset faces.</p>
+        <p class="lesson">Know when to stop correcting and start again a different way.</p>
+      </div>
+    </article>
+
+    <article class="case flip">
+      <div class="ba" data-a="dark_a" data-b="dark_b" data-la="Before" data-lb="After" data-ratio="1" data-alt="The leather backpack from behind"></div>
+      <div class="told">
+        <h3>He arrived in Unreal almost black</h3>
+        <p>In Blender the leather looked fine. In Unreal, the gloves were about a tenth as bright. Two mistakes had been covering for each other: leather painted too dark, and a white studio background bouncing light onto it.</p>
+        <p>The test scene had its own flaw, with too little light from behind. It had been approved from the front only.</p>
+        <p class="lesson">Look at it in the final engine early, and from every side.</p>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="ba" data-a="cloth_a" data-b="cloth_b" data-la="Before" data-lb="After" data-ratio="1.25" data-alt="The uniform jacket and trousers"></div>
+      <div class="told">
+        <h3>“There appears to be no wear on the cloth itself”</h3>
+        <p>The first wear pass scuffed the leather and chipped the steel, but only faded the wool evenly. The director spotted it at a glance.</p>
+        <p>The next prompt named places where cloth really wears, such as fold tops, seams, cuffs and under the straps, and asked for a view from three meters to prove it showed.</p>
+        <p class="lesson">Judge detail at the distance people will see it from.</p>
+      </div>
+    </article>
+
+    <article class="case wide">
+      <div class="pair"><figure><img src="img/cap_a.webp" alt="Cap with a checkerboard that breaks along jagged lines" loading="lazy"><figcaption>Before: jagged cuts through open cloth</figcaption></figure><figure><img src="img/cap_b.webp" alt="Cap with an even checkerboard cut only at the seams" loading="lazy"><figcaption>After: cuts only at sewn seams</figcaption></figure></div>
+      <div><h3>Something was off about the hat</h3><p class="lesson">A hunch from someone new is worth checking. Beginners notice what looks wrong, not what is usually fine.</p></div>
+      <div class="words"><p>The director approved the checkerboard except for one hunch about the cap. The squares were the right size, but an automatic tool had cut the layout wherever it liked. Woven cloth would have looked torn there.</p><p>The sleeves had the same cuts. The earlier prompt had only asked for hidden seams on the boots.</p></div>
+    </article>
+
+    <article class="case wide">
+      <div class="pair"><figure><img src="img/waist_a.webp" alt="Waist computer broken into pieces while crouching" loading="lazy"><figcaption>Before: crouching, in pieces</figcaption></figure><figure><img src="img/waist_b.webp" alt="Waist computer in one piece while crouching" loading="lazy"><figcaption>After: crouching, in one piece</figcaption></figure></div>
+      <div><h3>His belt computer fell apart when he crouched</h3><p class="lesson">If you missed it once by eye, make it a measurement.</p></div>
+      <div class="words"><p>Standing still, it was perfect. In a crouch, its parts followed the stretching leather instead of staying rigid. It had been broken in an earlier picture too, and the reviewer missed it.</p><p>The fix came with a test: 28 rigid assemblies, each checked in every pose, none allowed to shift more than a tenth of a millimeter.</p></div>
+    </article>
+
+    <article class="case wide">
+      <div class="pair"><figure><img src="img/town_concept.webp" alt="Concept art of a desert town with tanks" loading="lazy"><figcaption>The concept art</figcaption></figure><figure><img src="img/town_block.webp" alt="Gray block version of the same town with matching light" loading="lazy"><figcaption>The test level, once it was allowed to be built</figcaption></figure></div>
+      <div><h3>An agent that did nothing, correctly</h3><p class="lesson">Write down when to stop, then thank the agent that does.</p></div>
+      <div class="words"><p>The level agent stopped almost at once. Levels with those names already existed, and its prompt said not to overwrite them. It stopped again when the project’s old rendering settings ruled out the lighting we had asked for, and offered three options.</p><p>Both stops looked like failures and saved real work.</p></div>
+    </article>
+
+    <h3 class="also">Smaller slips</h3>
+    <ul class="slips">
+      <li><b>A wrong height.</b> Early prompts said 190 cm. He is 182.27 cm, and the test mannequin had to be resized.</li>
+      <li><b>A torn collar.</b> It split when he looked down, and the report did not mention it.</li>
+      <li><b>Rusty gloves.</b> “Keep the orange wear” while brightening the leather made the wear brighter too. Being fixed now.</li>
+      <li><b>Cream-colored steel.</b> The knee guards read as leather in warm light. Also being fixed.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="leather" id="prompt">
+  <div class="wrap">
+    <h2>Anatomy of a prompt</h2>
+    <p class="lead">These are lines from the real message that fixed the dark leather. Pick a part to see what it’s doing there.</p>
+    <div class="anatomy">
+      <div class="parts" id="parts" role="tablist" aria-label="Parts of the prompt"></div>
+      <div class="page" id="page"></div>
+    </div>
+    <p class="links"><a href="https://github.com/dylanisom1-lgtm/Lessons-Learned/blob/main/gunman-trooper/prompts/trooper_prompts.md">Read every prompt</a> <a href="https://github.com/dylanisom1-lgtm/Lessons-Learned/blob/main/gunman-trooper/prompts/AGENTS.md">Read the agents’ standing rules</a></p>
+  </div>
+</section>
+
+<section class="wool" id="next">
+  <div class="wrap">
+    <h2>What we’d do differently</h2>
+    <p class="lead">These are the reviewer’s suggestions so far, and none has been tried yet. If you’ve built characters for games, we’d like to hear yours.</p>
+    <ul class="ideas" id="ideas"></ul>
+    <p class="links"><a class="btn" id="suggest" href="https://github.com/dylanisom1-lgtm/Lessons-Learned/issues/new?title=Trooper%20workflow%20idea%3A%20">Suggest an improvement</a></p>
+  </div>
+</section>
+
+<footer class="paper">
+  <div class="wrap foot">
+    <div>
+      <h2>Where he stands</h2>
+      <dl>
+        <div><dt>Done</dt><dd>Shotgun, uniform, gear, face and test levels</dd></div>
+        <div><dt>Now</dt><dd>Attaching the head, fixing the gloves and steel</dd></div>
+        <div><dt>Next</dt><dd>Rigging, his original walk, and lighter versions for distance</dd></div>
+      </dl>
+      <p>Last updated <span id="updated"></span>. This page grows as he does.</p>
+    </div>
+    <p class="fine">A fan project, not affiliated with the makers of <cite>Gunman Chronicles</cite>. The original character belongs to its owners. The modeling, textures and design sheet were made by AI agents, and his head is built on Epic’s MetaHuman.</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

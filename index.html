@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lessons learned</title>
+<meta name="description" content="A record of learning new things by making them: what was built, what went wrong and what to do differently.">
+<meta property="og:title" content="Lessons learned">
+<meta property="og:description" content="A record of learning new things by making them.">
+<meta property="og:image" content="https://dylanisom1-lgtm.github.io/Lessons-Learned/gunman-trooper/img/share.jpg">
+<link rel="icon" href="gunman-trooper/img/icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Zilla Slab";font-weight:600;src:url(gunman-trooper/fonts/zilla-slab-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Zilla Slab";font-weight:700;src:url(gunman-trooper/fonts/zilla-slab-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:400;src:url(gunman-trooper/fonts/barlow-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:600;src:url(gunman-trooper/fonts/barlow-latin-600-normal.woff2) format("woff2");font-display:swap}
+:root{--sheet:#dadadb;--wool:#39383c;--ink:#242327;--gold:#dba62f;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--wool);color:#efeeea;font:17px/1.55 Barlow,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Zilla Slab",Rockwell,Georgia,serif;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.wrap{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,48px)}
+.top{padding-block:clamp(40px,7vh,76px)}
+h1{font-size:clamp(44px,7vw,88px)}
+.top p{font-size:20px;max-width:52ch;margin-top:16px}
+.entry{background:var(--sheet);color:var(--ink);padding-block:clamp(28px,4vw,52px) clamp(56px,7vw,96px)}
+.line{display:flex;justify-content:center;text-decoration:none}
+.line img{display:block;width:25%;margin-inline:-2.5%;aspect-ratio:11/15;object-fit:contain;mix-blend-mode:darken}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(28px,5vw,72px);margin-top:36px}
+h2{font-size:clamp(32px,4vw,46px)}
+.about p{margin-top:16px;max-width:52ch}
+.go{display:inline-block;margin-top:26px;padding:13px 24px;background:var(--gold);color:var(--ink);font-weight:600;text-decoration:none}
+.go:hover{background:#ecbb4c}
+h3{font-size:23px}
+ul{margin:12px 0 0;padding:0;list-style:none}
+li{padding:11px 0;border-top:1px solid #a9a9ac}
+.foot{padding-block:44px;font-size:15.5px}
+.foot a{color:inherit;text-underline-offset:4px}
+body{overflow-x:clip}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.line{margin-inline:-16px}.line img{width:42%;margin-inline:-4%}.line img:nth-child(3),.line img:nth-child(2){display:none}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <h1>Lessons learned</h1>
+  <p>A record of learning new things by making them: what got built, what went wrong, and what to do differently next time.</p>
+</header>
+<main id="entries"></main>
+<footer class="wrap foot"><a href="https://github.com/dylanisom1-lgtm/Lessons-Learned">See the files on GitHub</a></footer>
+<script src="entries.js"></script>
+<script>
+document.getElementById('entries').innerHTML = ENTRIES.map(e => `
+<article class="entry"><div class="wrap">
+  <a class="line" href="${e.folder}/" aria-label="${e.title}">${e.pictures.map((p, i) => `<img src="${e.folder}/img/${p}.webp" alt="${i ? '' : e.alt}">`).join('')}</a>
+  <div class="about">
+    <div><h2>${e.title}</h2><p>${e.about}</p><p>${e.status}</p><a class="go" href="${e.folder}/">Open the walkthrough</a></div>
+    <div><h3>What it’s taught so far</h3><ul>${e.lessons.map(l => `<li>${l}</li>`).join('')}</ul></div>
+  </div>
+</div></article>`).join('');
+</script>
+</body>
+</html>
