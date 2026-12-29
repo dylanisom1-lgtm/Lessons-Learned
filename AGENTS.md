@@ -26,7 +26,7 @@ Files in an entry's `prompts/` folder are published examples from past projects.
 3. Fill in everything in `[CAPITALS]`, in `index.html`, `README.md` and `entry.json`. Replace all four pictures in `img/`.
 4. Run `node tools/site.mjs check` and fix what it lists. It also refreshes the `?v=` stamps in your page, so commit what it changes.
 5. Run `node tools/site.mjs look <folder>` and open the screenshots in `.screenshots/`. Look at the front page as well as your entry, at both sizes. The checker can't tell whether something looks right. You have to.
-6. When the person says it's ready to be seen, run `node tools/site.mjs publish <folder>`. That takes it out of draft and sets its date.
+6. When the person says it's ready to be seen, run `node tools/site.mjs publish <folder>`. That takes it out of draft and sets its date. If they want it dated earlier, add the day at the end, such as `2026-12-25`. The page then shows the day without a time.
 7. Open a pull request and stop. The person decides when it goes live. Don't merge it, and don't push to `main`, unless they've told you to.
 
 ## Updating an entry
@@ -47,7 +47,7 @@ The front page and timeline are built from each entry's `entry.json`.
 | `draft` | `true` hides it from the front page. Leave the line out once it's public |
 | `title` | Up to 45 characters. Says what was made, not "My project" |
 | `short` | Up to 26 characters, for the timeline |
-| `posted`, `updated` | Set by the tool. Don't type them by hand |
+| `posted`, `updated` | Set by the tool. Don't type them by hand, and never guess a time |
 | `about` | Up to 170 characters: what it is and what a reader gets from it |
 | `status` | `In progress`, `Finished` or `Paused` |
 | `then`, `now` | Two pictures from `img/`, before and after, without `.webp`. Same camera and size if possible |
