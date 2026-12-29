@@ -11,17 +11,16 @@ bar.innerHTML = STAGES.map((s, i) => {
 }).join('');
 
 // ---- Pictures share one frame, so switching never jumps ----
-const all = [...RUNS.filter(r => r.img).map(r => ({ k: r.img, c: 'aligned' })), ...STAGES.filter(s => s.img).map(s => ({ k: s.img, c: 'photo' }))];
-pics.innerHTML = all.map(p => `<img data-k="${p.k}" class="${p.c}" alt="" ${p.k === 'r0' ? '' : 'loading="lazy"'} src="${pic(p.k)}">`).join('') + `<img src="${pic('r0')}" class="aligned over" alt="">`;
+pics.innerHTML = RUNS.filter(r => r.img).map(r => `<img data-k="${r.img}" class="aligned" alt="" ${r.img === 'r0' ? '' : 'loading="lazy"'} src="${pic(r.img)}">`).join('') + '<img data-k="tank" class="icon" alt="" src="img/tank.svg">' + `<img src="${pic('r0')}" class="aligned over" alt="">`;
 
 let at = -1;
 const over = on => { const g = $('#ghost'); pics.classList.toggle('ghosted', on); if (g) { g.setAttribute('aria-pressed', on); g.textContent = on ? 'Take the 2000 tank off' : 'Lay the 2000 tank over it'; } };
 const showRun = (s, r) => {
-  const k = r ? r.img : s.img, alt = r ? r.img === 'r0' ? 'The original tank from 2000, with its camouflage painted on' : `The tank: ${r.name}` : s.alt;
+  const k = r ? r.img : 'tank', alt = r ? r.img === 'r0' ? 'The original tank from 2000, with its camouflage painted on' : `The tank: ${r.name}` : 'A plain icon of a tank';
   pics.querySelectorAll('[data-k]').forEach(e => { const on = e.dataset.k === k; e.classList.toggle('on', on); e.alt = on ? alt : ''; });
   $('#blank').hidden = !!k;
   $('#run-t').textContent = r ? 'On the tank' + (r.name.match(/, round \d/)?.[0] || '') : 'The tank isn’t here yet';
-  $('#run-d').textContent = r ? r.did : s.from;
+  $('#run-d').textContent = r ? r.did : 'A picture will go here when it is.';
   $('#run-n').textContent = r ? r.next : ''; $('#run-n').hidden = !r;
   picks.querySelectorAll('[data-r]').forEach(b => b.setAttribute('aria-pressed', RUNS[b.dataset.r] === r));
   const g = $('#ghost'); if (g) g.hidden = !r?.aligned;

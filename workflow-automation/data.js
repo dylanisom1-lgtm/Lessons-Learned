@@ -28,7 +28,7 @@ const RUNS = [
 ];
 
 // The seven stages, in the order the director has to follow. "state" is where the tank is: done, now or later.
-// Stages the tank hasn't reached borrow a picture of the trooper at the same point.
+// Stages with no rounds in RUNS show the plain tank icon. Add the rounds and pictures there when the tank arrives.
 const STAGES = [
   { id: 'brief', name: 'Brief', state: 'done', title: 'Decide what to build before anyone builds it',
     why: 'An agent measures the original, lists every part and what moves, and finds where the references disagree. Nothing gets modeled yet.',
@@ -54,23 +54,17 @@ const STAGES = [
     why: 'Color, shine and wear, saved as picture files called textures that Unreal can read. Clean first, then the dirt and scratches.',
     who: 'The Blender agent.',
     look: 'Does bare steel still read as metal in warm light? Is the wear where things really rub?',
-    skip: 'Paint the dirt first and it hides wrong colors underneath.',
-    img: 'ex_materials', alt: 'The trooper’s uniform, brand new on the left and worn on the right',
-    from: 'The trooper’s uniform showed why clean comes first. Three mistakes appeared at once, and under dust they would have been blamed on the dust.' },
+    skip: 'Paint the dirt first and it hides wrong colors underneath. When the trooper’s cloth was shown clean, three mistakes appeared at once.' },
   { id: 'unreal', name: 'Unreal', state: 'later', title: 'See it where players will see it',
     why: 'The finished files go into the game engine. Materials are put back together there and checked in the game’s own light.',
     who: 'The Unreal agent.',
     look: 'Is it as bright as it was in Blender? Is it lit from all four sides, not only the front?',
-    skip: 'It looks right in Blender and wrong in the game, and nobody finds out until the end.',
-    img: 'ex_unreal', alt: 'The trooper’s leather pack in Unreal, almost black on the left and corrected on the right',
-    from: 'The trooper arrived in Unreal almost black. His gloves were about a tenth as bright as they had been in Blender.' },
+    skip: 'It looks right in Blender and wrong in the game. The trooper arrived in Unreal almost black.' },
   { id: 'final', name: 'Final', state: 'later', title: 'Put it beside the original and be honest',
     why: 'Old and new, side by side, at the same size and from the same camera. Then the director writes down what it learned for the next model.',
     who: 'The director and a person do the judging.',
     look: 'Would someone who played the original recognize it at once? Which flaws are being accepted on purpose?',
-    skip: 'Small faults get waved through one at a time, and the next model repeats them.',
-    img: 'ex_final', alt: 'The trooper from 2000 on the left and the rebuilt one on the right',
-    from: 'The trooper beside his original. He isn’t finished either, but this is the comparison that decides it.' },
+    skip: 'Small faults get waved through one at a time, and the next model repeats them.' },
 ];
 
 // What the gate script checks before it starts an agent, in order, and why the check exists.
