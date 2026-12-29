@@ -1,0 +1,80 @@
+/* This entry's own look: the pale sand, rust and dark timber of the level it studies.
+   Everything else comes from ../shared/base.css. */
+:root{--back:#cfc3b2;--accent:#c06a2c;--deep:#33291f;--deep-ink:#f1e9dd}
+
+/* The two 3D viewers */
+.stage{position:relative;background:var(--back)}
+.stage canvas,.stage .poster{position:absolute;inset:0;width:100%;height:100%}
+.stage .poster{object-fit:contain}
+/* Drafting paper behind the model, fading out before the edge so it never looks like a box */
+.stage::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#33291f1f 0 1px,#0000 1px 36px),repeating-linear-gradient(#33291f1f 0 1px,#0000 1px 36px);background-position:center;-webkit-mask:radial-gradient(closest-side,#000 45%,#0000);mask:radial-gradient(closest-side,#000 45%,#0000)}
+.stage .under{pointer-events:none}
+.tip{position:absolute;left:50%;bottom:2.5%;transform:translateX(-50%);background:var(--deep);color:var(--deep-ink);padding:4px 13px;font-size:15px;pointer-events:none;visibility:hidden}
+.ready .tip{visibility:visible}
+.played .tip{visibility:hidden}
+.stage canvas{opacity:0;cursor:grab;touch-action:pan-y}
+.stage canvas.held{cursor:grabbing}
+.ready .stage canvas{opacity:1}
+.ready .poster{visibility:hidden}
+.tools{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;visibility:hidden}
+.ready .tools{visibility:visible}
+.tools>div{display:flex}
+.tools button{padding:9px 15px;background:none;border:2px solid var(--ink);margin-left:-2px;font-weight:600;min-width:44px}
+.tools button:first-child{margin-left:0}
+.tools button:hover{background:#0001}
+.tools button[aria-pressed=true]{background:var(--ink);color:#fff}
+.how{font-size:15px;margin-top:10px}
+.solo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:clamp(28px,5vw,72px)}
+.solo{grid-template-rows:1fr auto;row-gap:0}
+.solo .stage{aspect-ratio:1/1.05;grid-column:2;grid-row:1/3}
+.solo>div:first-child{align-self:end}
+.solo .hold{align-self:start}
+.solo h2+p{margin-top:20px}
+.solo p{max-width:52ch}
+.wide .stage{aspect-ratio:16/9;margin-top:26px}
+.wide .tools{margin-top:6px}
+
+/* The ambush: a clock to drag, and a numbered pin over each trapdoor */
+.clock{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:14px}
+.clock[hidden],.pin[hidden]{display:none}
+.clock label{font-weight:600}
+.clock input{flex:1 1 220px;height:30px;accent-color:var(--accent);margin:0}
+.clock output{font-variant-numeric:tabular-nums;min-width:56px}
+.clock button{padding:9px 15px;background:var(--ink);color:#fff;border:0;font-weight:600;min-width:208px}
+.pin{position:absolute;transform:translate(-50%,-100%);background:var(--paper);border:2px solid var(--ink);padding:2px 9px;font-weight:600;font-size:15px;line-height:1.35;pointer-events:none;white-space:nowrap}
+.pin.up{background:var(--ink);color:#fff}
+
+/* Before and after: drag the divider. The labels sit at the top so they never cover a logo in the corner */
+.compare{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(0,1fr);gap:24px clamp(24px,3vw,44px);align-items:end;margin-top:36px}
+.wipe{--x:50%;position:relative;aspect-ratio:4/3;overflow:clip;touch-action:pan-y;cursor:ew-resize;user-select:none}
+.wipe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.wipe .top{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.wipe i{position:absolute;top:0;bottom:0;left:var(--x);width:5px;margin-left:-2.5px;background:var(--accent);pointer-events:none}
+.wipe i::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px;background:var(--deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Cpath d='m17 14-9 9 9 9m12-18 9 9-9 9' fill='none' stroke='%23f1e9dd' stroke-width='4'/%3E%3C/svg%3E") center/contain}
+.wipe input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;touch-action:pan-y}
+.wipe:has(:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
+.wipe span{position:absolute;top:0;background:var(--deep);color:var(--deep-ink);padding:5px 12px;font-size:15px;pointer-events:none}
+.wipe .la{left:0}.wipe .lb{right:0}
+.wipe.least .la,.wipe.most .lb{visibility:hidden}
+.scenes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.scenes button{padding:0 0 6px;background:none;border:0;border-bottom:4px solid #0000;text-align:left;font-size:15px}
+.scenes img{margin-bottom:6px}
+.scenes button:not([aria-pressed=true]):hover{border-color:#0004}
+.scenes [aria-pressed=true]{border-color:var(--accent);font-weight:600}
+
+.pair figcaption{max-width:46ch}
+.big{margin-top:36px}
+.slips{margin-top:clamp(52px,7vw,92px)}
+.points a{font-weight:600}
+
+@media(max-width:860px){
+  .compare{grid-template-columns:minmax(0,1fr)}
+  .scenes{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .solo{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:18px}
+  .solo .stage{grid-column:1;grid-row:2}
+  .wide .stage{aspect-ratio:1/1}
+}
+@media(max-width:520px){
+  .big{grid-template-columns:1fr}
+  .tools button{padding-inline:12px}
+}
