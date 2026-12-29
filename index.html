@@ -137,9 +137,11 @@ get('entries.txt', 'text')
 
 const start = entries => {
 const $ = s => document.querySelector(s), SHOWN = 4;
-const day = (d, o) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', timeZone: 'America/Detroit', ...o }).format(new Date(d));
-const clock = d => new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Detroit' }).format(new Date(d));
-const past = [...entries].sort((a, b) => new Date(a.posted) - new Date(b.posted)), last = past.length - 1;
+// A date with no time counts as midday, so it stays on the right day and sorts sensibly
+const when = d => new Date(d.length > 10 ? d : d + 'T12:00:00-05:00');
+const day = (d, o) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', timeZone: 'America/Detroit', ...o }).format(when(d));
+const clock = d => d.length > 10 ? ', ' + new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Detroit' }).format(when(d)) : '';
+const past = [...entries].sort((a, b) => when(a.posted) - when(b.posted)), last = past.length - 1;
 const list = $('#entries'), bar = $('.history'), slide = $('#slide'), track = $('#track'), knob = $('#mark');
 const smooth = matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth';
 let at = last, quiet = 0;
@@ -154,7 +156,7 @@ const card = e => `
 <article class="entry${e.wide ? ' wide' : ''}" id="${e.folder}" style="--b:${e.back};--z:${past.indexOf(e) + 1}">
   <a class="shot" href="${e.folder}/" tabindex="-1"><img src="${e.folder}/img/${e.then}.webp" alt="${e.alt[0]}"><img src="${e.folder}/img/${e.now}.webp" alt="${e.alt[1]}"></a>
   <div>
-    <p class="dates"><b>Posted <time datetime="${e.posted}">${day(e.posted, { year: 'numeric' })}, ${clock(e.posted)}</time></b><br>${e.status}, updated ${day(e.updated + 'T12:00:00-05:00')}</p>
+    <p class="dates"><b>Posted <time datetime="${e.posted}">${day(e.posted, { year: 'numeric' })}${clock(e.posted)}</time></b><br>${e.status}, updated ${day(e.updated)}</p>
     <h2><a href="${e.folder}/">${e.title}</a></h2>
     <p class="what">${e.about}</p>
     <a class="go" href="${e.folder}/">Open the walkthrough</a>

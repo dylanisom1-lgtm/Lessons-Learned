@@ -4,7 +4,7 @@
 //   node tools/site.mjs new <folder> "<Title>"   start an entry from the template, as a hidden draft
 //   node tools/site.mjs check                    check the whole site, and say what to fix
 //   node tools/site.mjs look [folder]            open the pages at computer and phone size, and take screenshots
-//   node tools/site.mjs publish <folder>         show a draft on the front page, dated now
+//   node tools/site.mjs publish <folder> [date]  show a draft on the front page, dated now or on the day given
 //   node tools/site.mjs updated <folder>         set an entry's "updated" date to today
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -81,8 +81,8 @@ function check() {
     need('title', LIMITS.title); need('short', LIMITS.short); need('about', LIMITS.about); need('status'); need('back');
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(e.folder)) fail(e.folder, 'folder names use small letters, numbers and dashes only');
     if (e.status && !STATUSES.includes(e.status)) fail(who, `status must be one of: ${STATUSES.join(', ')}`);
-    if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d[+-]\d\d:\d\d$/.test(e.posted || '') || isNaN(Date.parse(e.posted))) fail(who, '"posted" must look like 2026-12-28T11:11:00-05:00');
-    else if (Date.parse(e.posted) > Date.now() + 36e5) fail(who, '"posted" is in the future');
+    if (!/^\d{4}-\d\d-\d\d(T\d\d:\d\d:\d\d[+-]\d\d:\d\d)?$/.test(e.posted || '') || isNaN(Date.parse(e.posted))) fail(who, '"posted" must look like 2026-12-28T11:11:00-05:00, or 2026-12-28 if the time isn\'t known');
+    else if (e.posted.slice(0, 10) > today || Date.parse(e.posted) > Date.now() + 36e5) fail(who, '"posted" is in the future');
     if (!/^\d{4}-\d\d-\d\d$/.test(e.updated || '') || isNaN(Date.parse(e.updated))) fail(who, '"updated" must look like 2026-12-28');
     else if (e.updated > today) fail(who, '"updated" is in the future');
     else if (e.posted && e.updated < e.posted.slice(0, 10)) fail(who, '"updated" is before "posted"');
@@ -270,11 +270,12 @@ function start(folder, title) {
   writeFileSync(at('entries.txt'), [...new Set([...names(read('entries.txt')), folder])].sort().join('\n') + '\n');
   console.log(`Started ${folder}/ as a hidden draft. Fill in the [CAPITALS] in index.html, README.md and entry.json, and replace the pictures in ${folder}/img/.`);
 }
-function publish(folder) {
-  const { draft, ...e } = details(folder), t = now();
+function publish(folder, date) {
+  const { draft, ...e } = details(folder), t = now(), posted = date || t.time;
+  if (date && (!/^\d{4}-\d\d-\d\d$/.test(date) || isNaN(Date.parse(date)) || date > t.day)) stop(`"${date}" isn't a date up to today. Write it like 2026-12-28.`);
   if (!draft) stop(`"${folder}" is already on the front page.`);
-  save(folder, { ...e, posted: t.time, updated: t.day });
-  console.log(`"${folder}" will show on the front page, posted ${t.time}.`);
+  save(folder, { ...e, posted, updated: t.day });
+  console.log(`"${folder}" will show on the front page, posted ${posted}.`);
 }
 function updated(folder) {
   const t = now();
@@ -286,6 +287,6 @@ const [cmd, ...args] = process.argv.slice(2);
 if (cmd === 'new') start(...args);
 else if (cmd === 'check') check();
 else if (cmd === 'look') await look(args[0]);
-else if (cmd === 'publish') publish(args[0]);
+else if (cmd === 'publish') publish(...args);
 else if (cmd === 'updated') updated(args[0]);
 else console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 9).map(l => l.replace(/^\/\/ ?/, '')).join('\n'));

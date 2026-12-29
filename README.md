@@ -19,7 +19,7 @@ There is no build step. The helper needs [Node](https://nodejs.org) 20 or newer.
 node tools/site.mjs new <folder> "<Title>"   start an entry, as a hidden draft
 node tools/site.mjs check                    check everything, and say what to fix
 node tools/site.mjs look [folder]            open the pages at two sizes and take screenshots
-node tools/site.mjs publish <folder>         show a draft on the front page
+node tools/site.mjs publish <folder> [date]  show a draft on the front page, dated today or on the day given
 node tools/site.mjs updated <folder>         mark an entry as updated today
 ```
 
