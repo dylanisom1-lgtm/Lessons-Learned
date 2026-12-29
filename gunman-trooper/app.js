@@ -5,7 +5,7 @@ const $ = s => document.querySelector(s), pic = n => `img/${n}.webp`;
 const range = $('#range'), fig = $('#figure'), last = STAGES.length - 1;
 range.max = last;
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-fig.innerHTML = STAGES.map((s, i) => s.video ? `<video class="studio" src="img/${s.img}.mp4" poster="${pic(s.img)}" data-i="${i}" muted loop playsinline preload="none" ${still ? 'controls' : ''}></video>` : `<img ${s.scene ? 'class="town"' : s.studio ? 'class="studio"' : ''} src="${pic(s.img)}" data-i="${i}" alt="" ${i > 2 ? 'loading="eager" fetchpriority="low"' : ''}>`).join('');
+fig.innerHTML = STAGES.map((s, i) => s.video ? `<video src="img/${s.img}.mp4" poster="${pic(s.img)}" data-i="${i}" muted loop playsinline preload="none" ${still ? 'controls' : ''}></video>` : `<img src="${pic(s.img)}" data-i="${i}" alt="" ${i > 2 ? 'loading="eager" fetchpriority="low"' : ''}>`).join('');
 $('#ticks').innerHTML = STAGES.map((s, i) => `<li><button type="button" data-i="${i}" aria-label="${s.name}" tabindex="-1">${s.short}</button></li>`).join('');
 const show = i => {
   i = Math.max(0, Math.min(last, i));
@@ -18,8 +18,6 @@ const show = i => {
     e.classList.toggle('on', on);
     if (e.tagName === 'VIDEO') { e.setAttribute('aria-label', label); on && !still ? e.play().catch(() => {}) : e.pause(); } else e.alt = label;
   });
-  $('.hero').classList.toggle('studio-dark', !!s.studio); $('.hero').classList.toggle('studio-light', !!s.video);
-  $('.hero').classList.toggle('dark', !!s.scene);
   box.querySelector('h2').textContent = s.title;
   box.querySelector('.did').textContent = s.did;
   box.querySelector('.why').textContent = s.why;

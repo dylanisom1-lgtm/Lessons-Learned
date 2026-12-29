@@ -23,7 +23,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .leather{background:var(--leather);color:#f7ece2}
 
 /* Hero */
-.hero{position:relative;background:var(--sheet);transition:background-color .5s,color .5s;overflow:clip}
+.hero{position:relative;background:var(--sheet);overflow:clip}
 .hero-in{position:relative;max-width:1360px;min-height:100svh;margin:auto;padding:clamp(20px,3.4vh,40px) clamp(16px,4vw,48px) 22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:12px clamp(20px,3vw,48px)}
 .hero header{align-self:start;padding-top:2vh}
 h1{font-size:clamp(36px,4.3vw,62px)}
@@ -34,23 +34,16 @@ header p{margin-top:18px;max-width:36ch}
 .figure img,.figure video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:0;transition:opacity .28s}
 .figure .on{opacity:1}
 .figure video:not(.on){pointer-events:none}
-/* Studio pictures keep their own gray, so the page takes it on and the edges fade out */
-.figure .studio{width:auto;max-width:none;left:50%;right:auto;transform:translateX(-50%);-webkit-mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000),linear-gradient(#0000,#000 9%,#000 90%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000),linear-gradient(#0000,#000 9%,#000 90%,#0000);mask-composite:intersect}
-.hero.studio-dark{background:#6a6a6a;color:#fff}.hero.studio-light{background:#acacac}
-.studio-dark .scrub button:hover{background:#fff2}
+/* The walk is wider than the standing figures, so it is sized by height to keep him the same scale */
+.figure video{inset:auto auto 0 50%;width:auto;height:min(100cqh,136.4cqw);max-width:none;transform:translateX(-50%)}
 .stage{align-self:end;padding-bottom:5vh;max-width:40ch}
 .stage h2{font-size:34px}
 .stage h3{font:600 16px/1.4 Barlow,sans-serif;margin-top:18px}
 .stage .did{margin-top:12px}
-.scene{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .5s;background:linear-gradient(90deg,#21180fd9 12%,#21180f00 42%,#21180f00 58%,#21180fe6 74%)}
-/* The town shot is placed so his boots and cap land exactly where the other figures' do */
-.figure .town{inset:auto;top:-49.3cqh;left:calc(50cqw - 124.2cqh);width:210cqh;height:155.9cqh;max-width:none;-webkit-mask:linear-gradient(90deg,#000 80%,#0000 99%),linear-gradient(#000 90%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#000 80%,#0000 99%),linear-gradient(#000 90%,#0000);mask-composite:intersect}
 .hero header,.stage,.scrub{position:relative;z-index:2}
-.hero.dark{background:#33271e;color:#f6eadb}
-.hero.dark .scene{opacity:1}
 .scrub{grid-column:1/-1;display:grid;grid-template-columns:48px 1fr 48px;gap:10px;align-items:start}
 .scrub button{width:48px;height:48px;border:0;background:none;border-radius:50%;display:grid;place-items:center}
-.scrub button:hover{background:#0001}.dark .scrub button:hover{background:#fff2}
+.scrub button:hover{background:#0001}
 .scrub button:disabled{opacity:.3;cursor:default}
 .scrub svg{width:26px;fill:none;stroke:currentColor;stroke-width:2.6}
 #range{appearance:none;-webkit-appearance:none;width:100%;height:48px;margin:0;background:none;cursor:grab;display:block}
@@ -151,7 +144,6 @@ dt{font-weight:600}dd{margin:0}
   .hero header{grid-column:1/-1;padding:0}
   header p{max-width:60ch;margin-top:10px}
   .figure{height:min(64svh,620px)}
-  .scene{background:linear-gradient(#21180fe6 150px,#21180f00 320px),linear-gradient(90deg,#21180f00 45%,#21180fe6 62%)}
   .people{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tests,.slips{grid-template-columns:repeat(2,minmax(0,1fr))}
   .case,.case.wide,.anatomy,.cols,.foot{grid-template-columns:minmax(0,1fr)}
@@ -169,7 +161,6 @@ dt{font-weight:600}dd{margin:0}
   .scrub{order:2;grid-template-columns:44px 1fr 44px;gap:2px}
   .stage{order:3;padding:6px 0 20px;min-height:20em;max-width:none}
   .stage h2{font-size:29px}
-  .scene{background:linear-gradient(#21180fe6 190px,#21180f00 290px,#21180f00 60%,#21180fe6 72%)}
   .tests,.slips,.ideas,.pair{grid-template-columns:minmax(0,1fr)}
   .faces{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
