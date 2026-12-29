@@ -3,49 +3,120 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Building a tank by remote control</title>
-<meta name="description" content="How a Claude session directs AI agents that rebuild a game vehicle in Blender: how the workflow is put together, how to prepare for it, what it costs and where a person still matters.">
-<meta property="og:title" content="Building a tank by remote control">
-<meta property="og:description" content="An AI directs the AI agents. A person says yes or no.">
+<title>The director: one AI that runs the others</title>
+<meta name="description" content="How the director tool works: one AI writes the prompts, runs the agents and checks their work, stage by stage, while a person says yes or no. The example is a tank rebuilt from a game made in 2000.">
+<meta property="og:title" content="The director: one AI that runs the others">
+<meta property="og:description" content="How it works, stage by stage, with a tank as the example.">
 <meta property="og:image" content="https://dylanisom1-lgtm.github.io/Lessons-Learned/workflow-automation/img/share.jpg">
 <link rel="icon" href="../shared/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../shared/fonts.css?v=0ae567d9">
-<link rel="stylesheet" href="style.css?v=67bac170">
+<link rel="stylesheet" href="style.css?v=d284f588">
 </head>
 <body>
 
-<section class="hero" aria-label="The tank, round by round">
+<section class="hero" aria-label="The seven stages">
   <div class="wrap head">
-    <div><a class="home" href="../">Lessons learned</a><h1>Building a tank by remote control</h1></div>
-    <p>The trooper was built by copying messages back and forth between two AIs. For this tank, that job went to a director: a Claude session that writes the prompts, runs the agents and checks their work. A person still says yes or no.</p>
+    <div><a class="home" href="../">Lessons learned</a><h1>The director: one AI that runs the others</h1></div>
+    <p>Rebuilding a game model takes a lot of small jobs, and each one needs a prompt, a check and a decision. The director is a Claude session that does the prompts and the checking. You keep the decisions. Here’s how it works, with a tank from <cite>Gunman Chronicles</cite> (2000) as the example. Pick a stage to see what it’s for.</p>
   </div>
-  <div class="view" id="view">
-    <div class="pics" id="pics"></div>
-    <div class="blank" id="blank" hidden><p>No picture. The agent stopped to ask, and changed nothing.</p></div>
-    <button type="button" class="ghost" id="ghost" aria-pressed="false">Lay the 2000 tank over it</button>
+  <div class="belt" id="belt"><div class="stages" id="stages" role="tablist" aria-label="Stages, first to last"></div></div>
+  <div class="wrap panel" id="panel" role="tabpanel" tabindex="-1">
+    <div class="shown">
+      <div class="view"><div class="pics" id="pics"></div>
+        <div class="blank" id="blank" hidden><p>No picture. The agent stopped to ask, and changed nothing.</p></div></div>
+      <div class="tools" id="picks"></div>
+      <div class="tank" aria-live="polite"><h3 id="run-t"></h3><p id="run-d"></p><p id="run-n"></p></div>
+    </div>
+    <div class="told" aria-live="polite">
+      <h2 id="st-t"></h2>
+      <p id="st-why"></p>
+      <dl><div><dt>Who does it</dt><dd id="st-who"></dd></div><div><dt>What gets checked</dt><dd id="st-look"></dd></div><div><dt>If you skip it</dt><dd id="st-skip"></dd></div></dl>
+    </div>
   </div>
-  <div class="belt" id="belt" role="group" aria-label="Steps of the build"></div>
-  <div class="wrap told" id="told" aria-live="polite">
-    <div><h2></h2><p class="did"></p></div>
-    <div><h3>What happened next</h3><p class="next"></p></div>
-    <dl></dl>
-  </div>
-  <p class="wrap fine">Each link in the track is one minute of agent work, 109 in all. From saved design sheets to the last picture took 2 hours 25 minutes, including the checks and approvals in between.</p>
 </section>
 
 <section class="dark" id="how">
   <div class="wrap">
-    <h2>How it’s put together</h2>
+    <h2>Who does what</h2>
     <ol class="chain">
-      <li><b>A person</b><span>on a phone or any browser</span><p>Sets the goal, answers questions, approves each stage.</p></li>
-      <li><b>The director</b><span>Claude Code, on the home PC</span><p>Writes each prompt, opens every picture, decides what to send back.</p></li>
+      <li><b>You</b><span>on a phone or any browser</span><p>Set the goal, answer questions, approve each stage.</p></li>
+      <li><b>The director</b><span>Claude Code, on the home PC</span><p>Writes each prompt, opens every picture, decides what to send back. It never models anything itself.</p></li>
       <li class="gate"><b>The gate</b><span>one small script</span><p>Starts the agents, and refuses anything that breaks the rules.</p></li>
       <li><b>The agents</b><span>GPT&#8209;6.3 Astra, through Codex</span><p>One researches, one works in Blender, one in Unreal.</p></li>
     </ol>
-    <p class="back">Reports and pictures go back the same way. The agent’s report is treated as a claim, and the pictures as the evidence.</p>
-    <div class="split">
-      <div><h3>Put the rules in a script, not a prompt</h3><p>An instruction can be forgotten or talked around in a long conversation. A script just says no. Most of these rules exist because of something that went wrong with the trooper.</p></div>
-      <dl class="rows" id="rules"></dl>
+    <p class="after">Reports and pictures go back the same way. The agent’s report is treated as a claim, and the pictures as the evidence.</p>
+  </div>
+</section>
+
+<section class="light" id="round">
+  <div class="wrap">
+    <h2>One round, start to finish</h2>
+    <p class="lead">Every stage is one or more trips around the same loop. Once you know the loop, you know the tool.</p>
+    <ol class="loop">
+      <li><b>The director writes a prompt</b>One page: the goal, what’s already approved, which reference wins, the work in order, and exactly which pictures to bring back.</li>
+      <li><b>The gate checks the rules</b>Seven questions. If one answer is no, nothing starts.</li>
+      <li><b>The agent works</b>It has up to three hours, and it saves a new numbered version every time. Approved work is never overwritten.</li>
+      <li><b>It reports back</b>Pictures, numbers, and what’s still wrong, even if nobody asked.</li>
+      <li><b>The director looks</b>It opens every picture, lays it beside the original, zooms in and measures.</li>
+      <li><b>Then it decides</b>Go around again, close the stage, or ask you.</li>
+    </ol>
+    <div class="example">
+      <div class="pair"><figure><img src="img/r2_close.webp" width="1120" height="740" alt="Front of the tank in simple shapes. The pockets around the two guns are lumpy and uneven" loading="lazy"><figcaption>Blockout, round 1: sent back</figcaption></figure><figure><img src="img/r3_close.webp" width="1120" height="740" alt="The same view with smooth, clean-edged pockets around both guns" loading="lazy"><figcaption>Blockout, round 2: approved</figcaption></figure></div>
+      <div><h3>Two trips around the loop</h3><p>In the first blockout, the pockets around the hull guns were ragged and the deck had no clean edge. The director sent it back while the tank was still simple. The second round took 13.5 minutes, and a person approved it.</p>
+      <p class="lesson">Be fussy while it’s simple. Later, the same fix means rebuilding everything on top of it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="olive" id="gate">
+  <div class="wrap split">
+    <div>
+      <h2>What the gate asks before anything starts</h2>
+      <p class="gap-s">An instruction can be forgotten or talked around in a long conversation. A script just says no. The director can only start an agent by running this command:</p>
+      <pre tabindex="0" aria-label="The command that starts an agent"><code>node director/agent.mjs run
+  --agent blender
+  --asset Tank
+  --stage blockout
+  --prompt runs/Tank/prompts/blockout-1.md
+  --image refs/tank.png</code></pre>
+      <p>In plain words: send the Blender agent to do the tank’s blockout, using this prompt and this picture.</p>
+      <p class="gap-s">If every answer is yes, the gate saves a copy of the newest Blender file, adds the standing rules to the prompt and starts a three-hour timer. If not, it prints REFUSED and the reason.</p>
+      <p class="gap-s">The director can’t edit these rules. A limit it could raise for itself isn’t a limit.</p>
+    </div>
+    <ol class="checks" id="checks"></ol>
+  </div>
+</section>
+
+<section class="light" id="use">
+  <div class="wrap">
+    <h2>How to run it</h2>
+    <p class="lead">You talk to it in plain words, from a phone or the PC. It reads the last handoff, checks where everything stands and carries on.</p>
+    <dl class="say" id="say"></dl>
+
+    <h3 class="gap">Give it more freedom as you learn to trust it</h3>
+    <p class="lead">There are three levels. The filled blocks are the stages that wait for your yes.</p>
+    <div class="scroll"><table class="levels"><thead><tr id="lv-head"></tr></thead><tbody id="levels"></tbody></table></div>
+
+    <h3 class="gap">What’s in the folder</h3>
+    <p class="lead">The whole tool is a handful of text files and two small scripts. Nothing is hidden, so you can open any of them and read it.</p>
+    <dl class="files" id="files"></dl>
+  </div>
+</section>
+
+<section class="studio" id="cost">
+  <div class="wrap">
+    <h2>What it did with the tank</h2>
+    <div class="pair show"><figure><img src="img/r0.webp" width="1500" height="1036" alt="The tank from 2000, blurry camouflage painted over very simple shapes" loading="lazy"><figcaption><b>2000</b>955 triangles, with the bolts and vents painted on</figcaption></figure><figure><img src="img/r7.webp" width="1100" height="760" alt="The rebuilt tank from the same angle, with real bolts, vents, drilled gun sleeves and track links" loading="lazy"><figcaption><b>After 109 minutes of agent work</b>1,096,763 triangles, all of it real shape. The paint comes next</figcaption></figure></div>
+    <p class="lead">From saved design sheets to the last picture took 2 hours 25 minutes. Agents were working for 109 of those minutes. The rest was checking, answering and approving. Each link below is one minute of agent work.</p>
+    <div class="scroll"><div class="track" id="track" role="img" aria-label="Agent minutes for each round: brief 7, blockout 18 and 14, detail 22, 3 and 24, game mesh 22"></div></div>
+    <div class="split even">
+      <div class="scroll"><table class="cost"><thead><tr><th scope="col">Round</th><th scope="col">Minutes</th><th scope="col">Tokens</th><th scope="col">Weekly allowance</th></tr></thead><tbody id="cost-rows"></tbody></table>
+      <p class="fine">Tokens, the units AI use is counted in, are shown in millions. The weekly shares are the director’s estimates. The meter only shows whole numbers, and it moved from 15% to 18%.</p></div>
+      <ul class="tips">
+        <li><b>Rereading is cheap, redoing isn’t</b>About 98% of those tokens were the agent rereading its own earlier work, which seems to count for much less.</li>
+        <li><b>Carry small fixes forward</b>Two minor corrections rode along with the next stage and saved a round.</li>
+        <li><b>Write a handoff at every stage</b>One page: what’s approved, which file is current, what’s next. After that, the conversation can be shortened or restarted safely.</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -53,7 +124,7 @@
 <section class="light" id="prepare">
   <div class="wrap">
     <h2>Get the references right first</h2>
-    <p class="lead">An agent will fill any gap you leave, and fill it differently each time. So before the first run, the project folder held three kinds of reference, and it was settled which one wins.</p>
+    <p class="lead">The director is only as good as what you give it. Before the first run, the project folder held three kinds of reference, and it was settled which one wins.</p>
     <div class="refs">
       <figure><img src="img/r0.webp" alt="The original low-detail tank with a painted camouflage texture"><figcaption><b>1. The original model</b>Decides shape, size and movement. It always wins.</figcaption></figure>
       <figure><img src="img/turret_b.webp" alt="Detailed drawing of the tank’s turret with rivets and a red lamp"><figcaption><b>2. Design sheets</b>Decide surface detail: seams, rivets, vents.</figcaption></figure>
@@ -70,6 +141,7 @@
         <tr class="off"><th scope="row">From above, width to length</th><td>0.69</td><td>0.58</td><td>A tank too thin for its length</td></tr>
       </tbody>
     </table></div>
+    <figure class="lift"><img src="img/travel.webp" width="1140" height="362" alt="Three side views of the turret: gun straight up, level, and tilted down" loading="lazy"><figcaption>It also measured how far the original’s gun moves: 90° up and 17° down. Every later stage had to keep that.</figcaption></figure>
     <div class="asks">
       <div><div class="pair"><img src="img/turret_a.webp" alt="Original turret, open at the back like a horseshoe" loading="lazy"><img src="img/turret_b.webp" alt="Design sheet turret, a closed dome" loading="lazy"></div>
         <h4>Open turret or closed dome?</h4><p>The original is open at the back, like a horseshoe. The sheet had closed it up. <b>Answer: open, with the original’s two&#8209;barrel gun.</b></p></div>
@@ -80,7 +152,7 @@
   </div>
 </section>
 
-<section class="olive" id="tools">
+<section class="dark" id="tools">
   <div class="wrap">
     <h2>Know what your tools can and can’t do</h2>
     <p class="lead">A million triangles for one vehicle sounds absurd. In Unreal Engine 5 it’s a reasonable choice, because of a feature called <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine">Nanite</a>. Knowing that on day one changed how the tank was planned.</p>
@@ -97,31 +169,19 @@
 
 <section class="light" id="second-look">
   <div class="wrap">
-    <h2>What a second look caught</h2>
-    <p class="lead">The director opens every picture and compares it with the original and the round before. Two of the things that went back:</p>
+    <h2>What went wrong</h2>
+    <p class="lead">The director opens every picture and compares it with the original and the round before. Two of these are things it caught. The third is a mistake it made.</p>
     <div class="looks">
       <article><div class="pair"><figure><img src="img/pocket_a.webp" alt="Gun sleeve with thin loose fins behind it" loading="lazy"><figcaption>Detail, round 1</figcaption></figure><figure><img src="img/pocket_b.webp" alt="Gun sleeve with a solid ribbed cover behind it" loading="lazy"><figcaption>Detail, round 3</figcaption></figure></div>
         <h3>Fins that should have been armor</h3><p>The original has a solid ribbed cover behind each hull gun. Round 1 turned it into loose blades poking out of the deck.</p></article>
       <article><div class="pair"><figure><img src="img/checker.webp" alt="The tank covered in an even checkerboard" loading="lazy"><figcaption>The checkerboard looks fine</figcaption></figure><figure class="uv"><img src="img/uv.webp" alt="The tank’s surface laid flat as hundreds of colored pieces" loading="lazy"><figcaption>The flat layout shows the waste</figcaption></figure></div>
         <h3>Paint going where nobody looks</h3><p>Even squares mean paint will land evenly, and these do. But the flat layout showed about 40% of the hull and skirt space spent on hidden surfaces. That goes back for round 2.</p></article>
     </div>
-  </div>
-</section>
-
-<section class="dark" id="cost">
-  <div class="wrap">
-    <h2>What it cost, and how to keep it low</h2>
-    <div class="split even">
-      <div class="scroll"><table class="cost"><thead><tr><th scope="col">Step</th><th scope="col">Minutes</th><th scope="col">Tokens</th><th scope="col">Weekly allowance</th></tr></thead><tbody id="cost-rows"></tbody></table>
-      <p class="fine">Tokens in millions. The weekly shares are the director’s estimates. The meter only shows whole numbers, and it moved from 15% to 18%.</p></div>
-      <ul class="tips">
-        <li><b>Rereading is cheap, redoing isn’t</b>About 98% of those tokens were the agent rereading its own earlier work, which seems to count for much less.</li>
-        <li><b>Be fussy while it’s simple</b>The second blockout round took 13 minutes. The same change to the finished detail would have meant rebuilding bolts, seams and vents with it.</li>
-        <li><b>Read your own prompt for contradictions</b>The one wasted round was the director’s fault, not the agent’s.</li>
-        <li><b>Carry small fixes forward</b>Two minor corrections rode along with the next stage and saved a round.</li>
-        <li><b>Write a handoff at every stage</b>One page: what’s approved, which file is current, what’s next. After that, the conversation can be shortened or restarted safely.</li>
-      </ul>
-    </div>
+    <article class="own">
+      <h3>The director contradicted itself</h3>
+      <div><p>For the second round of detail, its prompt held two instructions that couldn’t both be followed. The agent noticed, changed nothing and asked. It cost 2.6 minutes and one of the three rounds, and it was the director’s fault, not the agent’s.</p>
+      <p class="lesson">Read your own prompt for contradictions, and make stopping to ask a good result.</p></div>
+    </article>
   </div>
 </section>
 
@@ -129,7 +189,7 @@
   <div class="wrap closing">
     <div>
       <h2>Where a person still matters</h2>
-      <p>This only works because it was done by hand once. Nearly every rule and check here came from <a href="../gunman-trooper/">building the trooper</a> the slow way.</p>
+      <p>This only works because it was done by hand once. Nearly every rule and check here came from <a href="../gunman-trooper/">building the trooper</a> the slow way, by copying messages back and forth between two AIs.</p>
       <p>It doesn’t replace looking, either. The trooper’s shoulder slipped out of its socket in a round where every number passed. A person saw it and circled it on a screenshot.</p>
       <p class="lesson">Do it by hand first. Then automate the part you understand.</p>
     </div>
@@ -139,11 +199,11 @@
       <p>Last updated <span id="updated"></span>.</p>
       <p class="links"><a href="https://github.com/dylanisom1-lgtm/Lessons-Learned/blob/main/gunman-trooper/prompts/AGENTS.md">Read the agents’ standing rules</a><a href="https://github.com/dylanisom1-lgtm/Lessons-Learned/issues/new?title=Workflow%20idea%3A%20">Suggest an improvement</a></p>
     </div>
-    <p class="fine">A fan project, not affiliated with the makers of <cite>Gunman Chronicles</cite>. The original tank belongs to its owners. The modeling and design sheets were made with AI. The colors on the new tank are stand&#8209;ins until the materials stage.</p>
+    <p class="fine">A fan project, not affiliated with the makers of <cite>Gunman Chronicles</cite>. The original tank and trooper belong to their owners. The modeling, the design sheets and the director’s scripts were made with AI. The colors on the new tank are stand&#8209;ins until the materials stage.</p>
   </div>
 </section>
 
-<script src="data.js?v=54c838cf"></script>
-<script src="app.js?v=04c08e6e"></script>
+<script src="data.js?v=29fa80c9"></script>
+<script src="app.js?v=a425959b"></script>
 </body>
 </html>

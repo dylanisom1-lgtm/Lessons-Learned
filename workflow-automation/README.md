@@ -1,6 +1,6 @@
-# Building a tank by remote control
+# The director: one AI that runs the others
 
-How a workflow with one AI directing others is put together: the references it needs, the limits of the tools, the rules it runs under and what it costs. The worked example is a tank from *Gunman Chronicles* (2000), from concept to game mesh.
+How the director tool works: one AI writes the prompts, runs the agents and checks their work, stage by stage, while a person says yes or no. The worked example is a tank from *Gunman Chronicles* (2000), from first measurements to game mesh.
 
 **See it here:** https://dylanisom1-lgtm.github.io/Lessons-Learned/workflow-automation/
 
@@ -8,7 +8,7 @@ The tank isn't finished, so this page is still growing.
 
 ## Updating it
 
-The build steps, rules and tool limits are in [`data.js`](data.js). The rest is in [`index.html`](index.html). There is no build step. Commit a change and the site updates itself.
+The stages, the tank's rounds, the gate's questions, the levels and the tool limits are in [`data.js`](data.js). When the tank reaches a new stage, change that stage's `state` and add its rounds to `RUNS`. The rest is in [`index.html`](index.html). There is no build step. Commit a change and the site updates itself.
 
 The rules for the whole site are in [`AGENTS.md`](../AGENTS.md).
 
@@ -16,4 +16,4 @@ The agents' standing rules are shared with the trooper: [`gunman-trooper/prompts
 
 ## Credits
 
-A fan project, not affiliated with the makers of *Gunman Chronicles*. The original tank belongs to its owners. The modeling and design sheets were made with AI.
+A fan project, not affiliated with the makers of *Gunman Chronicles*. The original tank belongs to its owners. The modeling, the design sheets and the director's scripts were made with AI. The stages the tank hasn't reached yet show the trooper instead.

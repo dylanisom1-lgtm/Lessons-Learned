@@ -1,9 +1,9 @@
 {
-  "title": "Building a tank by remote control",
-  "short": "A tank by remote control",
+  "title": "The director: one AI that runs the others",
+  "short": "One AI runs the others",
   "posted": "2026-12-29T11:55:00-05:00",
   "updated": "2026-12-29",
-  "about": "One AI running the others: how the workflow is put together, what to have ready first and what it costs. The example is a tank from the same game.",
+  "about": "How the director tool works, stage by stage: what each stage is for, what gets checked and what it costs. The example is a tank from a game made in 2000.",
   "status": "In progress",
   "cutout": "cutout",
   "then": "r0",
@@ -15,10 +15,11 @@
     "The rebuilt tank so far, about 1.1 million triangles"
   ],
   "lessons": [
-    "Decide which reference wins before anyone builds.",
-    "Learn your tools’ limits first, then spend right up to them.",
     "Put the rules in a script, not a prompt.",
+    "Be fussy while it’s simple. Later fixes cost much more.",
+    "Decide which reference wins before anyone builds.",
     "Two instructions that disagree cost a whole round.",
+    "Learn your tools’ limits first, then spend right up to them.",
     "Save decisions in files, because conversations get shortened.",
     "Do it by hand first, then automate the part you understand."
   ]
