@@ -18,6 +18,8 @@
 .ready .poster{visibility:hidden}
 .tools{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;visibility:hidden}
 .ready .tools{visibility:visible}
+/* Without 3D there is only a still picture, so leave out everything about turning it */
+.still .tools,.still .how{display:none}
 .tools>div{display:flex}
 .tools button{padding:9px 15px;background:none;border:2px solid var(--ink);margin-left:-2px;font-weight:600;min-width:44px}
 .tools button:first-child{margin-left:0}
