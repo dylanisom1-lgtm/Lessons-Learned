@@ -26,7 +26,8 @@ h1{font-size:clamp(40px,4.6vw,60px)}
 .top p{max-width:56ch}
 
 /* Timeline: the marker stays in the center and the line slides under it, oldest on the left.
-   It sticks with a negative top, so on scroll the pictures leave and the line and dates stay. */
+   It sticks with a negative top, so on scroll the big pictures leave and the line and dates stay.
+   Then .slim adds a small picture beside each date. */
 .history{--pic:132px;--step:260px;--line:calc(var(--pic) + 38px);--gone:calc(var(--pic) + 12px);position:sticky;top:calc(var(--gone)*-1);z-index:5;overflow:clip;height:calc(var(--line) + 92px);background:var(--wool);border-bottom:1px solid #56555b}
 .slide{position:absolute;inset:0;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .slide.drag{cursor:grabbing}
@@ -35,13 +36,19 @@ h1{font-size:clamp(40px,4.6vw,60px)}
 .track{position:absolute;left:50%;top:0;height:100%;transition:transform .35s cubic-bezier(.2,.8,.3,1)}
 .track::before{content:"";position:absolute;left:0;width:calc(var(--step)*(var(--n) - 1));top:calc(var(--line) - 2px);height:4px;background:var(--gold)}
 .stop{position:absolute;top:0;left:calc(var(--step)*var(--i));width:calc(var(--step) - 14px);height:100%;transform:translateX(-50%);color:#c9c7c2;text-align:center;text-decoration:none;line-height:1.3}
-.stop img{position:absolute;left:50%;bottom:calc(100% - var(--pic) - 10px);max-width:88%;height:var(--pic);object-fit:contain;object-position:50% 100%;transform:translateX(-50%) scale(calc(1 - var(--far)*.4));transform-origin:50% 100%;opacity:calc(1 - var(--far)*.25);transition:transform .35s,opacity .35s,filter .25s;filter:grayscale(1) brightness(1.75) contrast(.85);pointer-events:none}
+.stop .big{position:absolute;left:50%;bottom:calc(100% - var(--pic) - 10px);max-width:88%;height:var(--pic);object-fit:contain;object-position:50% 100%;transform:translateX(-50%) scale(calc(1 - var(--far)*.4));transform-origin:50% 100%;opacity:calc(1 - var(--far)*.25);transition:transform .35s,opacity .35s,filter .25s;filter:grayscale(1) brightness(1.75) contrast(.85);pointer-events:none}
 .stop.on img{filter:none}
+.icon{position:absolute;left:0;top:calc(var(--line) + 27px);width:60px;height:50px;object-fit:contain;filter:grayscale(1) brightness(1.4) contrast(.85);opacity:0;transition:opacity .2s;pointer-events:none}
+.stop::after{content:"";position:absolute;left:8px;top:calc(var(--line) + 30px);width:44px;height:44px;border-radius:50%;background:var(--gold);opacity:0;transition:opacity .2s;z-index:-1}
+.slim .icon,.slim .stop.on::after{opacity:1}
+.slim .stop span{left:70px;top:calc(var(--line) + 30px);text-align:left;white-space:nowrap;font-size:15.5px}.slim .stop time{font-size:18.5px}
+.slim .stop i{display:block;overflow:hidden;text-overflow:ellipsis}
 .stop::before{content:"";position:absolute;left:50%;top:var(--line);box-sizing:border-box;width:20px;height:20px;margin:-10px;border:5px solid var(--gold);border-radius:50%;background:var(--wool)}
 .stop span{position:absolute;left:0;right:0;top:calc(var(--line) + 27px);font-size:16.5px}
+.stop i{font-style:normal}
 .stop time{display:block;font:700 21px/1.2 "Zilla Slab",Rockwell,Georgia,serif}
 .stop.on,.stop:hover{color:#fff}.stop.on time{color:#e5b440}
-.drag .track,.drag .stop img{transition:none}
+.drag .track,.drag .stop .big{transition:none}
 #mark{position:absolute;left:50%;top:var(--line);width:42px;height:42px;margin:-21px;border:4px solid #fff;border-radius:50%;pointer-events:none}
 .turn{position:absolute;top:var(--line);width:46px;height:46px;margin-top:-23px;padding:0;border:0;border-radius:50%;background:#efeeea;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:opacity .2s}
 .turn:hover{background:#fff}.turn:disabled{opacity:.25;cursor:default}
@@ -88,6 +95,8 @@ ul.learned{margin:8px 0 0;padding:0;list-style:none;font-size:15.5px;line-height
   .disc{width:92px;height:92px;margin-left:-46px}
   .stop{width:calc(var(--step) - 8px)}.stop time{font-size:15.5px}.stop span{font-size:14.5px;line-height:1.25}
   .turn{display:none}
+  .icon{left:50%;top:calc(var(--line) + 20px);width:64px;height:44px;margin-left:-32px}.stop::after{left:50%;top:calc(var(--line) + 23px);width:38px;height:38px;margin-left:-19px}
+  .slim .stop span{left:0;top:calc(var(--line) + 68px);text-align:center}.slim .stop time{font-size:15.5px}.slim .stop i{display:none}
   #entries{--lap:26px}
   .entry{grid-template-columns:minmax(0,1fr);gap:16px;padding-block:32px 40px}
   .entry:nth-child(odd){margin-right:6px}.entry:nth-child(even){margin-left:6px}
@@ -123,7 +132,7 @@ let at = last, quiet = 0;
 
 // ---- Timeline ----
 track.style.setProperty('--n', past.length);
-track.innerHTML = past.map((e, i) => `<a class="stop" href="#${e.folder}" data-i="${i}" style="--i:${i}" tabindex="-1" draggable="false"><img src="${e.folder}/img/${e.cutout || e.now}.webp" alt="" draggable="false"><span><time datetime="${e.posted}">${day(e.posted, { year: 'numeric' })}</time>${e.short}</span></a>`).join('');
+track.innerHTML = past.map((e, i) => `<a class="stop" href="#${e.folder}" data-i="${i}" style="--i:${i}" tabindex="-1" draggable="false"><img src="${e.folder}/img/${e.cutout || e.now}.webp" class="big" alt="" draggable="false"><img src="${e.folder}/img/${e.cutout || e.now}.webp" class="icon" alt="" draggable="false"><span><time datetime="${e.posted}">${day(e.posted, { year: 'numeric' })}</time><i>${e.short}</i></span></a>`).join('');
 const stops = [...track.children];
 
 // ---- Entries ----
@@ -142,7 +151,7 @@ const card = e => `
   </div>
 </article>`;
 list.innerHTML = [...past].reverse().map(card).join('');
-const cards = past.map(e => document.getElementById(e.folder));
+const cards = [...list.children].reverse(); // oldest first, like the timeline
 list.addEventListener('click', ev => {
   const b = ev.target.closest('.more'); if (!b) return;
   const open = b.getAttribute('aria-expanded') !== 'true', li = b.previousElementSibling.children;
@@ -216,7 +225,10 @@ slide.addEventListener('click', ev => {
 // ---- The bar follows along as you scroll ----
 const fit = () => { document.documentElement.style.setProperty('--bar', bar.offsetHeight + parseFloat(getComputedStyle(bar).top) + 'px'); slide.classList.add('drag'); place(at); requestAnimationFrame(() => slide.classList.remove('drag')); };
 addEventListener('resize', fit); fit();
+// Once the big pictures are mostly gone, the small ones take over
+const slim = () => bar.classList.toggle('slim', bar.getBoundingClientRect().top < parseFloat(getComputedStyle(bar).top) * .7);
 addEventListener('scroll', () => {
+  slim();
   if (Date.now() < quiet || hold) return;
   const seen = [...list.children], end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
   const line = bar.getBoundingClientRect().bottom + innerHeight * .25;
@@ -224,7 +236,7 @@ addEventListener('scroll', () => {
   if (i !== at) mark(i);
 }, { passive: true });
 
-mark(last);
+mark(last); slim();
 const hash = past.findIndex(e => '#' + e.folder === location.hash);
 if (hash >= 0) addEventListener('load', () => go(hash));
 </script>
