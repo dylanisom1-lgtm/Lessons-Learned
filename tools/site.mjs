@@ -54,7 +54,7 @@ function check() {
   if (base && base === head && process.env.CI) base = git('rev-parse', '--verify', '-q', 'HEAD~1');
   const from = base && git('merge-base', base, 'HEAD');
   const branch = process.env.GITHUB_HEAD_REF || git('branch', '--show-current') || '';
-  const siteWork = branch.startsWith('site/'), onMain = branch === 'main' || branch === '';
+  const siteWork = /(^|\/)site[-/]/.test(branch), onMain = branch === 'main' || branch === '';
   const changed = from ? [
     ...(git('diff', '--no-renames', '--name-status', from) || '').split('\n').filter(Boolean).map(l => l.split('\t')),
     ...(git('ls-files', '-o', '--exclude-standard') || '').split('\n').filter(Boolean).map(f => ['A', f]),
@@ -205,7 +205,7 @@ function seeThrough(b) {
 // ---------------------------------------------------------------- look
 async function look(only) {
   let pw;
-  try { pw = await import('playwright'); } catch { stop('"look" needs Playwright. Run these once, in this folder:\n  npm install --no-save playwright\n  npx playwright install chromium'); }
+  try { pw = await import('playwright'); } catch { stop('"look" needs Playwright. Run this once, in this folder:\n  npm install --no-save playwright'); }
   const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.mp4': 'video/mp4', '.woff2': 'font/woff2' };
   // Served from /Lessons-Learned/ like the live site, so a path that only works at the top level fails here too
   const server = createServer((q, r) => {
@@ -221,9 +221,13 @@ async function look(only) {
   const entries = listOf(read('entries.js')), shown = entries.filter(e => !e.draft).length;
   if (only && !entries.some(e => e.folder === only)) stop(`There is no entry called "${only}".`);
   const pages = only ? ['', only] : ['', ...entries.map(e => e.folder)];
-  const browser = await pw.chromium.launch(), bad = [];
+  // Playwright's own browser if it's there, otherwise Chrome or Edge from this computer
+  let browser;
+  for (const o of [{}, { channel: 'chrome' }, { channel: 'msedge' }]) if (!browser) browser = await pw.chromium.launch(o).catch(() => null);
+  if (!browser) { server.close(); stop('"look" found no browser. Install Chrome, or run: npx playwright install chromium'); }
+  const bad = [];
   for (const p of pages) for (const [size, width, height] of [['computer', 1400, 900], ['phone', 390, 844]]) {
-    const name = `${p || 'front'}-${size}`, page = await browser.newPage({ viewport: { width, height } });
+    const name = `${p || 'front'}-${size}`, page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
     const say = m => bad.push(`${name}: ${m}`);
     page.on('pageerror', e => say(`script error, ${e.message}`));
     page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) say(m.text()); });

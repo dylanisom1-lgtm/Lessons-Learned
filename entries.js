@@ -1,11 +1,6 @@
-// One block per entry, in any order. The front page sorts them by the date in "posted".
-//   posted   when it first went up. Never change this one.
-//   updated  when it last changed
-//   short    a few words for the timeline
-//   cutout   a picture for the timeline with a see-through background, about 300 px tall
-//   then/now two pictures from the entry's img folder, and "alt" describes them
-//   back     the background color of those pictures
-//   lessons  most useful first: the first four always show, the rest open on a click
+// The list behind the front page and its timeline. One block per entry, in any order.
+// Start new entries with: node tools/site.mjs new <folder> "<Title>"
+// What each line means is in AGENTS.md. Change only the block for your own entry.
 const ENTRIES = [
   {
     folder: 'workflow-automation',

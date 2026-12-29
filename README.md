@@ -4,15 +4,23 @@ A record of learning new things by making them: what got built, what went wrong,
 
 **See it here:** https://dylanisom1-lgtm.github.io/Lessons-Learned/
 
-| Entry | What it is | Status |
-|---|---|---|
-| [Building a tank by remote control](https://dylanisom1-lgtm.github.io/Lessons-Learned/workflow-automation/) ([files](workflow-automation)) | Workflow automation: one AI directing others, with a person approving each stage | In progress |
-| [Rebuilding a 550-triangle soldier](https://dylanisom1-lgtm.github.io/Lessons-Learned/gunman-trooper/) ([files](gunman-trooper)) | Directing AI agents to remake a trooper from *Gunman Chronicles* (2000) for Unreal Engine 5 | In progress |
+## How it's organized
 
-## Adding an entry
+- Each entry has its own folder, such as [`gunman-trooper`](gunman-trooper) and [`workflow-automation`](workflow-automation).
+- [`entries.js`](entries.js) lists them all. The front page and its timeline are built from that list.
+- [`shared`](shared) holds the fonts and house style, and [`template`](template) is the starting point for new entries.
+- [`AGENTS.md`](AGENTS.md) has the rules for people and AI agents working on the site.
 
-1. Make a folder for it with its own `index.html` and an `img` folder.
-2. Add a block for it in [`entries.js`](entries.js). The notes at the top of that file explain each line. The front page and its timeline sort everything by the `posted` date, which should never change. When you update an entry, change its `updated` date instead.
-3. In `index.html`, raise the `?v=` number after `entries.js` so nobody's browser keeps the old list.
+## Working on it
 
-There is no build step. Commit a change and the site updates itself.
+There is no build step. The helper needs [Node](https://nodejs.org) 20 or newer.
+
+```
+node tools/site.mjs new <folder> "<Title>"   start an entry, as a hidden draft
+node tools/site.mjs check                    check everything, and say what to fix
+node tools/site.mjs look [folder]            open the pages at two sizes and take screenshots
+node tools/site.mjs publish <folder>         show a draft on the front page
+node tools/site.mjs updated <folder>         mark an entry as updated today
+```
+
+To browse it on your own computer, run `python3 -m http.server` in this folder and open http://localhost:8000.
