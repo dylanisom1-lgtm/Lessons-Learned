@@ -60,4 +60,17 @@ $('#track').innerHTML = RUNS.map(r => `<div style="--m:${Math.round(r.min)}"${r.
 $('#cost-rows').innerHTML = RUNS.map(r => `<tr><th scope="row">${r.name}${r.img ? '' : ' (stopped)'}</th><td>${r.min.toFixed(1)}</td><td>${r.tokens.toFixed(1)}</td><td>${r.share}%</td></tr>`).join('') +
   `<tr class="sum"><th scope="row">So far</th><td>${sum('min').toFixed(0)}</td><td>${sum('tokens').toFixed(1)}</td><td>about 3%</td></tr>`;
 $('#updated').textContent = UPDATED;
+
+// ---- Templates: the page shows the same files it offers to download ----
+document.querySelectorAll('[data-file]').forEach(async box => {
+  const pre = box.querySelector('pre'), b = box.querySelector('button');
+  try {
+    const r = await fetch(box.dataset.file); if (!r.ok) throw r;
+    const text = (await r.text()).trim(); pre.firstChild.textContent = text; b.hidden = !navigator.clipboard;
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.textContent = 'Couldn’t copy. Use Download'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 2500);
+    });
+  } catch { pre.hidden = true; } // the download link still works
+});
 }

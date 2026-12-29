@@ -130,6 +130,12 @@ pre{margin:20px 0;padding:18px 20px;background:var(--track);color:#eceae2;overfl
 .levels td:last-child{padding-left:14px}
 .files{margin:32px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,72px)}
 .files div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid #15170f40}
+/* Templates */
+.forms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,4vw,56px);margin-top:36px}
+.forms article{display:flex;flex-direction:column}
+.forms h4{margin:0 0 6px}
+.forms pre{flex:1;margin:18px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px}
+.forms .tools a{display:flex;align-items:center;min-height:44px;font-weight:600}
 code{font:600 15px/1.6 ui-monospace,Consolas,Menlo,monospace}
 pre code{font-weight:400}
 
@@ -193,7 +199,7 @@ tbody th{font-weight:400}
   .told{order:1;margin-top:22px}
   .tank{order:2;margin-top:26px;min-height:0;border-top:1px solid #15170f66;padding-top:16px}
   .files{grid-template-columns:minmax(0,1fr)}
-  .asks,.looks{grid-template-columns:minmax(0,1fr)}
+  .asks,.looks,.forms{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:640px){
   body{font-size:16.5px}
