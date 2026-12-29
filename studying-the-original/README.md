@@ -15,7 +15,7 @@ The words are all in [`index.html`](index.html). There is no build step.
 - `Stand` in `app.js` draws the base, the drafting lines and the arrows behind each model. It uses the same camera, so they turn together.
 - Without WebGL, each viewer shows a still picture instead.
 
-The entry is dated 25 December 2026 because the director asked for that date. To show it on the front page, run `node tools/site.mjs publish studying-the-original 2026-12-25`.
+The entry is dated 25 December 2026 because the director asked for that date.
 
 The rules for the whole site are in [`AGENTS.md`](../AGENTS.md).
 
