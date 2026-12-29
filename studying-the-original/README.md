@@ -14,7 +14,7 @@ The words are all in [`index.html`](index.html). There is no build step.
 - The level is cut to one yard, and the tops of the canyon walls are left out so you can see in.
 - Without WebGL, each viewer shows a still picture instead.
 
-The entry is dated 25 December 2026 because the director asked for that date. `site.mjs publish` would replace it with the current day, so take the `draft` line out of `entry.json` by hand instead.
+The entry is dated 25 December 2026 because the director asked for that date. To show it on the front page, run `node tools/site.mjs publish studying-the-original 2026-12-25`.
 
 The rules for the whole site are in [`AGENTS.md`](../AGENTS.md).
 
