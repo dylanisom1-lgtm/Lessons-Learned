@@ -20,4 +20,4 @@ The rules for the whole site are in [`AGENTS.md`](../AGENTS.md).
 
 ## Credits
 
-A fan project, not affiliated with the makers of *Gunman Chronicles*. The trooper, robots, levels and screenshot belong to the game's owners and are shown here for study. The concept art is AI-generated. Claude did the measuring and made the plain rebuild and this page.
+A fan project, not affiliated with the makers of *Gunman Chronicles*. The trooper, robots, levels and screenshots belong to the game's owners and are shown here for study. The screenshots came from [the Valve Archive](https://valvearchive.com/Games%20%28Third-Party%29/Gunman%20Chronicles/Screenshots/), and two of them carry a "LEVEL" logo. The concept art was made with Midjourney, an AI image generator. Claude did the measuring and made the plain rebuild and this page.
