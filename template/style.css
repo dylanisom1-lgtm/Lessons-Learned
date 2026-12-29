@@ -1,0 +1,3 @@
+/* This entry's own look. Take the colors from the subject itself, such as its pictures.
+   Everything else comes from ../shared/base.css. Add rules here only for things unique to this page. */
+:root{--back:#dadadb;--accent:#dba62f;--deep:#39383c;--deep-ink:#efeeea}

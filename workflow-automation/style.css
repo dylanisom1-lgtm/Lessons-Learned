@@ -1,7 +1,3 @@
-@font-face{font-family:"Zilla Slab";font-weight:600;src:url(../gunman-trooper/fonts/zilla-slab-latin-600-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Zilla Slab";font-weight:700;src:url(../gunman-trooper/fonts/zilla-slab-latin-700-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Barlow;font-weight:400;src:url(../gunman-trooper/fonts/barlow-latin-400-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Barlow;font-weight:600;src:url(../gunman-trooper/fonts/barlow-latin-600-normal.woff2) format("woff2");font-display:swap}
 /* Colors come off the tank: studio gray, olive armor, copper wheels, track steel, window green */
 :root{--studio:#828282;--ink:#15170f;--track:#24221f;--olive:#4b4e33;--copper:#c9803a;--pale:#e6e7df;--glass:#7fd08a;color-scheme:light}
 *{box-sizing:border-box;min-width:0}

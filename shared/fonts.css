@@ -1,0 +1,5 @@
+/* The two typefaces every page uses. Licenses are in fonts/. */
+@font-face{font-family:"Zilla Slab";font-weight:600;src:url(fonts/zilla-slab-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Zilla Slab";font-weight:700;src:url(fonts/zilla-slab-latin-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:400;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:600;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2");font-display:swap}

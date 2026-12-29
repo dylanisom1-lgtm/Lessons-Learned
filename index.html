@@ -7,13 +7,10 @@
 <meta name="description" content="A record of learning new things by making them: what was built, what went wrong and what to do differently.">
 <meta property="og:title" content="Lessons learned">
 <meta property="og:description" content="A record of learning new things by making them.">
-<meta property="og:image" content="https://dylanisom1-lgtm.github.io/Lessons-Learned/gunman-trooper/img/share.jpg">
-<link rel="icon" href="gunman-trooper/img/icon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://dylanisom1-lgtm.github.io/Lessons-Learned/shared/share.jpg">
+<link rel="icon" href="shared/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="shared/fonts.css?v=0ae567d9">
 <style>
-@font-face{font-family:"Zilla Slab";font-weight:600;src:url(gunman-trooper/fonts/zilla-slab-latin-600-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Zilla Slab";font-weight:700;src:url(gunman-trooper/fonts/zilla-slab-latin-700-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Barlow;font-weight:400;src:url(gunman-trooper/fonts/barlow-latin-400-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Barlow;font-weight:600;src:url(gunman-trooper/fonts/barlow-latin-600-normal.woff2) format("woff2");font-display:swap}
 :root{--sheet:#dadadb;--wool:#39383c;--ink:#242327;--gold:#dba62f;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--wool);color:#efeeea;font:17px/1.55 Barlow,"Segoe UI",sans-serif}
@@ -28,6 +25,7 @@ h1{font-size:clamp(40px,4.6vw,60px)}
 /* Timeline: the marker stays in the center and the line slides under it, oldest on the left.
    It sticks with a negative top, so on scroll the big pictures leave and the line and dates stay.
    Then .slim adds a small picture beside each date. */
+.history[hidden]{display:none}
 .history{--pic:132px;--step:260px;--line:calc(var(--pic) + 38px);--gone:calc(var(--pic) + 12px);position:sticky;top:calc(var(--gone)*-1);z-index:5;overflow:clip;height:calc(var(--line) + 92px);background:var(--wool);border-bottom:1px solid #56555b}
 .slide{position:absolute;inset:0;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .slide.drag{cursor:grabbing}
@@ -82,6 +80,7 @@ h3{font-size:20px}
 ul.learned{margin:8px 0 0;padding:0;list-style:none;font-size:15.5px;line-height:1.4}
 .learned li{padding:7.5px 0;border-top:1px solid #0004}
 .more{font:inherit;font-size:15.5px;font-weight:600;color:inherit;background:none;border:0;border-top:1px solid #0004;width:100%;text-align:left;padding:9px 0 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+#entries>p{padding:40px 0}#entries>p a{color:inherit}
 .foot{padding-block:36px;font-size:15.5px}
 .foot a{color:inherit;text-underline-offset:4px}
 @media(max-width:1000px){
@@ -120,12 +119,25 @@ ul.learned{margin:8px 0 0;padding:0;list-style:none;font-size:15.5px;line-height
 </nav>
 <main id="entries"></main>
 <footer class="wrap foot"><a href="https://github.com/dylanisom1-lgtm/Lessons-Learned">See the files on GitHub</a></footer>
-<script src="entries.js?v=6"></script>
 <script>
+// The list loads with a new address every five minutes, so nobody has to raise a version number when it changes.
+// One bad block is skipped, and if the whole file fails, the page says so instead of staying empty.
+const load = document.createElement('script');
+load.src = 'entries.js?' + Math.floor(Date.now() / 3e5);
+load.onload = load.onerror = () => {
+  const all = typeof ENTRIES === 'undefined' ? [] : ENTRIES;
+  const good = all.filter(e => e && !e.draft && e.folder && e.title && e.then && e.now && !isNaN(Date.parse(e.posted)));
+  if (good.length) return start(good);
+  document.querySelector('.history').hidden = true;
+  document.getElementById('entries').innerHTML = '<p>The list of entries didn’t load. You can still find them <a href="https://github.com/dylanisom1-lgtm/Lessons-Learned">on GitHub</a>.</p>';
+};
+document.body.append(load);
+
+const start = entries => {
 const $ = s => document.querySelector(s), SHOWN = 4;
 const day = (d, o) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', timeZone: 'America/Detroit', ...o }).format(new Date(d));
 const clock = d => new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Detroit' }).format(new Date(d));
-const past = [...ENTRIES].sort((a, b) => new Date(a.posted) - new Date(b.posted)), last = past.length - 1;
+const past = [...entries].sort((a, b) => new Date(a.posted) - new Date(b.posted)), last = past.length - 1;
 const list = $('#entries'), bar = $('.history'), slide = $('#slide'), track = $('#track'), knob = $('#mark');
 const smooth = matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth';
 let at = last, quiet = 0;
@@ -146,8 +158,8 @@ const card = e => `
     <a class="go" href="${e.folder}/">Open the walkthrough</a>
   </div>
   <div class="taught"><h3>What it’s taught so far</h3>
-    <ul class="learned">${e.lessons.map((l, i) => `<li${i < SHOWN ? '' : ' hidden'}>${l}</li>`).join('')}</ul>
-    ${e.lessons.length > SHOWN ? `<button type="button" class="more" aria-expanded="false">Show all ${e.lessons.length}</button>` : ''}
+    <ul class="learned">${(e.lessons || []).map((l, i) => `<li${i < SHOWN ? '' : ' hidden'}>${l}</li>`).join('')}</ul>
+    ${(e.lessons || []).length > SHOWN ? `<button type="button" class="more" aria-expanded="false">Show all ${e.lessons.length}</button>` : ''}
   </div>
 </article>`;
 list.innerHTML = [...past].reverse().map(card).join('');
@@ -238,7 +250,8 @@ addEventListener('scroll', () => {
 
 mark(last); slim();
 const hash = past.findIndex(e => '#' + e.folder === location.hash);
-if (hash >= 0) addEventListener('load', () => go(hash));
+if (hash >= 0) go(hash);
+};
 </script>
 </body>
 </html>
