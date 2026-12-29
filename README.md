@@ -11,7 +11,8 @@ A record of learning new things by making them: what got built, what went wrong,
 
 ## Adding an entry
 
-1. Make a folder for it with its own `index.html`.
-2. Add it to the top of the list in [`entries.js`](entries.js), and the front page picks it up.
+1. Make a folder for it with its own `index.html` and an `img` folder.
+2. Add a block for it in [`entries.js`](entries.js). The notes at the top of that file explain each line. The front page and its history bar sort everything by the `posted` date, which should never change. When you update an entry, change its `updated` date instead.
+3. In `index.html`, raise the `?v=` number after `entries.js` so nobody's browser keeps the old list.
 
 There is no build step. Commit a change and the site updates itself.
