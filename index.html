@@ -25,32 +25,28 @@ p{margin:0;text-wrap:pretty}
 h1{font-size:clamp(40px,4.6vw,60px)}
 .top p{max-width:56ch}
 
-/* History bar: oldest on the left, newest on the right. It stays on screen while you scroll. */
-.history{position:sticky;top:0;z-index:5;background:var(--wool);border-bottom:1px solid #56555b}
-.history .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,2.6vw,36px);align-items:center;padding-block:8px}
-.strip{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
-.strip::-webkit-scrollbar{display:none}
-.stops{display:flex;list-style:none;margin:0;padding:0}
-.stops li{flex:0 0 264px}
-.stops a{display:flex;align-items:center;gap:14px;padding:8px 10px 8px 0;color:#c9c7c2;text-decoration:none;line-height:1.25}
-.stops a:hover,.stops .on{color:#fff}
-.stops img{width:52px;height:52px;object-fit:contain;flex:none;background:var(--b)}
-.stops time{display:block;font-weight:600}
-.stops span span{font-size:15.5px}
-.stops .on time{color:var(--gold)}
-/* The dial: one mark per entry, clockwise from oldest to newest */
-#dial{width:104px;height:104px;flex:none;cursor:grab;touch-action:none;border-radius:50%;display:block;-webkit-user-select:none;user-select:none}
-#dial:active{cursor:grabbing}
-#dial .face{fill:#efeeea}
-#dial .rim{fill:none;stroke:#66646b;stroke-width:5}
-#dial .run{fill:none;stroke:var(--gold);stroke-width:5}
-#dial .marks line{stroke:#a3a1a6;stroke-width:2.5}
-#dial .marks .on{stroke:var(--gold);stroke-width:3.5}
-#dial .hand{transform-origin:50px 50px;transition:transform .28s cubic-bezier(.3,1.3,.5,1)}
-#dial .hand line{stroke:var(--ink);stroke-width:5}
-#dial:hover .face{fill:#fff}
-#order{font:inherit;font-weight:600;font-size:15.5px;color:inherit;background:none;border:1px solid #77757b;padding:9px 14px;cursor:pointer;white-space:nowrap}
-#order:hover{border-color:#fff}
+/* Timeline: the marker stays in the center and the line slides under it, oldest on the left.
+   It sticks with a negative top, so on scroll the pictures leave and the line and dates stay. */
+.history{--pic:132px;--step:260px;--line:calc(var(--pic) + 38px);--gone:calc(var(--pic) + 12px);position:sticky;top:calc(var(--gone)*-1);z-index:5;overflow:clip;height:calc(var(--line) + 92px);background:var(--wool);border-bottom:1px solid #56555b}
+.slide{position:absolute;inset:0;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.slide.drag{cursor:grabbing}
+.slide::before{content:"";position:absolute;left:0;right:0;top:calc(var(--line) - 1px);border-top:2px dashed #77757b}
+.disc{position:absolute;left:50%;top:14px;width:112px;height:112px;margin-left:-56px;border-radius:50%;background:var(--gold)}
+.track{position:absolute;left:50%;top:0;height:100%;transition:transform .35s cubic-bezier(.2,.8,.3,1)}
+.track::before{content:"";position:absolute;left:0;width:calc(var(--step)*(var(--n) - 1));top:calc(var(--line) - 2px);height:4px;background:var(--gold)}
+.stop{position:absolute;top:0;left:calc(var(--step)*var(--i));width:calc(var(--step) - 14px);height:100%;transform:translateX(-50%);color:#c9c7c2;text-align:center;text-decoration:none;line-height:1.3}
+.stop img{position:absolute;left:50%;bottom:calc(100% - var(--pic) - 10px);max-width:88%;height:var(--pic);object-fit:contain;object-position:50% 100%;transform:translateX(-50%) scale(calc(1 - var(--far)*.4));transform-origin:50% 100%;opacity:calc(1 - var(--far)*.25);transition:transform .35s,opacity .35s,filter .25s;filter:grayscale(1) brightness(1.75) contrast(.85);pointer-events:none}
+.stop.on img{filter:none}
+.stop::before{content:"";position:absolute;left:50%;top:var(--line);box-sizing:border-box;width:20px;height:20px;margin:-10px;border:5px solid var(--gold);border-radius:50%;background:var(--wool)}
+.stop span{position:absolute;left:0;right:0;top:calc(var(--line) + 27px);font-size:16.5px}
+.stop time{display:block;font:700 21px/1.2 "Zilla Slab",Rockwell,Georgia,serif}
+.stop.on,.stop:hover{color:#fff}.stop.on time{color:#e5b440}
+.drag .track,.drag .stop img{transition:none}
+#mark{position:absolute;left:50%;top:var(--line);width:42px;height:42px;margin:-21px;border:4px solid #fff;border-radius:50%;pointer-events:none}
+.turn{position:absolute;top:var(--line);width:46px;height:46px;margin-top:-23px;padding:0;border:0;border-radius:50%;background:#efeeea;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:opacity .2s}
+.turn:hover{background:#fff}.turn:disabled{opacity:.25;cursor:default}
+.turn svg{width:24px;fill:none;stroke:currentColor;stroke-width:2.6}
+#older{left:clamp(8px,2vw,28px)}#newer{right:clamp(8px,2vw,28px)}
 
 /* Entries: tiles that overlap a little, newest on top. The hovered or chosen one comes to the front.
    --lap is how much they overlap, and each tile's padding is bigger than that so no words get covered. */
@@ -59,8 +55,8 @@ h1{font-size:clamp(40px,4.6vw,60px)}
 .entry+.entry{margin-top:calc(var(--lap)*-1)}
 .entry:nth-child(odd){margin-right:22px}.entry:nth-child(even){margin-left:22px}
 .entry.on{z-index:900;box-shadow:inset 8px 0 0 var(--gold),0 0 0 1px #0003,0 12px 30px #0007}
-.entry:hover,.entry:focus-within{z-index:901;box-shadow:0 0 0 1px #0003,0 16px 40px #0009}
-.entry.on:hover,.entry.on:focus-within{box-shadow:inset 8px 0 0 var(--gold),0 0 0 1px #0003,0 16px 40px #0009}
+#entries:not(.still) .entry:hover,.entry:focus-within{z-index:901;box-shadow:0 0 0 1px #0003,0 16px 40px #0009}
+#entries:not(.still) .entry.on:hover,.entry.on:focus-within{box-shadow:inset 8px 0 0 var(--gold),0 0 0 1px #0003,0 16px 40px #0009}
 .shot{display:grid;grid-template-columns:1fr 1fr;height:262px;text-decoration:none}
 .shot img{width:100%;height:262px;object-fit:contain}
 /* Wide subjects overlap instead: the old one behind, the new one in front */
@@ -83,18 +79,15 @@ ul.learned{margin:8px 0 0;padding:0;list-style:none;font-size:15.5px;line-height
 .foot a{color:inherit;text-underline-offset:4px}
 @media(max-width:1000px){
   .entry{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .stops li{flex-basis:225px}
   .entry .taught{grid-column:1/-1}
   .shot,.shot img{height:260px}
 }
 @media(max-width:640px){
   .top{grid-template-columns:minmax(0,1fr)}
-  .history .wrap{grid-template-columns:auto minmax(0,1fr);gap:14px}
-  #order{display:none}
-  #dial{width:88px;height:88px}
-  .stops li{flex-basis:128px}
-  .stops a{padding-right:6px}.stops time{font-size:14.5px}.stops span span{font-size:14px}
-  .stops img{display:none}
+  .history{--pic:108px;--step:142px;height:calc(var(--line) + 96px)}
+  .disc{width:92px;height:92px;margin-left:-46px}
+  .stop{width:calc(var(--step) - 8px)}.stop time{font-size:15.5px}.stop span{font-size:14.5px;line-height:1.25}
+  .turn{display:none}
   #entries{--lap:26px}
   .entry{grid-template-columns:minmax(0,1fr);gap:16px;padding-block:32px 40px}
   .entry:nth-child(odd){margin-right:6px}.entry:nth-child(even){margin-left:6px}
@@ -110,27 +103,28 @@ ul.learned{margin:8px 0 0;padding:0;list-style:none;font-size:15.5px;line-height
   <h1>Lessons learned</h1>
   <p>A record of learning new things by making them: what got built, what went wrong, and what to do differently next time.</p>
 </header>
-<nav class="history" aria-label="History of entries"><div class="wrap">
-  <svg id="dial" viewBox="0 0 100 100" role="slider" tabindex="0" aria-label="Turn to an entry, oldest to newest" aria-valuemin="1">
-    <circle class="rim" cx="50" cy="50" r="37"/><path class="run"/><g class="marks"></g><circle class="face" cx="50" cy="50" r="28"/><g class="hand"><line x1="50" y1="43" x2="50" y2="22"/></g>
-  </svg>
-  <div class="strip" id="strip"><ol class="stops" id="stops"></ol></div>
-  <button type="button" id="order"></button>
-</div></nav>
+<nav class="history" aria-label="Timeline of entries">
+  <div class="slide" id="slide"><div class="disc"></div><div class="track" id="track"></div></div>
+  <div id="mark" role="slider" tabindex="0" aria-label="Entry, oldest to newest" aria-valuemin="1"></div>
+  <button type="button" class="turn" id="older" aria-label="Older entry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+  <button type="button" class="turn" id="newer" aria-label="Newer entry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+</nav>
 <main id="entries"></main>
 <footer class="wrap foot"><a href="https://github.com/dylanisom1-lgtm/Lessons-Learned">See the files on GitHub</a></footer>
-<script src="entries.js?v=5"></script>
+<script src="entries.js?v=6"></script>
 <script>
 const $ = s => document.querySelector(s), SHOWN = 4;
 const day = (d, o) => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', timeZone: 'America/Detroit', ...o }).format(new Date(d));
 const clock = d => new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Detroit' }).format(new Date(d));
 const past = [...ENTRIES].sort((a, b) => new Date(a.posted) - new Date(b.posted)), last = past.length - 1;
-const list = $('#entries'), dial = $('#dial'), strip = $('#strip'), bar = $('.history');
+const list = $('#entries'), bar = $('.history'), slide = $('#slide'), track = $('#track'), knob = $('#mark');
 const smooth = matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth';
-let newestFirst = true, at = last, quiet = 0;
+let at = last, quiet = 0;
 
-// ---- History bar ----
-$('#stops').innerHTML = past.map((e, i) => `<li><a href="#${e.folder}" data-i="${i}"><img src="${e.folder}/img/${e.now}.webp" alt="" style="--b:${e.back}"><span><time datetime="${e.posted}">${day(e.posted, { year: 'numeric' })}</time><span>${e.short}</span></span></a></li>`).join('');
+// ---- Timeline ----
+track.style.setProperty('--n', past.length);
+track.innerHTML = past.map((e, i) => `<a class="stop" href="#${e.folder}" data-i="${i}" style="--i:${i}" tabindex="-1" draggable="false"><img src="${e.folder}/img/${e.cutout || e.now}.webp" alt="" draggable="false"><span><time datetime="${e.posted}">${day(e.posted, { year: 'numeric' })}</time>${e.short}</span></a>`).join('');
+const stops = [...track.children];
 
 // ---- Entries ----
 const card = e => `
@@ -147,7 +141,7 @@ const card = e => `
     ${e.lessons.length > SHOWN ? `<button type="button" class="more" aria-expanded="false">Show all ${e.lessons.length}</button>` : ''}
   </div>
 </article>`;
-list.innerHTML = past.map(card).join('');
+list.innerHTML = [...past].reverse().map(card).join('');
 const cards = past.map(e => document.getElementById(e.folder));
 list.addEventListener('click', ev => {
   const b = ev.target.closest('.more'); if (!b) return;
@@ -156,59 +150,74 @@ list.addEventListener('click', ev => {
   b.previousElementSibling.classList.toggle('open', open); b.setAttribute('aria-expanded', open); b.textContent = open ? 'Show fewer' : `Show all ${li.length}`;
 });
 
-// ---- Dial ----
-// Marks sit up to 90 degrees apart and close up as entries are added, to fill three quarters of the circle
-const step = last ? Math.min(90, 270 / last) : 0, turn = i => (i - last / 2) * step;
-const spot = (deg, r) => { const a = (deg - 90) * Math.PI / 180; return [50 + r * Math.cos(a), 50 + r * Math.sin(a)].map(n => n.toFixed(2)); };
-const arc = (a, b) => b - a < .5 ? '' : `M${spot(a, 37)}A37 37 0 ${b - a > 180 ? 1 : 0} 1 ${spot(b, 38)}`;
-dial.setAttribute('aria-valuemax', past.length);
-$('#dial .marks').innerHTML = past.map((e, i) => { const [a, b] = spot(turn(i), 42), [c, d] = spot(turn(i), 49); return `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`; }).join('');
-let b; // where the dial was when the drag began, because the page may scroll under it
-const aim = ev => {
-  const x = ev.clientX - b.left - b.width / 2, y = ev.clientY - b.top - b.height / 2;
-  if (Math.hypot(x, y) < 6 || !last) return at;
-  const deg = Math.atan2(x, -y) * 180 / Math.PI;
-  return Math.max(0, Math.min(last, Math.round(deg / step + last / 2)));
+// ---- Moving along the timeline ----
+const step = () => parseFloat(getComputedStyle(bar).getPropertyValue('--step')), keep = i => Math.max(0, Math.min(last, i));
+// Puts any point of the timeline, such as 1.4, under the marker
+const place = pos => {
+  track.style.transform = `translateX(${-pos * step()}px)`;
+  stops.forEach((s, n) => s.style.setProperty('--far', Math.min(1, Math.abs(n - pos)).toFixed(3)));
 };
-dial.addEventListener('pointerdown', ev => { b = dial.getBoundingClientRect(); dial.setPointerCapture(ev.pointerId); dial.focus({ preventScroll: true }); const i = aim(ev); if (i !== at) go(i); });
-dial.addEventListener('pointermove', ev => { if (!dial.hasPointerCapture(ev.pointerId)) return; const i = aim(ev); if (i !== at) go(i); });
-let spun = 0;
-dial.addEventListener('wheel', ev => { ev.preventDefault(); if (Date.now() - spun < 140) return; spun = Date.now(); nudge(ev.deltaY > 0 ? -1 : 1); }, { passive: false });
-dial.addEventListener('keydown', ev => {
-  const k = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, Home: -last, End: last }[ev.key];
-  if (k) { ev.preventDefault(); nudge(k); }
-});
-const nudge = by => { const i = Math.max(0, Math.min(last, at + by)); if (i !== at) go(i); };
-
-const mark = i => {
+const pick = i => {
   at = i;
-  $('#dial .hand').style.transform = `rotate(${turn(i)}deg)`;
-  $('#dial .run').setAttribute('d', arc(turn(0), turn(i)));
-  document.querySelectorAll('#dial .marks line').forEach((l, n) => l.classList.toggle('on', n === i));
-  dial.setAttribute('aria-valuenow', i + 1);
-  dial.setAttribute('aria-valuetext', `${day(past[i].posted, { year: 'numeric' })}: ${past[i].title}`);
   cards.forEach((c, n) => c.classList.toggle('on', n === i));
-  const stops = [...document.querySelectorAll('.stops a')];
-  stops.forEach((a, n) => { a.classList.toggle('on', n === i); n === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
-  const s = stops[i].parentNode, x = s.offsetLeft - $('#stops').offsetLeft + s.offsetWidth / 2 - strip.clientWidth / 2;
-  if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: x, behavior: smooth });
+  stops.forEach((s, n) => { s.classList.toggle('on', n === i); n === i ? s.setAttribute('aria-current', 'true') : s.removeAttribute('aria-current'); });
+  $('#older').disabled = i === 0; $('#newer').disabled = i === last;
+  knob.setAttribute('aria-valuenow', i + 1);
+  knob.setAttribute('aria-valuetext', `${day(past[i].posted, { year: 'numeric' })}: ${past[i].title}`);
 };
-const go = i => { mark(i); quiet = Date.now() + 900; cards[i].scrollIntoView({ behavior: smooth, block: 'start' }); };
-$('#stops').addEventListener('click', ev => { const a = ev.target.closest('a'); if (!a) return; ev.preventDefault(); history.replaceState(null, '', a.hash); go(+a.dataset.i); });
+const mark = i => { pick(i); place(i); };
+const go = i => {
+  mark(i); quiet = Date.now() + 900; list.classList.add('still');
+  i === last ? scrollTo({ top: 0, behavior: smooth }) : cards[i].scrollIntoView({ behavior: smooth, block: 'start' });
+};
+knob.setAttribute('aria-valuemax', past.length);
+$('#older').addEventListener('click', () => go(keep(at - 1)));
+$('#newer').addEventListener('click', () => go(keep(at + 1)));
+knob.addEventListener('keydown', ev => {
+  const i = { ArrowRight: at + 1, ArrowUp: at + 1, ArrowLeft: at - 1, ArrowDown: at - 1, Home: 0, End: last }[ev.key];
+  if (i !== undefined) { ev.preventDefault(); if (keep(i) !== at) go(keep(i)); }
+});
 
-// ---- Order of the list ----
-const sort = () => {
-  (newestFirst ? [...cards].reverse() : cards).forEach(c => list.append(c));
-  $('#order').textContent = newestFirst ? 'Show oldest first' : 'Show newest first';
+// Scrolling can put a tile under a mouse that hasn't moved. That doesn't count as hovering.
+let spot = '';
+addEventListener('pointermove', ev => { const now = ev.clientX + ',' + ev.clientY; if (now !== spot) { spot = now; if (Date.now() > quiet) list.classList.remove('still'); } });
+
+let hold = null, dragged = false;
+slide.addEventListener('pointerdown', ev => { if (ev.button) return; hold = { x: ev.clientX, from: at, pos: at, seen: ev.clientX, when: ev.timeStamp, speed: 0 }; dragged = false; });
+slide.addEventListener('pointermove', ev => {
+  if (!hold) return;
+  if (!dragged) { if (Math.abs(ev.clientX - hold.x) < 6) return; dragged = true; hold.x = ev.clientX; slide.setPointerCapture(ev.pointerId); slide.classList.add('drag'); }
+  const dt = ev.timeStamp - hold.when;
+  if (dt > 0) hold.speed = .6 * hold.speed + .4 * (hold.seen - ev.clientX) / step() / dt;
+  hold.seen = ev.clientX; hold.when = ev.timeStamp;
+  const raw = hold.from + (hold.x - ev.clientX) / step(), pos = keep(raw);
+  hold.pos = pos + (raw - pos) * .25; // it gives a little past either end
+  place(hold.pos);
+  const i = Math.round(pos); if (i !== at) pick(i);
+});
+const drop = ev => {
+  if (!hold) return;
+  const h = hold; hold = null;
+  if (!dragged) return;
+  slide.classList.remove('drag'); setTimeout(() => { dragged = false; }); // after the click that ends a drag
+  // A quick flick carries on to the next entry or two
+  const flick = ev.type === 'pointerup' && ev.timeStamp - h.when < 80 ? Math.max(-2, Math.min(2, h.speed * 160)) : 0;
+  const i = keep(Math.round(h.pos + flick));
+  i === h.from ? mark(i) : go(i);
 };
-$('#order').addEventListener('click', () => { newestFirst = !newestFirst; sort(); go(newestFirst ? last : 0); });
-sort();
+slide.addEventListener('pointerup', drop);
+slide.addEventListener('pointercancel', drop);
+slide.addEventListener('click', ev => {
+  const a = ev.target.closest('.stop'); if (!a) return;
+  ev.preventDefault();
+  if (!dragged) { history.replaceState(null, '', a.hash); go(+a.dataset.i); }
+});
 
 // ---- The bar follows along as you scroll ----
-const fit = () => document.documentElement.style.setProperty('--bar', bar.offsetHeight + 'px');
+const fit = () => { document.documentElement.style.setProperty('--bar', bar.offsetHeight + parseFloat(getComputedStyle(bar).top) + 'px'); slide.classList.add('drag'); place(at); requestAnimationFrame(() => slide.classList.remove('drag')); };
 addEventListener('resize', fit); fit();
 addEventListener('scroll', () => {
-  if (Date.now() < quiet) return;
+  if (Date.now() < quiet || hold) return;
   const seen = [...list.children], end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
   const line = bar.getBoundingClientRect().bottom + innerHeight * .25;
   const c = end && scrollY > 4 ? seen.at(-1) : seen.filter(e => e.getBoundingClientRect().top <= line).at(-1) || seen[0], i = cards.indexOf(c);

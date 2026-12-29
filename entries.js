@@ -1,7 +1,8 @@
 // One block per entry, in any order. The front page sorts them by the date in "posted".
 //   posted   when it first went up. Never change this one.
 //   updated  when it last changed
-//   short    a few words for the history bar
+//   short    a few words for the timeline
+//   cutout   a picture for the timeline with a see-through background, about 300 px tall
 //   then/now two pictures from the entry's img folder, and "alt" describes them
 //   back     the background color of those pictures
 //   lessons  most useful first: the first four always show, the rest open on a click
@@ -14,7 +15,7 @@ const ENTRIES = [
     updated: '2026-12-29',
     about: 'One AI running the others: how the workflow is put together, what to have ready first and what it costs. The example is a tank from the same game.',
     status: 'In progress',
-    then: 'r0', now: 'r7', back: '#828282', wide: true,
+    cutout: 'cutout', then: 'r0', now: 'r7', back: '#828282', wide: true,
     alt: ['The tank from the original game, 955 triangles', 'The rebuilt tank so far, about 1.1 million triangles'],
     lessons: [
       'Decide which reference wins before anyone builds.',
@@ -33,7 +34,7 @@ const ENTRIES = [
     updated: '2026-12-29',
     about: 'Directing AI agents to remake a trooper from Gunman Chronicles (2000) for Unreal Engine 5, with no 3D modeling experience.',
     status: 'In progress',
-    then: 's0', now: 's11', back: '#dadadb',
+    cutout: 'cutout', then: 's0', now: 's11', back: '#dadadb',
     alt: ['The trooper from the original game, 550 triangles', 'The rebuilt trooper, 178,210 triangles'],
     lessons: [
       'Know when to stop correcting and start again a different way.',
