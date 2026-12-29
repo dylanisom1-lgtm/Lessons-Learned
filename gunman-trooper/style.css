@@ -31,11 +31,22 @@ h1{font-size:clamp(36px,4.3vw,62px)}
 .home{display:inline-block;color:inherit;font-weight:600;font-size:16px;text-underline-offset:4px;padding:6px 0;margin-bottom:10px}
 header p{margin-top:18px;max-width:36ch}
 .figure{container-type:size;position:relative;min-height:0;height:min(calc(100svh - 170px),900px)}
-.figure img,.figure video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:0;transition:opacity .28s}
-.figure .on{opacity:1}
-.figure video:not(.on){pointer-events:none}
-/* The walk is wider than the standing figures, so it is sized by height to keep him the same scale */
-.figure video{inset:auto auto 0 50%;width:auto;height:min(100cqh,136.4cqw);max-width:none;transform:translateX(-50%)}
+.figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:0;transition:opacity .28s}
+.figure img.on{opacity:1}
+.figure .walk{position:absolute;bottom:0;left:50%;height:min(100cqh,136.4cqw);aspect-ratio:720/758;transform:translateX(-50%);overflow:clip;opacity:0;transition:opacity .28s}
+.figure .walk.on{opacity:1}
+/* The file holds both walks side by side; the box shows one half */
+.walk video{display:block;width:200%;height:100%;max-width:none;object-fit:fill}
+.walk.old video{transform:translateX(-50%)}
+.walk-ui{position:absolute;left:0;bottom:calc(min(100cqh,136.4cqw) - 42px);display:flex;gap:4px;z-index:3;visibility:hidden}
+.walking .walk-ui{visibility:visible}
+.walk-ui button{border:0;height:42px;background:var(--wool);color:#efeeea;font-weight:600;font-size:16px;display:flex;align-items:center;cursor:pointer}
+#swap{padding:4px}
+#swap span{padding:0 9px;height:34px;line-height:34px}
+#swap .on{background:var(--gold);color:var(--ink)}
+#swap:hover span:not(.on){background:#fff2}
+#pause{width:36px;padding:0;justify-content:center}#pause:hover{background:#56545a}
+#pause svg{width:18px;fill:currentColor}
 .stage{align-self:end;padding-bottom:5vh;max-width:40ch}
 .stage h2{font-size:34px}
 .stage h3{font:600 16px/1.4 Barlow,sans-serif;margin-top:18px}

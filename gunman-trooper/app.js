@@ -5,8 +5,26 @@ const $ = s => document.querySelector(s), pic = n => `img/${n}.webp`;
 const range = $('#range'), fig = $('#figure'), last = STAGES.length - 1;
 range.max = last;
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-fig.innerHTML = STAGES.map((s, i) => s.video ? `<video src="img/${s.img}.mp4" poster="${pic(s.img)}" data-i="${i}" muted loop playsinline preload="none" ${still ? 'controls' : ''}></video>` : `<img src="${pic(s.img)}" data-i="${i}" alt="" ${i > 2 ? 'loading="eager" fetchpriority="low"' : ''}>`).join('');
+fig.innerHTML = STAGES.map((s, i) => s.video ? `<div class="walk" data-i="${i}"><video src="img/${s.img}.mp4" poster="${pic(s.img)}" muted loop playsinline preload="none"></video></div>` : `<img src="${pic(s.img)}" data-i="${i}" alt="" ${i > 2 ? 'loading="eager" fetchpriority="low"' : ''}>`).join('');
 $('#ticks').innerHTML = STAGES.map((s, i) => `<li><button type="button" data-i="${i}" aria-label="${s.name}" tabindex="-1">${s.short}</button></li>`).join('');
+
+// ---- Walk: ours and the original are two halves of one video, so they can never drift apart ----
+const walk = fig.querySelector('.walk'), film = walk.querySelector('video');
+fig.insertAdjacentHTML('beforeend', `<div class="walk-ui"><button type="button" id="swap"><span>2000</span><span>New</span></button><button type="button" id="pause"><svg viewBox="0 0 24 24"><path/></svg></button></div>`);
+const swap = $('#swap'), pause = $('#pause');
+let paused = still;
+const paint = () => {
+  const old = walk.classList.contains('old');
+  swap.firstChild.classList.toggle('on', old); swap.lastChild.classList.toggle('on', !old);
+  swap.setAttribute('aria-label', old ? 'Showing the 2000 model. Switch to the new one' : 'Showing the new model. Switch to the 2000 one');
+  film.setAttribute('aria-label', old ? 'The 2000 trooper walking with his shotgun' : 'The new trooper walking with his shotgun');
+  pause.setAttribute('aria-label', paused ? 'Play the walk' : 'Pause the walk');
+  pause.querySelector('path').setAttribute('d', paused ? 'M7 4v16l13-8z' : 'M6 4h4v16H6zM14 4h4v16h-4z');
+};
+swap.addEventListener('click', () => { walk.classList.toggle('old'); paint(); });
+pause.addEventListener('click', () => { paused = !paused; paused ? film.pause() : film.play().catch(() => {}); paint(); });
+paint();
+
 const show = i => {
   i = Math.max(0, Math.min(last, i));
   const s = STAGES[i], box = $('#stage');
@@ -16,8 +34,9 @@ const show = i => {
   fig.querySelectorAll('[data-i]').forEach(e => {
     const on = +e.dataset.i === i, label = on ? `The trooper at the ${s.name.toLowerCase()} stage` : '';
     e.classList.toggle('on', on);
-    if (e.tagName === 'VIDEO') { e.setAttribute('aria-label', label); on && !still ? e.play().catch(() => {}) : e.pause(); } else e.alt = label;
+    if (e === walk) { on && !paused ? film.play().catch(() => {}) : film.pause(); } else e.alt = label;
   });
+  fig.classList.toggle('walking', !!s.video);
   box.querySelector('h2').textContent = s.title;
   box.querySelector('.did').textContent = s.did;
   box.querySelector('.why').textContent = s.why;
