@@ -1,0 +1,54 @@
+/* This entry's own look: the pale sand, rust and dark timber of the level it studies.
+   Everything else comes from ../shared/base.css. */
+:root{--back:#cfc3b2;--accent:#c06a2c;--deep:#33291f;--deep-ink:#f1e9dd}
+
+/* The two 3D viewers */
+.stage{position:relative;background:var(--back)}
+.stage canvas,.stage .poster{position:absolute;inset:0;width:100%;height:100%}
+.stage .poster{object-fit:contain}
+.stage canvas{opacity:0;cursor:grab;touch-action:pan-y}
+.stage canvas.held{cursor:grabbing}
+.ready .stage canvas{opacity:1}
+.ready .poster{visibility:hidden}
+.tools{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:14px;visibility:hidden}
+.ready .tools{visibility:visible}
+.tools>div{display:flex}
+.tools button{padding:9px 15px;background:none;border:2px solid var(--ink);margin-left:-2px;font-weight:600;min-width:44px}
+.tools button:first-child{margin-left:0}
+.tools button:hover{background:#0001}
+.tools button[aria-pressed=true]{background:var(--ink);color:#fff}
+.how{font-size:15px;margin-top:10px}
+.solo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:clamp(28px,5vw,72px)}
+.solo{grid-template-rows:1fr auto;row-gap:0}
+.solo .stage{aspect-ratio:1/1.05;grid-column:2;grid-row:1/3}
+.solo>div:first-child{align-self:end}
+.solo .hold{align-self:start}
+.solo h2+p{margin-top:20px}
+.solo p{max-width:52ch}
+.wide .stage{aspect-ratio:16/9;margin-top:26px}
+.wide .tools{margin-top:6px}
+
+/* The ambush: a clock to drag, and a numbered pin over each trapdoor */
+.clock{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:14px}
+.clock[hidden],.pin[hidden]{display:none}
+.clock label{font-weight:600}
+.clock input{flex:1 1 220px;height:30px;accent-color:var(--accent);margin:0}
+.clock output{font-variant-numeric:tabular-nums;min-width:56px}
+.clock button{padding:9px 15px;background:var(--ink);color:#fff;border:0;font-weight:600;min-width:208px}
+.pin{position:absolute;transform:translate(-50%,-100%);background:var(--paper);border:2px solid var(--ink);padding:2px 9px;font-weight:600;font-size:15px;line-height:1.35;pointer-events:none;white-space:nowrap}
+.pin.up{background:var(--ink);color:#fff}
+
+.pair figcaption{max-width:46ch}
+.big{margin-top:36px}
+.slips{margin-top:clamp(52px,7vw,92px)}
+.points a{font-weight:600}
+
+@media(max-width:860px){
+  .solo{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:18px}
+  .solo .stage{grid-column:1;grid-row:2}
+  .wide .stage{aspect-ratio:1/1}
+}
+@media(max-width:520px){
+  .big{grid-template-columns:1fr}
+  .tools button{padding-inline:12px}
+}

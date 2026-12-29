@@ -1,0 +1,26 @@
+{
+  "draft": true,
+  "title": "Studying a 2000 game before rebuilding it",
+  "short": "Studying the original",
+  "posted": "2026-12-25T12:00:00-05:00",
+  "updated": "2026-12-29",
+  "about": "What we learned from taking Gunman Chronicles (2000) apart before remaking it, with the original trooper and a level yard you can turn around.",
+  "status": "In progress",
+  "cutout": "cutout",
+  "then": "shot_original",
+  "now": "shot_concept",
+  "back": "#cfc3b2",
+  "wide": true,
+  "alt": [
+    "A screenshot of the original game: a robot walking under a huge dish",
+    "Concept art of the same scene, from the same spot"
+  ],
+  "lessons": [
+    "Check a reference against a second one before writing its numbers down.",
+    "Let concept art decide how it looks, and the level decide how it works.",
+    "Find a reference you can turn around and measure, not only look at.",
+    "The most important part of a place may not show in any picture of it.",
+    "Test a plan on the hardest corner, not the flattest one.",
+    "Read the version you’re using, not the one you remember."
+  ]
+}

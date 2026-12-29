@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studying a 2000 game before rebuilding it</title>
+<meta name="description" content="What we learned from taking Gunman Chronicles (2000) apart before remaking it, with the original trooper and a level yard you can turn around.">
+<meta property="og:title" content="Studying a 2000 game before rebuilding it">
+<meta property="og:description" content="Turn the original around, measure it, then find out you measured the wrong robot.">
+<meta property="og:image" content="https://dylanisom1-lgtm.github.io/Lessons-Learned/studying-the-original/img/share.jpg">
+<link rel="icon" href="../shared/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared/fonts.css?v=0ae567d9">
+<link rel="stylesheet" href="../shared/base.css?v=2d35d55d">
+<link rel="stylesheet" href="style.css?v=0599e519">
+</head>
+<body>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <a class="home" href="../">Lessons learned</a>
+      <h1>Studying a 2000 game before rebuilding it</h1>
+      <p>We’re remaking <i>Gunman Chronicles</i> for Unreal Engine 5. Before building much, we took the original apart and turned it into references we can walk around, measure and check our own work against.</p>
+      <p>It’s a post about knowing what you’re working on, including the day we found out we didn’t.</p>
+    </div>
+    <img src="img/hero.webp" width="1500" height="1285" alt="A canyon yard with a tiled farmhouse, cut away like a model. The left half has the original game’s paint, and the right half shows only plain shapes">
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Three references, one job each</h2>
+    <p class="lead">The original game is our case study and our ground truth. When we rebuild something, it has to answer to the real thing, not to how anyone remembers it.</p>
+    <ul class="points">
+      <li><b>The original models</b>Shape, size and movement. A <a href="https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/source-models">viewer in the browser</a> opens 299 of them, with 1,651 animations.</li>
+      <li><b>The original levels</b>Distance, layout and timing. A <a href="https://dylanisom1-lgtm.github.io/Gunman_Chronicles/source-levels/">second viewer</a> opens all 72 maps and shows every door, light and hidden trigger.</li>
+      <li><b>The concept art</b>The look we’re heading for. <a href="https://dylanisom1-lgtm.github.io/Gunman_Chronicles/#guide/concepts">Six old screenshots</a>, each repainted from the same spot.</li>
+    </ul>
+    <p class="lesson">The originals tell us if we’re faithful. The concept art tells us where to end up.</p>
+  </div>
+</section>
+
+<section class="back">
+  <div class="wrap solo" data-viewer="gunman" data-paint="img/gunman_paint.webp">
+    <div>
+      <h2>A soldier you can walk around</h2>
+      <p>This is the original trooper, taken from the game’s own files. His body is 550 triangles, and his shotgun is another 104.</p>
+      <p>A picture shows one side of him. The model answers questions. You can see what’s on his back, how he carries the gun and how far he gets with each step. His walk covers about 3.8 meters in two and a half seconds, if one unit in the game is one inch.</p>
+      <p>His <a href="../gunman-trooper/">remake</a> is judged against this.</p>
+    </div>
+    <div class="stage">
+      <img class="poster" src="img/gunman_still.webp" alt="The original trooper: gray cap and sleeves, brown vest and pack, a shotgun across his chest" loading="lazy">
+      <canvas tabindex="0" role="application" aria-label="The original trooper in 3D. Arrow keys turn him, plus and minus zoom."></canvas>
+    </div>
+    <div class="hold">
+      <div class="tools">
+        <div data-pick="move" role="group" aria-label="What he’s doing"><button type="button" value="Stand" aria-pressed="true">Stand</button><button type="button" value="Walk" aria-pressed="false">Walk</button><button type="button" value="Salute" aria-pressed="false">Salute</button></div>
+        <div data-pick="look" role="group" aria-label="How he’s drawn"><button type="button" value="painted" aria-pressed="true">Painted</button><button type="button" value="shapes" aria-pressed="false">Triangles</button></div>
+        <div role="group" aria-label="Zoom"><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button></div>
+      </div>
+      <p class="how">Drag to turn him, or select him and use the arrow keys.</p>
+      <p class="lesson">Find a reference you can turn around and measure, not only one you can look at.</p>
+    </div>
+  </div>
+</section>
+
+<section class="back">
+  <div class="wrap wide" data-viewer="outpost" data-paint="img/map_paint.webp" data-light="img/map_light.webp" style="padding-top:0">
+    <h2>A level you can take apart</h2>
+    <p class="lead">One yard from Outpost One, on Icnus. It’s here because we’ll be rebuilding it later. The canyon tops are cut away so you can see in.</p>
+    <div class="stage">
+      <img class="poster" src="img/map_still.webp" alt="A farmhouse with a red tiled roof in a canyon yard, with a boulder, green crates and a wall of orange rock" loading="lazy">
+      <canvas tabindex="0" role="application" aria-label="A yard from Outpost One in 3D. Arrow keys turn it, plus and minus zoom."></canvas>
+      <span class="pin" hidden>1</span><span class="pin" hidden>2</span><span class="pin" hidden>3</span><span class="pin" hidden>4</span>
+    </div>
+    <div class="clock" hidden>
+      <label for="when">Time since the tripwire</label>
+      <input id="when" type="range" min="0" max="1.5" step="0.01" value="0">
+      <output for="when">0.00 s</output>
+      <button type="button">Play at quarter speed</button>
+    </div>
+    <div class="tools">
+      <div data-pick="place" role="group" aria-label="Where to look"><button type="button" value="all" aria-pressed="true">The yard</button><button type="button" value="ambush" aria-pressed="false">The ambush</button></div>
+      <div data-pick="look" role="group" aria-label="How it’s drawn"><button type="button" value="painted" aria-pressed="true">Painted</button><button type="button" value="shapes" aria-pressed="false">Plain shapes</button></div>
+      <div role="group" aria-label="Zoom"><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button></div>
+    </div>
+    <p class="how">Drag to turn it, or select it and use the arrow keys.</p>
+    <ul class="points">
+      <li><b>Plain shapes</b>This is what a first rebuild has to get right: where the walls, roofs and cover are, before any art.</li>
+      <li><b>The ambush</b>Four bandits hide under trapdoors, and one invisible tripwire sets them all off. The level’s files hold the timing. The first lid is told to open at once, and the last man is told to move nine tenths of a second later. Each number turns dark when its man gets his signal.</li>
+    </ul>
+    <p class="lesson">The most important part of a place may not show in any picture of it.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Before and after, from the same spot</h2>
+    <p class="lead">The director had old screenshots of the game repainted by an image generator. The camera stays put, or close to it, so the two can be compared piece by piece. Keep the big, simple shapes. Make every surface look real.</p>
+    <div class="pair big">
+      <figure><img src="img/shot_original.webp" width="960" height="720" alt="The original game: a squat robot walks across sand under a huge dish, with a stone wall behind it" loading="lazy"><figcaption>Before: a screenshot of the original game</figcaption></figure>
+      <figure><img src="img/shot_concept.webp" width="960" height="720" alt="The same scene repainted with rusted orange armor, soft sunlight and detailed stone" loading="lazy"><figcaption>After: the concept art we’re working towards. This look hasn’t been built yet</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="back">
+  <div class="wrap">
+    <h2>How we check a rebuild</h2>
+    <p class="lead">The robot’s yard went first. It’s part of a level called Shield Tower Maintenance.</p>
+    <ol class="steps">
+      <li><b>Measure the original</b>Every wall, ramp and door gets a size, taken from the level’s files.</li>
+      <li><b>Rebuild it plain</b>101 simple blocks and one sheet of ground. No art yet, so nothing can hide a mistake.</li>
+      <li><b>Look from the same spot</b>Both versions are drawn from one camera, side by side.</li>
+      <li><b>Let a script keep score</b>It tried about 295,000 points on the surfaces a player can see. For every part of the yard, at least 99% were within 10 cm of the original. The worst was 23 cm off.</li>
+    </ol>
+    <div class="pair big">
+      <figure><img src="img/yard_original.webp" width="960" height="628" alt="The original yard: a dish on a bunker with teal doors, a metal ramp and a stone wall with round vents" loading="lazy"><figcaption>The original level</figcaption></figure>
+      <figure><img src="img/yard_rebuilt.webp" width="960" height="628" alt="The same view in plain brown shapes, with a gray box on the sand" loading="lazy"><figcaption>Our plain rebuild. The gray box saves a place for the robot</figcaption></figure>
+    </div>
+    <p style="margin-top:28px;max-width:66ch">There’s a reason for the blocks. The director wants a level builder inside the game, good enough to rebuild the original campaign with. This yard is the first level written in the kind of file it would save. The builder itself doesn’t exist yet.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What went wrong</h2>
+    <p class="lead">Having references isn’t the same as knowing them.</p>
+
+    <article class="case">
+      <div class="pair">
+        <figure><img src="img/robot_wrong.webp" width="700" height="800" alt="A smaller robot with smeared brown metal and black arms and feet covered in thin white lines" loading="lazy"><figcaption>The one we measured: 2.7 m tall and half painted</figcaption></figure>
+        <figure><img src="img/robot_right.webp" width="700" height="800" alt="The finished robot, taller, with rusty armor, a ribbed gray chest and a blue eye" loading="lazy"><figcaption>The one in the game: 3.8 m tall and finished</figcaption></figure>
+      </div>
+      <div>
+        <h3>We measured the wrong robot</h3>
+        <p>Claude, the AI doing the measuring, looked up the robot’s name in the level and found a model with the same name. It wrote down that the robot was 2.7 meters tall and that its paint was missing. Both went into our notes.</p>
+        <p>It was a leftover. Its arms and feet still have the blank guides an artist paints over. The finished robot sits in the same collection under a different name.</p>
+        <p>We only noticed while making this page, with every machine in the collection laid out beside the old screenshot. Another level settled it: it asks this robot for a move the leftover doesn’t have. The notes and the level file are now fixed.</p>
+        <p class="lesson">Check a reference against a second one before you write its numbers down.</p>
+      </div>
+    </article>
+
+    <article class="case flip">
+      <div class="pair">
+        <figure><img src="img/door_level.webp" width="960" height="720" alt="The original bunker: teal double doors at the top of a metal ramp and walkway" loading="lazy"><figcaption>The level: elevator doors and a ramp</figcaption></figure>
+        <figure><img src="img/door_concept.webp" width="960" height="720" alt="The concept art’s bunker: an open alcove with a wooden ladder and no ramp" loading="lazy"><figcaption>The concept art: a ladder, and no way up</figcaption></figure>
+      </div>
+      <div>
+        <h3>The concept art lost the front door</h3>
+        <p>The mood is right, but the elevator doors became a ladder, the ramp vanished and the “Shield Tower” sign was gone. The screenshot it was painted from doesn’t fully match the finished game either.</p>
+        <p>Built from the picture alone, the yard would have lost the elevator that leads to the next level. So we listed every difference, with a suggestion for each. The doors and ramp stay. The rust and the light come from the concept art.</p>
+        <p class="lesson">Let concept art decide how it looks, and the level decide how it works.</p>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="pair">
+        <figure><img src="img/mound_original.webp" width="960" height="628" alt="The original rock mound behind a walkway on tall legs" loading="lazy"><figcaption>The original rock</figcaption></figure>
+        <figure><img src="img/mound_rebuilt.webp" width="960" height="628" alt="The same mound rebuilt from plain angular solids" loading="lazy"><figcaption>Rebuilt from solid pieces</figcaption></figure>
+      </div>
+      <div>
+        <h3>The hill was hollow</h3>
+        <p>The first plan stored all the ground as a grid of heights, like a sheet draped over the land. A sheet can’t hold an overhang, and parts of this rock hang over empty space.</p>
+        <p>The rock is now 37 solid pieces recovered from the original level. The sheet only does the sand and the lower slopes.</p>
+        <p class="lesson">Test a plan on the hardest corner, not the flattest one.</p>
+      </div>
+    </article>
+
+    <div class="slips">
+      <h3>Smaller slips</h3>
+      <ul class="points">
+        <li><b>An engine from memory</b>Claude explained from memory how Unreal lights shapes that are made while a game runs. In the version we use, the setting it had in mind no longer does anything. Reading that version’s own code settled it.</li>
+        <li><b>A sun straight overhead</b>The original yard’s sun points straight down, and the concept art’s hangs low. Our level file uses a low angle, but it’s a guess until we test the light.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="deep">
+  <div class="wrap">
+    <h2>What we’d do differently</h2>
+    <p class="lead">Claude’s suggestions, from the one that got the robot wrong.</p>
+    <ul class="points">
+      <li><b>Give each reference one job</b>Then write down which one wins when they disagree.</li>
+      <li><b>Lay out everything first</b>Look at the whole collection before picking a piece. Leftovers and finished work can sit side by side.</li>
+      <li><b>Save the camera with the picture</b>The next version can then be taken from exactly the same spot.</li>
+      <li><b>List the differences before building</b>A list is easier to change than a wall.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Where it stands</h2>
+    <dl class="status">
+      <div><dt>Done</dt><dd>Viewers for the models and levels, six before-and-after pairs, and one yard rebuilt as plain shapes</dd></div>
+      <div><dt>Now</dt><dd>Getting that yard into Unreal. The loader is written, but it hasn’t been run there yet</dd></div>
+      <div><dt>Next</dt><dd>A third picture for the robot’s yard, taken in Unreal from the same spot. Outpost One comes later</dd></div>
+    </dl>
+    <p class="fine">Dated 25 December 2026. Last updated 29 December 2026, so it includes work from the days between.</p>
+    <p class="fine">A fan project, not affiliated with the makers of <i>Gunman Chronicles</i>. The trooper, the robots, the levels and the old screenshot belong to the game’s owners and are shown here for study. The concept art is AI-generated. Claude did the measuring and made the plain rebuild and this page.</p>
+  </div>
+</section>
+
+<script src="data.js?v=12e66a71" defer></script>
+<script src="app.js?v=7267de4f" defer></script>
+</body>
+</html>
