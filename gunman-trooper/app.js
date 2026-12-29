@@ -4,7 +4,8 @@ const $ = s => document.querySelector(s), pic = n => `img/${n}.webp`;
 // ---- Stage scrubber ----
 const range = $('#range'), fig = $('#figure'), last = STAGES.length - 1;
 range.max = last;
-fig.innerHTML = STAGES.map((s, i) => `<img ${s.scene ? 'class="town"' : ''} src="${pic(s.img)}" data-i="${i}" alt="" ${i > 2 ? 'loading="eager" fetchpriority="low"' : ''}>`).join('');
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+fig.innerHTML = STAGES.map((s, i) => s.video ? `<video class="studio" src="img/${s.img}.mp4" poster="${pic(s.img)}" data-i="${i}" muted loop playsinline preload="none" ${still ? 'controls' : ''}></video>` : `<img ${s.scene ? 'class="town"' : s.studio ? 'class="studio"' : ''} src="${pic(s.img)}" data-i="${i}" alt="" ${i > 2 ? 'loading="eager" fetchpriority="low"' : ''}>`).join('');
 $('#ticks').innerHTML = STAGES.map((s, i) => `<li><button type="button" data-i="${i}" aria-label="${s.name}" tabindex="-1">${s.short}</button></li>`).join('');
 const show = i => {
   i = Math.max(0, Math.min(last, i));
@@ -12,7 +13,12 @@ const show = i => {
   range.value = i;
   range.style.setProperty('--p', `calc(23px + (100% - 46px) * ${i / last})`);
   range.setAttribute('aria-valuetext', s.name);
-  fig.querySelectorAll('img').forEach(e => { const on = +e.dataset.i === i; e.classList.toggle('on', on); e.alt = on ? `The trooper at the ${s.name.toLowerCase()} stage` : ''; });
+  fig.querySelectorAll('[data-i]').forEach(e => {
+    const on = +e.dataset.i === i, label = on ? `The trooper at the ${s.name.toLowerCase()} stage` : '';
+    e.classList.toggle('on', on);
+    if (e.tagName === 'VIDEO') { e.setAttribute('aria-label', label); on && !still ? e.play().catch(() => {}) : e.pause(); } else e.alt = label;
+  });
+  $('.hero').classList.toggle('studio-dark', !!s.studio); $('.hero').classList.toggle('studio-light', !!s.video);
   $('.hero').classList.toggle('dark', !!s.scene);
   box.querySelector('h2').textContent = s.title;
   box.querySelector('.did').textContent = s.did;
@@ -46,7 +52,7 @@ const pickJob = k => {
 lanes.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pickJob(b.dataset.k); });
 pickJob('1,0');
 const first = lanes.querySelector('[aria-pressed=true]');
-if (lanes.scrollWidth > lanes.clientWidth + 40) lanes.scrollLeft = first.offsetLeft - 160;
+if (first.offsetLeft + first.offsetWidth > lanes.clientWidth) lanes.scrollLeft = first.offsetLeft - 160;
 
 // ---- Small tests ----
 $('#tests-list').innerHTML = TESTS.map(t => `<div><img src="${pic(t.img)}" alt="${t.small}" loading="lazy"><h3>${t.small} <span>before ${t.big}</span></h3><p>${t.r}</p></div>`).join('');
@@ -87,6 +93,13 @@ const pickPart = i => {
 [parts, page].forEach(n => n.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) pickPart(+b.dataset.i); }));
 pickPart(0);
 
-$('#ideas').innerHTML = IDEAS.map(i => `<li><b>${i.t}</b>${i.d}</li>`).join('');
+$('#ideas').innerHTML = IDEAS.map(i => `<li><b>${i.t}</b>${i.d}${i.s ? `<i>${i.s}</i>` : ''}</li>`).join('');
+
+// ---- Short loops play only while they can be seen ----
+document.querySelectorAll('.film video').forEach(v => {
+  if (still) { v.controls = true; return; }
+  v.addEventListener('click', () => v.paused ? v.play() : v.pause());
+  new IntersectionObserver(([e]) => e.isIntersecting ? v.play().catch(() => {}) : v.pause(), { threshold: .3 }).observe(v);
+});
 $('#updated').textContent = UPDATED;
 }

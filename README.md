@@ -6,6 +6,7 @@ A record of learning new things by making them: what got built, what went wrong,
 
 | Entry | What it is | Status |
 |---|---|---|
+| [Building a tank by remote control](https://dylanisom1-lgtm.github.io/Lessons-Learned/workflow-automation/) ([files](workflow-automation)) | Workflow automation: one AI directing others, with a person approving each stage | In progress |
 | [Rebuilding a 550-triangle soldier](https://dylanisom1-lgtm.github.io/Lessons-Learned/gunman-trooper/) ([files](gunman-trooper)) | Directing AI agents to remake a trooper from *Gunman Chronicles* (2000) for Unreal Engine 5 | In progress |
 
 ## Adding an entry

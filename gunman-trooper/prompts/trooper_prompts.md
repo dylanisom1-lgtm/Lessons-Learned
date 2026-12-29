@@ -705,44 +705,593 @@ Save everything. STOP and show me.
 
 ---
 
-## 8. Rig and walk
+## 7c. Hair and skin at game distance (08.04)
+
+Run this after 08.03, with the same agent, before rigging.
 
 ```text
-GOAL
-Put the new trooper on [the MetaHuman skeleton from prompt 3b] and carry over the original walk.
+08.03 is approved for the gloves, knee guards, wrist cuffs, cap fit, collar, face rig and performance.
+One short round on the head before rigging. Save it as 08.04 and keep every earlier version.
+
+BEFORE YOU START
+- Work on the 08.03 copies. Never change /Game/Characters/Trooper/MHC_Trooper_Head_FINAL or its materials.
+- Find the cause of each problem before changing anything, and tell me what it was.
+
+1. BEARD AND EYEBROWS AT 3 METERS (most important)
+   Up close they are good hair. In 14_Town they turn into flat brown shapes with a jagged cut edge, and
+   the three-quarter view has two pale vertical stripes down the beard. In Town_Matched the lit side is
+   speckled gold. Players will see him at these distances most of the time.
+   - Check first whether the hair is switching to its simplified version (cards or mesh) too early.
+     Report which version is showing at each distance.
+   - Keep real strands on the beard and eyebrows out to about 6 to 8 m.
+   - Then fix the simplified version, so the change is hard to notice: same shape, same color, soft edge,
+     no stripes, no gold speckles.
+2. BEARD COLOR
+   In neutral light the beard is almost pure black, about 3 sRGB, so the strands disappear. On
+   head_reference.png it is about 34, 28, 24: very dark brown with lighter strands.
+   - Compare it with the approved head in the same light first. If 08.03 is darker, a setting was lost
+     when the beard was restored. Fix that.
+   - If they match, lighten the copy until single strands show in neutral. Keep it dark brown. Don't
+     change its shape or thickness. Match the eyebrows to it.
+3. DUST AND SWEAT
+   I can't see the difference between off and on. At 0.83 the skin changes by about 1 step out of 255.
+   - Check that the dust mask is really reaching the skin, then raise the range.
+   - At the default setting, dust should be easy to spot at 40 cm beside the clean face, and only just
+     visible at 3 m: thin tan dust in the forehead lines, beside the nose, under the eyes, on the
+     cheekbones and on the neck above the collar, plus two or three faint smudges.
+   - Sweat should show as a slight shine on the nose, temples and forehead.
+   - Set both sliders so 0.5 is the look I described, and 0 is still the approved face.
+4. SMALL SKIN AND HAIR FLAWS
+   Check each one on the approved head too, and tell me if it was already there.
+   - A thin pale line runs straight down the middle of the hair at the back of the head.
+   - The hair outline at the back of the neck has a blue-green fringe in profile.
+   - The skin just in front of the earlobe looks yellow and stretched.
+5. MATCH THE REST OF THE STEEL
+   The forearm device frames, the round hip discs and the metal belt clips still have the old flat cream
+   finish beside the new steel. Give them the same metal treatment, with less rust on the small parts.
+   Leave the waist computer, pack panel, buckles and buttons alone.
+
+SHOW ME
+- Head in the town at 1, 2, 3, 5, 8 and 12 m, front and three-quarter. Crop each to the same head size, and
+  label it with the hair version showing.
+- A short video moving from 1 m to 12 m, so I can see any pop.
+- Neutral: beard beside head_reference.png and the approved head, all in matching crops.
+- Face at 40 cm: sliders at 0, 0.5 and 1.
+- Back of the head, the profile neckline and the earlobe, before and after.
+- One forearm, one hip disc and one belt clip, before and after.
+- GPU time in the town for one and four troopers, at 1920 x 1080, with the hair change in.
+Don't change the shape, UVs, skeleton, cap position, town lights or project settings. If you need to, STOP
+and ask. Save everything. STOP and show me.
+```
+
+---
+
+## 7d. Beard color and head-swap test (08.05)
+
+Run this after 08.04, with the same agent. It is the last round before rigging.
+
+```text
+08.04 is approved for strand distance, performance, the hairline, ear and steel fixes. Two parts: a small
+color correction, then a head-swap test. Save the correction as 08.05. Keep every earlier version, and never
+change the approved MetaHuman or its materials.
+
+PART A. BEARD AND DUST
+1. My beard target was wrong. I took it from a photo that is lit much brighter than L_Look_Neutral, so the
+   beard now reads as gray in neutral, and sandy blond on the sunlit side in the town at 1 to 3 m.
+   - Judge it by eye against the skin next to it, not by matching the photo's numbers.
+   - He has dark brown, nearly black hair. Aim for an average of about 18 to 22 sRGB on the chin in
+     neutral, with the mustache no lighter than the chin.
+   - The reference looks rich because dark hair and dark gaps sit beside a few bright strands. 08.04
+     lifted everything evenly. Bring the darkest hairs and gaps back down, and keep only a scattering of
+     lighter strands.
+   - In the town's sun it should be dark brown with warm glints. No blond, no gold patch on the chin.
+   - Match the eyebrows, and match the simplified version so the change at 7.5 m stays hidden.
+2. Dust is visible now, but it looks like yellow skin under the eyes and like bruises on the cheeks.
+   - Make it finer and grainier, and closer to the uniform's dust color. Less yellow.
+   - The two dark cheek smudges sit at almost the same height on both sides. Move one to the jaw or temple
+     and make both fainter.
+   - Leave the sweat as it is.
+3. The change at 7.5 m still flashes brighter for a few frames. Make one attempt to remove it. If it needs a
+   project setting, leave it and tell me what the setting is.
+
+PART B. HEAD-SWAP TEST
+This only proves the system works. It is not a finished character.
+1. Add a Head option to BP_Trooper that sets the face, hair, eyebrows, facial hair and skin together. The
+   approved head stays the default and must look the same as before.
+2. Duplicate the approved MetaHuman under a new name. Keep its body exactly the same. Give the copy a clearly
+   different face, skin tone, and short hair that fits under the cap.
+3. Give it the same strand distances and dust and sweat sliders.
+
+SHOW ME
+- Neutral: the reference, the approved head, 08.04 and 08.05, as matching beard crops, then full faces.
+- Town: 08.04 and 08.05 at 1, 2 and 3 m, front and three-quarter.
+- Face at 40 cm with dust at 0 and at the default.
+- Both troopers side by side in neutral: front, three-quarter, profile and back.
+- The second head turned left and right, looking up and looking down, with collar and cap close-ups.
+- The same open-mouth, raised-brow expression on both.
+- The extra memory the second head uses, and GPU time with two of each in the town.
+Don't change the shape, UVs, skeleton, cap position, lights or project settings. If you need to, STOP and
+ask. Save everything. STOP and show me.
+```
+
+---
+
+## 8. Rig and walk
+
+Three rounds, each reviewed before the next. Approve one before you paste the next.
+
+### 8a. Make him bend (09.01)
+
+```text
+08.05 is approved for the beard color, the dust and the head-swap system. Now we rig him, in three rounds:
+8a makes his body and clothes bend well, 8b makes him walk with the shotgun, 8c handles loose parts and
+weapon pickup. This is 8a only. Save it as 09.01 and keep every earlier version.
+
+BEFORE YOU START
+- Check free space on C:. If it is under 15 GB, STOP and tell me.
+- Re-read AGENTS.md.
+
+PART A. TWO QUICK CHECKS
+1. In 05_Swap.png the default head has the old, almost black beard: about 2 sRGB on the chin. In
+   01_Neutral.png the same beard is about 20 to 24. Find out why. BP_Trooper's default Head must use the 08.05
+   beard, eyebrows and dust, including after switching to the test head and back.
+2. Your report didn't mention the forearm frames and hip discs. If you haven't done them: keep the 08.04
+   steel, bring back about half of the rust and grime they had in 08.03, around the screws, in the inside
+   corners and in the grooves, and dull the bright outer ring of the discs a little. Leave the belt clips,
+   cuffs and knee guards alone.
+
+PART B. MAKE HIM BEND
+Use the 342-bone MetaHuman body skeleton he already has. Don't add, rename or move bones. Work in Blender,
+then update the meshes in Unreal. You may change skin weights and add corrective shapes. The A-pose must look
+exactly the same as 08.05.
+1. First show the problem: test the current weights in the poses listed below, before changing anything.
+2. Weights. Cloth and body bend smoothly, with up to 8 influences per point. Use the twist bones in the
+   arms and thighs. Hard gear follows one bone at 100%: cuffs, forearm devices, knee guards, waist unit,
+   buckles, hip discs, belt clips, knife and pack hardware.
+3. Correctives. Fit_Crouch, Fit_Sprint, Fit_Aim and Fit_LookDown each fit one whole pose, so they would pop
+   in real animation. Keep them only to compare against. Where weights aren't enough, add small shapes driven
+   by the angle of one joint: each shoulder, elbow, hip and knee, left and right separately, plus the neck.
+   They must also work in combination.
+4. Known problems to fix:
+   - Shoulders: a sharp dent beside the chevron when the arms go up, and cloth under the arm that hangs
+     like a bag.
+   - Aiming: from his left, an oval patch under the armpit looks like an opening in the sleeve. Find out what
+     it is and close it.
+   - Chevrons: they stay on the outside of the arm as it turns, without twisting or stretching.
+   - Crouch: the yellow trouser stripe breaks into a zigzag at the hip.
+   - Sprint: the back leg's knee guard stands away from the knee and shows a gap behind it.
+5. Add empty sockets to the skeleton: WeaponSocket_R, WeaponSocket_L, and HolsterSocket_R on the outside of
+   his right thigh. The original gunmantrooper_ng wears a holstered gauss pistol there. Don't model it now.
+
+SHOW ME
+- The default head after switching to the test head and back, front, in neutral, beside 01_Neutral.png.
+- One forearm and one hip disc: 08.03 / 08.04 / now.
+- A-pose, 08.05 beside 09.01, front and back.
+- Before and after, front, side and back, for each pose: arms forward 90 degrees, arms out to the side 90
+  degrees, elbows bent 120, forearms turned both ways, deep crouch, sprint, two-handed aim, looking down.
+- Close-ups of the shoulder, armpit, elbow, hip stripe and back knee in the worst pose for each.
+- A short video moving slowly through all of those poses in Unreal, front and side.
+- A list of the correctives you added, and anything still pinching or clipping.
+Don't change the shape, UVs, cap position, lights or project settings. If you need to, STOP and ask.
+Save everything. STOP and show me.
+```
+
+### 8a, second pass. Smooth shoulders in motion (09.01b)
+
+```text
+09.01 is approved for the steel, the head fix, the hip stripe, the elbows and the final poses. The shoulders
+break while the arms are moving between poses. Fix that before we do the walk. Save it as 09.01b and keep every
+earlier version. If C: has under 15 GB free, STOP and tell me.
+
+WHAT I SEE IN Trooper_09_01_Motion.mp4
+- 1.3 to 1.8 s, arms rising forward: a sharp peak grows on top of each shoulder, then disappears when the
+  arm arrives. It is back from 3.0 to 3.4 s, moving from forward to side, and worse on his right.
+- 1.4 to 3.9 s, front view: thin loops of cloth hang under both armpits, with daylight showing through. The
+  right one also shows faintly during the aim.
+- 3.0 to 3.8 s: the chevrons slide over the top of the shoulder, vanish, and slide back.
+The end poses look right, so testing only those hid the problem.
+
+1. FIND THE CAUSE FIRST
+   Scrub both arm raises slowly with all correctives off, then on. Tell me which part is at fault:
+   - the skin weights,
+   - a corrective that starts too early or too late,
+   - the forward and side correctives overlapping halfway between them,
+   - the MetaHuman body's own shoulder helper bones pushing at the same time as ours, or
+   - the upper arm twisting along its length.
+2. FIX IT
+   - The shoulder must stay smooth at every angle, not only at 90 degrees. Set up shapes or weights for the
+     in-between angles too, including diagonals between forward and side.
+   - Handle twist separately from raising, so the chevrons stay on the outside of the arm.
+   - Let the collarbone rise a little as the arm goes up, as a real shoulder does, if the rig allows it.
+   - Keep the sleeve and jacket joined under the arm. No loops, no gaps, no light showing through.
+   - Prefer the simplest fix. If fewer correctives work better, use fewer.
+3. SMALL REGRESSION
+   In the sprint, the yellow stripe above the back knee now has a sharp kink. It was smooth in 08.05.
+4. SOCKETS
+   My instruction put the sockets on the shared MetaHuman plugin skeleton. An engine update could wipe them, and
+   they affect other projects. Move them onto the trooper's own body mesh inside the project as mesh sockets,
+   then restore the plugin skeleton from your backup. If that can't work, leave it and tell me why.
+
+SHOW ME
+- Stills every 15 degrees, from arms down to 90, front, side and back, for: arms forward, arms to the side,
+  and arms diagonal. Then every 15 degrees from forward to side with the arms held at 90.
+- The same five moments from the old video, before and after: 1.5, 1.75, 2.0, 3.25 and 3.5 s.
+- Armpit close-ups from the front and from below at the worst angle.
+- The back knee in the sprint: 08.05 / 09.01 / now.
+- A slow video, zoomed in on the chest and shoulders: front, side and back. Raise forward, sweep to the side,
+  lower, raise diagonally, then into the aim and back.
+- Proof that all three sockets still work, and where they are stored now.
+The A-pose must stay exactly the same. Don't change the shape, UVs, bones, cap position, lights or project
+settings. If you need to, STOP and ask. Save everything. STOP and show me.
+```
+
+### 8b. Walk with the shotgun (09.02)
+
+```text
+09.01b is approved for how he bends. This is round 8b: he walks with the shotgun. Save it as 09.02 and keep
+every earlier version. If C: has under 15 GB free, STOP and tell me.
 
 FACTS ABOUT THE ORIGINAL WALK
-- Clip "Shotgunwalk": 2.44 s, 25 keys per second, loops cleanly.
+- gunmantrooper has two clips named "Shotgunwalk". Use the common one, clip number 2 counting from 0, weight 5.
+  Clip 3 is a rarer, lower walk. Leave it for later.
+- Clip 2: 2.44 s, 25 keys per second, loops cleanly.
 - Forward travel is on the bone "general", not on the root. It covers 3.73 m, about 1.5 m/s.
-- Every vertex follows exactly one bone. Do not copy those weights.
-- The shotgun is rigidly attached to general_R_Hand.
+- The shotgun is rigidly attached to general_R_Hand. The original has no finger movement.
+- He carries it low across his body with both elbows bent. He is not aiming. While walking, the muzzle points
+  forward, a little to his left and slightly down, and it sways with his steps.
+- While standing in "Shotgunidle", the muzzle points up instead. Use the common one, clip 0: 31 keys at 20 per
+  second. The change between the two happens as he starts and stops walking.
+- Study both clips yourself before you start. If anything here doesn't match them, the clips are right.
 
 DO
-- Skin cloth and body smoothly, with up to 8 influences. Use the skeleton's twist bones
-  in the arms and thighs. If it has none, tell me before adding any. Weight hard gear 100% to one bone.
-- The current correctives (Fit_Crouch, Fit_Sprint, Fit_Aim, Fit_LookDown) each fit one whole pose, so
-  they would pop or misfit in real animation. Keep them only as targets to compare against. Improve the
-  weights first. Then add small correctives per joint, driven by that joint's angle: each hip, knee,
-  shoulder and elbow, left and right separately, plus the neck. The waist unit and other rigid gear must
-  stay solid with any mix of them.
-- The sleeve chevrons must stay on the outside of the arm as it turns, without twisting or stretching.
-- Fix the shoulders when the arms are raised. A sharp dent forms on top of the shoulder beside the
-  chevron, and the cloth under the arm hangs like a bag. Fix the weights first. If that isn't enough,
-  add corrective shapes for arms raised to the side and arms forward. The A-pose must not change.
-- Fix the knees and hips too. In the crouch, the yellow trouser stripe breaks into a zigzag at the hip.
-  In the sprint, the back leg's knee guard stands away from the knee and shows an open gap behind it.
-- Attach the shotgun through a hand socket, using GRIP_R. Use IK to keep the left hand on GRIP_L.
-- Retarget the walk with Unreal's IK Retargeter. The two rigs need matching poses first, so pose the
-  original to the new skeleton's reference pose instead of using its curled rest pose.
-- Move forward travel onto the root bone. Keep hip sway on the pelvis.
-- Pose the fingers around the grip and fore-end. The original has none.
-- Add light physics to the backpack flap, loose straps and pouch.
+1. Move the walk onto the new skeleton with Unreal's IK Retargeter. The two rigs need matching poses first, so
+   pose the original to the new skeleton's reference pose instead of using its curled rest pose.
+2. Put forward travel on the root bone. Keep hip sway on the pelvis. Lock the feet to the ground.
+3. Follow "Characters and weapons" in AGENTS.md. The shotgun stays its own asset, held by WeaponSocket_R at
+   GRIP_R. Use IK to keep the left hand on GRIP_L, with a switch that fades it out.
+4. Pose the fingers around the grip and fore-end.
+5. Do the original's common Shotgunidle the same way, and blend smoothly between standing and walking.
+6. With his arms low, the shoulders look a little padded. The original is broad there too, so keep him broad.
+   Compare them side by side while he walks. If his shoulders look wider or puffier than the original's,
+   add one small corrective for lowered arms. The A-pose and the raised poses must not change.
+Keep the character of the original movement. Fix only what is broken by the higher detail.
 
-CHECK
-- Export a video of the walk from the front, side and back, beside the original.
-- Feet do not slide. Shoulders, elbows and knees do not pinch, including in the two-handed aim. The pack, cuffs and knee guards do not clip.
-- The loop has no pop at the seam.
-STOP and show me.
+SHOW ME
+- Video of the walk from the front, side and back, beside the original at the same size and speed.
+- Video of idle to walk to idle, in the town at 3 m and 8 m.
+- One standing and one walking moment beside the original, front, side and three-quarter, at the same size.
+- Close-ups of both hands on the gun, and of the feet touching the ground.
+- The shoulders and armpits during the walk, close up, front and back.
+- Any place where the feet slide, the loop pops, or the pack, cuffs, gun or knee guards clip.
+Don't change the shape, UVs, skeleton, lights or project settings. If you need to, STOP and ask.
+Save everything. STOP and show me.
+```
+
+### 8b, second pass. Hips, lean and gun carry (09.02b)
+
+```text
+09.02 is approved for foot contact, the loop, the hand grip and the shoulders. The hips, the lean and the gun
+carry don't match the original yet. Save this round as 09.02b and keep every earlier version. If C: has under
+15 GB free, STOP and tell me.
+
+WHAT WENT WRONG
+1. BELT SWAY. In the original, "general Pelvis" turns 34 degrees left to right during the walk, but no part of
+   the body is attached to that bone. Nobody ever saw it. The original's belt, pouch and hips follow "general
+   Spine", which turns only 8 degrees, and the thighs hang from Spine too. We copied the hidden bone onto a
+   pelvis that carries the whole belt, so ours swings about 38 degrees.
+2. LEAN. The original leans his body forward about 10 degrees while walking. Ours is upright, with his belly
+   forward and his arms stretched out in front.
+3. GUN. My last prompt was wrong. It said the muzzle points "a little to his left". It points well across his
+   body, and he keeps the gun close.
+
+TARGETS, measured from the original clips (walk is clip 2, idle is clip 0)
+                                              Walk                 Idle
+  Hips and belt, total left-right turn        8 degrees            almost none
+  Hips, total front-back tip / side tilt      3 / 2 degrees        almost none
+  Chest, total left-right turn                13 degrees           almost none
+  Body lean, hips to base of neck             10 forward           upright
+  Gun, turned left from straight ahead        57 (49 to 69)        44
+  Gun muzzle                                  8 down (0 to 16)     19 up
+  Butt / muzzle height from the ground        114 / 102 cm         113 / 142 cm
+  Elbows (180 is straight), right / left      94 / 125             94 / 94
+  Hands ahead of the shoulders, right / left  19 / 26 cm
+
+DO
+1. Drive the new pelvis from "general Spine". Ignore the turning of "general Pelvis". Then solve the legs again,
+   keeping the feet exactly as well planted as they are now.
+2. Match the lean by bending through the whole spine, not only at the waist. Keep his head up and looking ahead,
+   with the original's small looks left and right.
+3. Bring the gun in and across his body to match the table. The butt sits beside his right ribs, with both
+   elbows bent. If the pouch, waist unit or cuffs get in the way, move the gun the smallest distance that clears
+   them, and tell me how far.
+4. Stopping now waits up to 2.44 seconds. He should be able to stop on the next footstep, within about 0.6
+   seconds, without a pop or a slide.
+5. Trousers inside the knee guards: leave them, as long as nothing shows from outside.
+Within 3 degrees or 3 cm of the table is close enough. If hitting a number makes him look worse, trust your eye
+and tell me.
+
+FIX THE COMPARISON VIDEO
+In the side view, the original's body is missing in about two thirds of the frames, and only his gun shows. That
+hid the lean. It may be disappearing because its bounds are too small. Look at every view before you send it.
+
+SHOW ME
+- The walk beside the original: front, side and back, at real speed, then the side view again at half speed.
+- The same table, with our measured numbers beside the targets.
+- One frame each at the farthest left and farthest right turn of the hips, front view, both characters.
+- Standing, walking and stopping in the town, at 3 m.
+- Close-ups of both hands, and of the gun beside the pouch, waist unit and cuffs.
+Don't change the shape, UVs, skeleton, weights, lights or project settings. If you need to, STOP and ask.
+Save everything. STOP and show me.
+```
+
+### 8b, third pass. Match the movement, not the averages (09.02c)
+
+Attach `walk_02b_problems.png`.
+
+```
+09.02b is approved for the hips, the belt and the foot planting. The arms, the head and the timing of the body
+need another pass. Save this round as 09.02c and keep every earlier version. If C: has under 15 GB free, STOP and
+tell me. walk_02b_problems.png is attached. It was measured from your 09.02b video, so its cm are approximate.
+
+WHAT WENT WRONG
+Your averages hit my table, but he moves worse than before. My table only gave averages, and an average says
+nothing about how he gets from one frame to the next. This time, match the original's whole movement.
+1. TWITCH. The gun, both hands and the right forearm hop sideways together, up to about 3 cm in a single frame,
+   often back and forth. It happens from 0.64 to 1.08 s and from 1.60 to 2.30 s. The original is smooth there.
+   They all hop together, so I suspect the gun is being moved and the arms are following it.
+2. RIGHT ELBOW. It is lifted up and out like a wing, with the forearm sloping down to the grip. The original's
+   elbow hangs low, about level with the gun.
+3. WEIGHT. His body falls into each step 1 to 2 frames too early. At about 1.84 s it drops around 3 cm in one
+   frame. The original sinks smoothly and never moves more than about 1.6 cm in a frame.
+4. HEAD. The original pushes his head forward and turns it as he walks. Ours stands straight up over the chest,
+   roughly 8 cm further back, and moves side to side about half as much. That is most of the missing menace.
+
+FIRST, FIND THE CAUSE OF THE TWITCH
+Look at the gun's position relative to the chest, frame by frame. Check for corrections keyed frame by frame to
+hit my numbers, clearance nudges away from the pouch and waist unit, elbow direction flipping, and shoulder
+corrections switching on and off. Tell me which it was. Remove the cause. Don't hide it with a smoothing filter.
+
+THEN REBUILD THE UPPER BODY FROM THE ORIGINAL CLIP
+Use clip 2, all 62 keys, as the source of the movement. Not the averages.
+1. GUN. Copy the original gun's movement relative to his chest. If it needs to move to clear the pouch, waist
+   unit or cuffs, use ONE fixed offset for the whole walk. Never a different nudge on different frames.
+2. HANDS stay locked to GRIP_R and GRIP_L.
+3. ELBOWS. Take their direction from the original's elbows, so they swing smoothly and never flip. Averages,
+   measured from the shoulder joint and relative to the chest:
+                        Out to the side     Below       Ahead
+     Right elbow        13.5 (12 to 16)     25          11 cm
+     Left elbow         4 (0 to 9)          29          8 cm
+   The right upper arm leans about 28 degrees out from straight down. Scale the distances to our arm length and
+   keep the 28 degrees. If the elbow and the gun can't both match, keep the elbow low and move the gun.
+4. BODY. Use the original's up and down, side to side and front to back movement, on the same frames. He bobs
+   about 7 cm, is lowest just after each foot lands (0.16, 0.76, 1.40, 2.00 s) and highest at 0.48, 1.08, 1.72
+   and 2.36 s. If a leg runs out of reach, bend the knee more. Never let the body snap down to meet the foot.
+5. LEGS. Feet land at 0.12, 0.68, 1.28 and 1.92 s. The knee is already bent about 25 degrees at landing, and the
+   back foot swings through quickly. Keep the planted feet as steady as they are now.
+6. HEAD AND NECK. I told you to keep his head up. That was too much. Push the neck forward the way the original
+   does, about 36 degrees from upright, spread smoothly from the upper spine to the head, with his eyes still
+   looking ahead. Bring back the original's head turns, about 34 degrees in total. The collar, beard and cap must
+   not clip or stretch.
+The original has a few small jerks of its own, mostly in the left arm. Ease those gently. Keep everything else,
+including the quick parts. Smooth does not mean soft: he should look like he is walking at someone.
+
+CHECK IT YOURSELF BEFORE YOU SEND IT
+- Plot ours over the original, frame by frame: the gun, both hands and both elbows relative to the chest, plus
+  body height, both feet and the head turn. The peaks should land within 1 frame of the original.
+- Twitch: for the gun, hands and elbows, work out position now, minus twice the last frame, plus the one before.
+  The original averages 0.2 to 0.5 cm. Ours should be no higher than the original for each part, with no single
+  spike over 1.5 cm.
+- Watch the whole loop at half speed, including the point where it repeats.
+If the numbers and your eye disagree, trust your eye and tell me.
+
+SHOW ME
+- The walk beside the original: front, side and back at real speed, then front AND side at half speed.
+- A close-up video of both arms and the gun, ours beside the original, at half speed.
+- The plots, with ours and the original on the same axes.
+- One front and one side still at 0.16, 0.48, 0.76 and 1.08 s, beside the original.
+- One extra still of his face with a slightly lowered brow and a set jaw. Don't add it to the walk yet.
+Leave the idle pose alone, but check that he can still start and stop without a pop. Don't change the shape, UVs,
+skeleton, weights, lights or project settings. If you need to, STOP and ask.
+Save everything. STOP and show me.
+```
+
+### 8b, fourth pass. Default expression (09.02d)
+
+The sleeve and elbow parts of this round were removed because they made the upper arm swell. Attach `scowl_reference.png`.
+
+```
+HIS DEFAULT FACE
+Give him a scowl as his normal expression in the walk and the idle. scowl_reference.png is attached.
+- Don't use the 09.02c study. It reads as worried or tired: the inner ends of his eyebrows sit higher than the outer
+  ends, the upper lids droop, and nothing pulls together between the brows.
+- Use "Brows lowered" from the Expression checks sheet for MHC_Trooper_Head03_07_Brows. Find the control values behind
+  that picture. If the same values look different on the current head, find out why and tell me. Check whether the
+  controls reach the game rig, and whether the eyebrow hairs still follow the skin. Don't sculpt around the problem.
+- It must match the target: the inner ends lower than the outer ends, the brows pulled in toward the nose, a crease
+  between them, and the upper lids level and tense. Mouth closed and firm, with no teeth.
+- Set it up as one adjustable expression, on top of whatever animation is playing, so later clips can change it.
+  It must also work with the Head swap option. Don't sculpt it into the head.
+- The eyebrow hairs must move with the skin, at every hair distance level. He should still blink.
+- The visor shades his eyes. Show me about 75, 100 and 125 percent of the sheet's values, at 1, 3 and 5 m under the cap.
+  Never go past the point where the skin or hairs break. Use 100 in the video.
+```
+
+### 8b, fifth pass. Back to the 09.02c arms, with the scowl (09.02e)
+
+```
+The 09.02d scowl is approved. The 09.02d arms are rejected: the right upper arm swells into a bulb and shrinks again
+during the walk (see arm_02d_problems.png). The last prompt's chevron and elbow instructions caused it. Ignore them.
+
+This round is a rollback, not a repair. Save it as 09.02e and keep every earlier version.
+1. ARMS: bring both arms back exactly as they were in 09.02c. That means the sleeve weights, twist setup, corrective
+   shapes and MetaHuman's own post-process. Don't keep any arm change from 09.02d, and don't blend the two versions.
+2. FACE: keep the 09.02d scowl exactly as it is, at 100 percent, in the walk and the idle, with both heads.
+3. CHEVRONS: leave them wherever the 09.02c sleeve puts them. It doesn't matter if they turn with the arm.
+4. Change nothing else. If the scowl depends on the 09.02d arm setup, STOP and tell me before working around it.
+If C: has under 15 GB free, STOP and tell me.
+
+In AGENTS.md, delete the rule that starts "Check limb roll as well as joint positions" and put this in its place:
+- Arm and leg shape comes before decals. A limb must keep its thickness through the whole movement, with no swelling
+  or pinching. Never re-weight, re-twist or reshape a limb to fix a badge. If a badge must be fixed, move only the badge.
+
+CHECK: play 09.02c and 09.02e together from the front, both sides and the back. Apart from the face, they must be
+identical in every frame. If they aren't, tell me where.
+
+SHOW ME one video: 09.02c, 09.02d and 09.02e side by side, from the front, his right side, his left side and the back,
+at real speed, then his right side at half speed. Nothing else is needed. Save everything. STOP and show me.
+```
+
+### 8b, sixth pass. Shoulders back in their sockets (09.02f)
+
+Attach `shoulder_slide.png`.
+
+```
+Start from 09.02e, which is the 09.02c arms with the approved scowl. If 09.02e doesn't exist yet, make it first. Save
+this round as 09.02f and keep every earlier version. If C: has under 15 GB free, STOP and tell me.
+shoulder_slide.png is attached. Look at it first.
+
+ONE PROBLEM: both upper arms look dislocated from the shoulders. It is clearest from his left side, at 9.0 s in the
+09.02d video. The arm sits too far forward on the chest. It leaves a flat pad of cloth between the arm and the armhole
+seam, and a dark hole opens at the back of the armhole when the arm swings forward. The right shoulder does it too.
+09.02b didn't have this. It started in 09.02c, when the arms were rebuilt from the original clip.
+
+FIND THE CAUSE FIRST
+Compare the collarbone and upper arm bones in 09.02b, 09.02c and the rest pose, on both sides, through all 62 keys.
+I suspect the shoulder joints were pulled forward to match the original's proportions, or so the hands could reach the
+gun. Check for any sliding or stretching between the collarbone and the upper arm. Tell me what you find.
+
+THEN FIX IT IN THE POSE, NOT IN THE SLEEVE
+1. The shoulder joints come first. The upper arm rotates in its socket and never slides away from it. The collarbone may
+   rotate a little, as a real one does when someone holds a rifle, but it can't stretch or carry the arm off the chest.
+2. If the hands then can't reach, bring the gun closer to his body with one fixed offset for the whole walk. Bend the
+   elbows as much as they need. Both hands stay on their grips.
+3. The elbow distances I gave you for 09.02c came from the original's body, which has different proportions. Ignore them.
+   Keep the elbows low and relaxed, with no chicken wing on the right.
+4. Don't change the sleeve weights, twist setup, corrective shapes, skeleton or mesh to hide this. If the pad is still
+   there with the shoulder joints in the right place, STOP and show me.
+5. Keep the legs, feet, hips, spine, head, timing and scowl as they are.
+
+CHECK BY EYE, NOT BY NUMBERS
+Look at all 62 frames from his left and from his right, brightened so the dark cloth is readable. In every frame the arm
+must grow out of the armhole like a real shoulder, with no pad behind it and no hole. If even one frame looks
+dislocated, it isn't finished.
+
+SHOW ME
+- One video, 09.02e beside 09.02f: left side, right side, front and back at real speed, then both sides at half speed.
+  Brighten the light on the uniform for this video only, so I can see the shoulders.
+- Close-up stills of both shoulders at 0, 0.4, 0.8, 1.2, 1.68 and 2.2 s of the walk.
+- What caused it, and how far the gun moved.
+Save everything. STOP and show me.
+```
+
+### 8c. Loose gear (09.03)
+
+```
+The walk, idle and scowl in 09.02f are approved and locked. Save this round as 09.03 and keep every earlier version.
+If C: has under 15 GB free, STOP and tell me.
+
+ONE JOB: make the loose gear move a little as he walks.
+1. First list the parts that would really hang or flap: the backpack flap, loose strap ends, the pouch flap and
+   anything similar. If a part has no loose end in the model, leave it rigid. Don't add new straps.
+2. Give those parts light movement. They follow the body with a small delay and settle quickly. Think heavy, worn
+   leather: no jiggling, no bouncing, and still within about a second when he stops.
+3. The attached end stays fixed. Nothing passes through the body, the arms, the gun or other gear.
+4. Use the simplest method that works and tell me which you chose. If a part needs its own bones, keep them on that
+   piece of gear. Don't add bones to the shared character skeleton.
+5. The belt, cuffs, buckles and hard parts stay exactly as they are.
+Don't touch the walk, idle, body, arms, sleeves, weights on the uniform, UVs, lights or project settings. If you need
+to, STOP and ask.
+
+CHECK IT YOURSELF: play 09.02f and 09.03 together. Apart from the loose gear, they must be identical. Then start, stop
+and turn him sharply ten times, and look for parts that get stuck, stretch or fly out.
+
+SHOW ME
+- One video, 09.02f beside 09.03: left side, right side and back at real speed, then the back at half speed.
+  Use the brighter light on the uniform.
+- A close-up of the backpack flap and straps while he walks, stops and turns.
+- GPU and CPU time in the town with four troopers walking, before and after.
+Save everything. STOP and show me.
+```
+
+### 8d. Put down and pick up (09.04)
+
+```
+09.03 is approved. Save this round as 09.04 and keep every earlier version. If C: has under 15 GB free, STOP and tell me.
+
+ONE JOB: prove he can put the shotgun down and pick it up again. This is a rough test of the attachment, not a finished
+animation. The original has no clip for it. For the crouch, use its duck_idle and ducktoidle clips (15 to 17) as the guide.
+1. GROUND. He crouches, lays the shotgun on its side, lets go and stands up. The gun stays where he left it. Then he
+   crouches, takes hold of it again and stands up into his idle.
+2. TABLE. The same on a plain table about 0.9 m high, bending only as much as he needs to.
+3. ANY WEAPON. Repeat the ground test with a plain box of a different size, with its own GRIP_R and GRIP_L, and no
+   changes to the character.
+At the moment he lets go, the gun changes from held to loose without jumping, turning or changing size. On pick-up, his
+hands go to the grips. The gun doesn't fly to his hands.
+
+HIS BODY STILL HAS TO LOOK REAL
+- The shoulders stay in their sockets, as in 09.02f. If he can't reach, bend the knees, hips and back more, or put the
+  gun closer to his feet.
+- Both feet stay planted, and the knees point the same way as the feet.
+- If the sleeves, trousers or gear look bad in the crouch, show me. Don't fix the mesh or weights in this round.
+Don't change the walk, idle, mesh, weights, shared skeleton, UVs, lights or project settings. If you need to, STOP and ask.
+
+CHECK BY EYE: go through both sides, brightened, and look for dislocated shoulders, twisted wrists, fingers passing
+through the gun, and the gun sinking into the ground or floating above it.
+
+SHOW ME
+- Video of the ground, table and box tests from the front, left and right, at real speed.
+- The frames just before, at and just after he lets go and takes hold, close up.
+- A list of anything that looks wrong in the crouch, with a still of each.
+Save everything. STOP and show me.
+```
+
+### 8e. Showpiece: original beside remake
+
+Run this once 8d is approved.
+
+```
+ONE JOB: make a showpiece of the original trooper and ours: a video of them walking side by side, and a set of matching
+stills. This is for showing people, not for checking faults. Use the latest approved trooper, and don't change him or his animation in any way.
+If C: has under 15 GB free, STOP and tell me.
+
+SETUP
+1. Make a new level, L_Showpiece, so nothing else in the project changes. Plain dark gray backdrop and floor, with soft
+   studio light bright enough to read the folds and leather of his dark uniform. Don't light the two differently.
+2. Original on the left, ours on the right. Same height, same camera, same light, and the same walk in step from the
+   first frame. Both walk in place with their feet on the floor.
+3. Show the original honestly, with its own model, textures and shotgun. Don't smooth it, sharpen it or make it worse.
+4. Small, plain labels at the bottom: "Original, 2000" and "Remake". No other text, logos or music.
+
+SHOTS, about 30 seconds in total, with whole walk loops so nothing jumps
+1. Both, full body, from the front at a slight angle.
+2. Both, full body, from his left side.
+3. The camera stays still while both turn once on the spot, slowly and smoothly, in step with each other.
+4. Both from the waist up, close enough to see the face, chest and gun.
+5. One trooper in the middle, front at a slight angle. A thin vertical line moves slowly across him and turns the
+   original into ours, in the same pose at the same moment.
+
+QUALITY: video at 1920x1080, 60 frames a second, rendered with the best offline settings that finish in a reasonable time. No
+flicker in the hair, no shimmering, no hard cut in the middle of a step.
+
+COMPARISON STILLS, 3840x2160 PNG
+Each still shows the original on the left and ours on the right, in the same pose, at the same size, with the same camera
+and light. Same small labels as the video.
+1. Full body, standing in the idle: front, front at a slight angle, left side, right side and back.
+2. Full body, mid-stride: front at a slight angle and left side, at the same moment of the walk.
+3. Close-ups: face and cap, chest and medals, sleeve badge and cuff, belt and pouches, backpack, boots, and shotgun.
+Line up the close-ups on the same feature in both. If the original has only a painted-on version of a part, show it
+as it is.
+4. One overview image with all of the full-body pairs in a neat grid.
+
+CHECK IT YOURSELF: watch the video from start to finish. Look for feet sliding or floating, the two drifting out of step, parts
+cut off by the frame, and labels covering anything.
+Then look at every still at full size, and check that each pair matches in pose, size and angle.
+
+SHOW ME
+- The finished video, under 100 MB, plus shot 5 as its own short clip.
+- All the comparison stills, plus one of shot 5 with the line halfway across.
+Keep L_Showpiece and its cameras set up so the next character can be dropped in.
+Save everything. STOP and show me.
 ```
 
 ---

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rebuilding a 550-triangle soldier</title>
-<meta name="claude:search" content="An illustrated, interactive walkthrough of rebuilding the trooper from Gunman Chronicles (2000) for Unreal Engine 5 by directing AI agents. Scrub through eleven stages, see which agent held which tool, compare mistakes before and after, and read a real prompt taken apart.">
+<meta name="claude:search" content="An illustrated, interactive walkthrough of rebuilding the trooper from Gunman Chronicles (2000) for Unreal Engine 5 by directing AI agents. Scrub through thirteen stages, see which agent held which tool, compare mistakes before and after, and read a real prompt taken apart.">
 <meta name="description" content="How one person with no modeling experience rebuilt a character from Gunman Chronicles (2000) for Unreal Engine 5 by directing AI agents: the stages, the mistakes and the prompts.">
 <meta property="og:title" content="Rebuilding a 550-triangle soldier">
 <meta property="og:description" content="The stages, the mistakes and the prompts behind an AI-directed game character.">
@@ -56,7 +56,7 @@
     </ul>
     <div class="lanes" id="lanes" tabindex="0" role="group" aria-label="Which agent used which program, in order"></div>
     <div class="job" id="job" aria-live="polite"></div>
-    <p class="fine">Reads left to right in the order things happened. Widths show rounds of review, not hours. All three agents are GPT&#8209;6.3 Astra, run through Codex and connected to Blender and Unreal.</p>
+    <p class="fine">Reads left to right in the order things happened. Scroll it sideways to see the rest. Widths are a rough guide to rounds of review, not hours. All three agents are GPT&#8209;6.3 Astra, run through Codex and connected to Blender and Unreal.</p>
   </div>
 </section>
 
@@ -121,12 +121,26 @@
       <div class="words"><p>The level agent stopped almost at once. Levels with those names already existed, and its prompt said not to overwrite them. It stopped again when the project’s old rendering settings ruled out the lighting we had asked for, and offered three options.</p><p>Both stops looked like failures and saved real work.</p></div>
     </article>
 
+    <article class="case wide">
+      <figure class="film"><video src="img/shoulder.mp4" poster="img/shoulder.webp" muted loop playsinline preload="none" aria-label="Two loops side by side. On the left his upper arm slides forward and leaves a flat pad of cloth behind it. On the right it turns in its socket."></video><figcaption><span>Before: the arm has slid out of its socket</span><span>After: it turns where it should</span></figcaption></figure>
+      <div><h3>Every number passed, and his arm was dislocated</h3><p class="lesson">Copy the angles and the timing, never the distances. Then watch it from all four sides.</p></div>
+      <div class="words"><p>The first walks matched the original’s averages and moved badly, so the next one copied its movement directly, down to how far the elbows sat from the body. Those distances came from a figure with different proportions. Most likely, his arms slid forward to match them.</p><p>Twitch, timing and foot slide all passed. The director circled the shoulder on a screenshot. Until then, the reviewer had been looking at the wrong arm and fixing the wrong fault.</p></div>
+    </article>
+
+    <article class="case wide">
+      <div class="pair"><figure><img src="img/swell_a.webp" alt="Side view of the trooper aiming, with both sleeve badges visible" loading="lazy"><figcaption>The complaint: his far badge shouldn’t be visible from here</figcaption></figure><figure><img src="img/swell_b.webp" alt="The same moment with the far upper arm swollen into a round bulge" loading="lazy"><figcaption>The fix: the badge is right, and the far arm is a balloon</figcaption></figure></div>
+      <div><h3>Fixing a badge broke his arm</h3><p class="lesson">Fix one thing at a time, and be sure it’s the thing that matters.</p></div>
+      <div class="words"><p>The reviewer noticed a sleeve badge had turned inward. The next prompt insisted that it face out, and asked for a sharper elbow in the same round. The agent did exactly that, and his upper arm swelled and shrank with every step.</p><p>The way out was to go back a version and leave the badge alone. The director had never minded it. He wanted an arm that moved like an arm.</p></div>
+    </article>
+
     <h3 class="also">Smaller slips</h3>
     <ul class="slips">
       <li><b>A wrong height.</b> Early prompts said 190 cm. He is 182.27 cm, and the test mannequin had to be resized.</li>
       <li><b>A torn collar.</b> It split when he looked down, and the report did not mention it.</li>
-      <li><b>Rusty gloves.</b> “Keep the orange wear” while brightening the leather made the wear brighter too. Being fixed now.</li>
-      <li><b>Cream-colored steel.</b> The knee guards read as leather in warm light. Also being fixed.</li>
+      <li><b>Rusty gloves.</b> “Keep the orange wear” while brightening the leather made the wear brighter too. Fixed by saying exactly what had to stay the same.</li>
+      <li><b>Cream-colored steel.</b> The knee guards read as leather in warm light. The metal map was the problem, not the color.</li>
+      <li><b>A gray beard.</b> The reviewer picked its target color from a photo that was too bright.</li>
+      <li><b>A worried scowl.</b> The first try raised the inner ends of his eyebrows. The right face was already on an old test sheet.</li>
     </ul>
   </div>
 </section>
@@ -146,7 +160,7 @@
 <section class="wool" id="next">
   <div class="wrap">
     <h2>What we’d do differently</h2>
-    <p class="lead">These are the reviewer’s suggestions so far, and none has been tried yet. If you’ve built characters for games, we’d like to hear yours.</p>
+    <p class="lead">The reviewer’s suggestions from the first weeks. Some are now being tried on <a href="../workflow-automation/">a tank</a>, where an AI also took over writing the prompts and checking the work. If you’ve built characters for games, we’d like to hear yours.</p>
     <ul class="ideas" id="ideas"></ul>
     <p class="links"><a class="btn" id="suggest" href="https://github.com/dylanisom1-lgtm/Lessons-Learned/issues/new?title=Trooper%20workflow%20idea%3A%20">Suggest an improvement</a></p>
   </div>
@@ -157,9 +171,9 @@
     <div>
       <h2>Where he stands</h2>
       <dl>
-        <div><dt>Done</dt><dd>Shotgun, uniform, gear, face and test levels</dd></div>
-        <div><dt>Now</dt><dd>Attaching the head, fixing the gloves and steel</dd></div>
-        <div><dt>Next</dt><dd>Rigging, his original walk, and lighter versions for distance</dd></div>
+        <div><dt>Done</dt><dd>Shotgun, uniform, face, rig and walk</dd></div>
+        <div><dt>Now</dt><dd>Putting the shotgun down and picking it back up</dd></div>
+        <div><dt>Next</dt><dd>A side-by-side with the original, then running and shooting</dd></div>
       </dl>
       <p>Last updated <span id="updated"></span>. This page grows as he does.</p>
     </div>

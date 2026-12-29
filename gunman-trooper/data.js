@@ -1,5 +1,5 @@
 // Everything the page says lives here, so it can be updated without touching the layout.
-const UPDATED = '28 December 2026';
+const UPDATED = '29 December 2026';
 
 // The scrubber. One entry per stage, in the order they happened.
 const STAGES = [
@@ -35,7 +35,13 @@ const STAGES = [
     why: 'Wear depends on the materials being right. Doing it last means it can be redone without touching anything else.' },
   { name: 'In Unreal', short: 'Unreal', img: 's10', scene: true, title: 'Into the engine',
     did: '178,210 triangles standing in a gray copy of the town from the concept art, under matching light.',
-    why: 'A new renderer shows new problems. He arrived far too dark, which Blender had been hiding. His head goes on next.' },
+    why: 'A new renderer shows new problems. He arrived far too dark, which Blender had been hiding.' },
+  { name: 'Head and hair', short: 'Head', img: 's11', studio: true, title: 'One man, not two halves',
+    did: 'The face and the uniform had been built apart, so the collar, cap and neck had to meet cleanly. His beard also got simpler versions for when he is far away.',
+    why: 'Hair that looks right up close can turn into a black smudge at eight meters. It was checked at five distances, not one.' },
+  { name: 'Walk', short: 'Walk', img: 'walk', video: true, title: 'He walks like he did in 2000',
+    did: 'The original’s own walk, moved onto the new body: the same lean, the same head turns, the same weight on each step. The backpack flap and straps move a little too.',
+    why: 'Stills hide what movement shows. The walk took six versions, and two of the worst faults only appeared from the side.' },
 ];
 
 // Who held which tool, by round. col = first round, span = how many rounds.
@@ -44,7 +50,7 @@ const TEAM = {
   head: { name: 'Head agent', note: 'Face, skin, face rig' },
   level: { name: 'Level agent', note: 'Test scenes and light' },
 };
-const ROUNDS = 14;
+const ROUNDS = 20;
 const LANES = [
   { tool: 'Blender', jobs: [
     { who: 'blender', col: 1, span: 1, t: 'Block-out', d: 'Scale, outline and three test poses, in plain gray.' },
@@ -65,7 +71,11 @@ const LANES = [
     { who: 'head', col: 11, span: 1, t: 'Handoff note', d: 'Wrote down every asset, setting and known limit, then its session was closed for good.' },
     { who: 'level', col: 12, span: 1, t: 'Test levels', d: 'A neutral studio, and a gray town matched to the concept art’s camera and sun.' },
     { who: 'blender', col: 13, span: 1, t: 'Uniform import', d: 'The Blender agent moved into Unreal, and only once nobody else was using it.' },
-    { who: 'blender', col: 14, span: 1, now: true, t: 'Head goes on', d: 'In progress. It reads the head agent’s handoff note to do this.' },
+    { who: 'blender', col: 14, span: 1, t: 'Head goes on', d: 'Done from the head agent’s handoff note. The gloves and steel were fixed in the same stretch.' },
+    { who: 'blender', col: 15, span: 1, t: 'Hair at range', d: 'Simpler beard and hair for distance, and a second head to prove heads can be swapped.' },
+    { who: 'blender', col: 16, span: 1, t: 'Rig', d: 'One skeleton for the whole uniform. The first try broke the shoulders when he raised his arms, so they were rebuilt.' },
+    { who: 'blender', col: 17, span: 3, t: 'Walk: six versions', d: 'Hips, then timing, then arms, then a step backwards, then shoulders. The scowl went on along the way.' },
+    { who: 'blender', col: 20, span: 1, now: true, t: 'Loose gear', d: 'The flap and straps are done. Putting the shotgun down and picking it up again is in progress.' },
   ]},
 ];
 
@@ -108,10 +118,10 @@ const FACES = [
 ];
 
 const IDEAS = [
-  { t: 'Set the triangle budget by role', d: 'He is as heavy as a lead character, but he is meant to appear in groups. Deciding “hero or crowd?” on day one would have capped him earlier.' },
+  { t: 'Set the triangle budget by role', d: 'He is as heavy as a lead character, but he is meant to appear in groups. Deciding “hero or crowd?” on day one would have capped him earlier.', s: 'Tried on the tank: its ceiling was agreed before the detail went on.' },
   { t: 'Put a rough version in the engine early', d: 'A gray block-out in Unreal in the first few rounds would have exposed the old rendering settings and the lighting difference long before the paint was finished.' },
-  { t: 'Test movement before painting', d: 'Poses were checked, but only frozen ones. A rough walk cycle on the unpainted mesh would show shoulder and knee problems while they are still cheap.' },
-  { t: 'Send pictures and numbers, not adjectives', d: '“Hooked,” “hooded” and “tanned” each cost a round. Marked-up pictures and measurements got there faster.' },
+  { t: 'Test movement before painting', d: 'Poses were checked, but only frozen ones. A rough walk cycle on the unpainted mesh would show shoulder and knee problems while they are still cheap.', s: 'Tried on the tank: its gun was tested in 45 positions as plain gray shapes.' },
+  { t: 'Send pictures and numbers, not adjectives', d: '“Hooked,” “hooded” and “tanned” each cost a round. Marked-up pictures and measurements got there faster.', s: 'Tried on the tank: the first job was measuring the original.' },
   { t: 'Put the design sheet in every prompt', d: 'One texturing prompt forgot to mention it. The agent only compares against what it is told to compare against.' },
-  { t: 'Let a script catch the routine mistakes', d: 'Missing layouts, parts drifting off their bone, broken heights and near-black textures can all be measured. A person’s eye is better spent on whether he looks right.' },
+  { t: 'Let a script catch the routine mistakes', d: 'Missing layouts, parts drifting off their bone, broken heights and near-black textures can all be measured. A person’s eye is better spent on whether he looks right.', s: 'Tried on the tank: outlines are checked against the original at each stage.' },
 ];

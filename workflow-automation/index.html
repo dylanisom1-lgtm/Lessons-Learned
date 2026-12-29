@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Building a tank by remote control</title>
+<meta name="description" content="How a Claude session directs AI agents that rebuild a game vehicle in Blender: how the workflow is put together, how to prepare for it, what it costs and where a person still matters.">
+<meta property="og:title" content="Building a tank by remote control">
+<meta property="og:description" content="An AI directs the AI agents. A person says yes or no.">
+<meta property="og:image" content="https://dylanisom1-lgtm.github.io/Lessons-Learned/workflow-automation/img/share.jpg">
+<link rel="icon" href="../gunman-trooper/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="hero" aria-label="The tank, round by round">
+  <div class="wrap head">
+    <div><a class="home" href="../">Lessons learned</a><h1>Building a tank by remote control</h1></div>
+    <p>The trooper was built by copying messages back and forth between two AIs. For this tank, that job went to a director: a Claude session that writes the prompts, runs the agents and checks their work. A person still says yes or no.</p>
+  </div>
+  <div class="view" id="view">
+    <div class="pics" id="pics"></div>
+    <div class="blank" id="blank" hidden><p>No picture. The agent stopped to ask, and changed nothing.</p></div>
+    <button type="button" class="ghost" id="ghost" aria-pressed="false">Lay the 2000 tank over it</button>
+  </div>
+  <div class="belt" id="belt" role="group" aria-label="Steps of the build"></div>
+  <div class="wrap told" id="told" aria-live="polite">
+    <div><h2></h2><p class="did"></p></div>
+    <div><h3>What happened next</h3><p class="next"></p></div>
+    <dl></dl>
+  </div>
+  <p class="wrap fine">Each link in the track is one minute of agent work, 109 in all. From saved design sheets to the last picture took 2 hours 25 minutes, including the checks and approvals in between.</p>
+</section>
+
+<section class="dark" id="how">
+  <div class="wrap">
+    <h2>How it’s put together</h2>
+    <ol class="chain">
+      <li><b>A person</b><span>on a phone or any browser</span><p>Sets the goal, answers questions, approves each stage.</p></li>
+      <li><b>The director</b><span>Claude Code, on the home PC</span><p>Writes each prompt, opens every picture, decides what to send back.</p></li>
+      <li class="gate"><b>The gate</b><span>one small script</span><p>Starts the agents, and refuses anything that breaks the rules.</p></li>
+      <li><b>The agents</b><span>GPT&#8209;6.3 Astra, through Codex</span><p>One researches, one works in Blender, one in Unreal.</p></li>
+    </ol>
+    <p class="back">Reports and pictures go back the same way. The agent’s report is treated as a claim, and the pictures as the evidence.</p>
+    <div class="split">
+      <div><h3>Put the rules in a script, not a prompt</h3><p>An instruction can be forgotten or talked around in a long conversation. A script just says no. Most of these rules exist because of something that went wrong with the trooper.</p></div>
+      <dl class="rows" id="rules"></dl>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="prepare">
+  <div class="wrap">
+    <h2>Get the references right first</h2>
+    <p class="lead">An agent will fill any gap you leave, and fill it differently each time. So before the first run, the project folder held three kinds of reference, and it was settled which one wins.</p>
+    <div class="refs">
+      <figure><img src="img/r0.webp" alt="The original low-detail tank with a painted camouflage texture"><figcaption><b>1. The original model</b>Decides shape, size and movement. It always wins.</figcaption></figure>
+      <figure><img src="img/turret_b.webp" alt="Detailed drawing of the tank’s turret with rivets and a red lamp"><figcaption><b>2. Design sheets</b>Decide surface detail: seams, rivets, vents.</figcaption></figure>
+      <figure><img src="img/concept.webp" alt="Concept art of a desert town with two tanks"><figcaption><b>3. Concept art</b>Decides mood, wear and light. Nothing else.</figcaption></figure>
+    </div>
+
+    <h3 class="gap">Then ask where they disagree</h3>
+    <p class="lead">That was the whole job of the first run. The sheets looked right, but the numbers said otherwise.</p>
+    <div class="scroll"><table>
+      <thead><tr><th scope="col">Proportion</th><th scope="col">Original</th><th scope="col">Design sheet</th><th scope="col">What copying it would have done</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Front, width to height</th><td>1.50</td><td>1.51</td><td>Nothing. It matches.</td></tr>
+        <tr class="off"><th scope="row">Rear, width to height</th><td>1.50</td><td>1.18</td><td>A tall, narrow back end</td></tr>
+        <tr class="off"><th scope="row">From above, width to length</th><td>0.69</td><td>0.58</td><td>A tank too thin for its length</td></tr>
+      </tbody>
+    </table></div>
+    <div class="asks">
+      <div><div class="pair"><img src="img/turret_a.webp" alt="Original turret, open at the back like a horseshoe" loading="lazy"><img src="img/turret_b.webp" alt="Design sheet turret, a closed dome" loading="lazy"></div>
+        <h4>Open turret or closed dome?</h4><p>The original is open at the back, like a horseshoe. The sheet had closed it up. <b>Answer: open, with the original’s two&#8209;barrel gun.</b></p></div>
+      <div><div class="pair"><img src="img/wheel_a.webp" alt="Original front wheel area, blurry and unclear" loading="lazy"><img src="img/wheel_b.webp" alt="Design sheet front wheels, sharp and detailed" loading="lazy"></div>
+        <h4>Is that a wheel at the front?</h4><p>The old texture is too blurry to tell, and the sheet skips it. <b>Answer: build a real small front wheel.</b></p></div>
+    </div>
+    <p class="lesson">Decide which reference wins before anyone builds.</p>
+  </div>
+</section>
+
+<section class="olive" id="tools">
+  <div class="wrap">
+    <h2>Know what your tools can and can’t do</h2>
+    <p class="lead">A million triangles for one vehicle sounds absurd. In Unreal Engine 5 it’s a reasonable choice, because of a feature called <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-virtualized-geometry-in-unreal-engine">Nanite</a>. Knowing that on day one changed how the tank was planned.</p>
+    <div class="bars" role="img" aria-label="Triangles: original tank 955, trooper 178,210, new tank 1,096,763">
+      <div><span>The 2000 tank</span><i style="--w:.0871%"></i><b>955</b></div>
+      <div><span>The trooper</span><i style="--w:16.25%"></i><b>178,210</b></div>
+      <div><span>The new tank</span><i style="--w:100%"></i><b>1,096,763</b></div>
+    </div>
+    <p class="fine">Triangles, to scale. The tank hasn’t been into Unreal yet, so this is still a plan to be proved.</p>
+    <dl class="rows two" id="limits"></dl>
+    <p class="lesson">Learn the limits first, then spend right up to them.</p>
+  </div>
+</section>
+
+<section class="light" id="second-look">
+  <div class="wrap">
+    <h2>What a second look caught</h2>
+    <p class="lead">The director opens every picture and compares it with the original and the round before. Two of the things that went back:</p>
+    <div class="looks">
+      <article><div class="pair"><figure><img src="img/pocket_a.webp" alt="Gun sleeve with thin loose fins behind it" loading="lazy"><figcaption>Detail, round 1</figcaption></figure><figure><img src="img/pocket_b.webp" alt="Gun sleeve with a solid ribbed cover behind it" loading="lazy"><figcaption>Detail, round 3</figcaption></figure></div>
+        <h3>Fins that should have been armor</h3><p>The original has a solid ribbed cover behind each hull gun. Round 1 turned it into loose blades poking out of the deck.</p></article>
+      <article><div class="pair"><figure><img src="img/checker.webp" alt="The tank covered in an even checkerboard" loading="lazy"><figcaption>The checkerboard looks fine</figcaption></figure><figure class="uv"><img src="img/uv.webp" alt="The tank’s surface laid flat as hundreds of colored pieces" loading="lazy"><figcaption>The flat layout shows the waste</figcaption></figure></div>
+        <h3>Paint going where nobody looks</h3><p>Even squares mean paint will land evenly, and these do. But the flat layout showed about 40% of the hull and skirt space spent on hidden surfaces. That goes back for round 2.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="cost">
+  <div class="wrap">
+    <h2>What it cost, and how to keep it low</h2>
+    <div class="split even">
+      <div class="scroll"><table class="cost"><thead><tr><th scope="col">Step</th><th scope="col">Minutes</th><th scope="col">Tokens</th><th scope="col">Weekly allowance</th></tr></thead><tbody id="cost-rows"></tbody></table>
+      <p class="fine">Tokens in millions. The weekly shares are the director’s estimates. The meter only shows whole numbers, and it moved from 15% to 18%.</p></div>
+      <ul class="tips">
+        <li><b>Rereading is cheap, redoing isn’t</b>About 98% of those tokens were the agent rereading its own earlier work, which seems to count for much less.</li>
+        <li><b>Be fussy while it’s simple</b>The second blockout round took 13 minutes. The same change to the finished detail would have meant rebuilding bolts, seams and vents with it.</li>
+        <li><b>Read your own prompt for contradictions</b>The one wasted round was the director’s fault, not the agent’s.</li>
+        <li><b>Carry small fixes forward</b>Two minor corrections rode along with the next stage and saved a round.</li>
+        <li><b>Write a handoff at every stage</b>One page: what’s approved, which file is current, what’s next. After that, the conversation can be shortened or restarted safely.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="person">
+  <div class="wrap closing">
+    <div>
+      <h2>Where a person still matters</h2>
+      <p>This only works because it was done by hand once. Nearly every rule and check here came from <a href="../gunman-trooper/">building the trooper</a> the slow way.</p>
+      <p>It doesn’t replace looking, either. The trooper’s shoulder slipped out of its socket in a round where every number passed. A person saw it and circled it on a screenshot.</p>
+      <p class="lesson">Do it by hand first. Then automate the part you understand.</p>
+    </div>
+    <div class="status">
+      <h3>Where the tank stands</h3>
+      <dl><div><dt>Done</dt><dd>Brief, blockout and detail</dd></div><div><dt>Now</dt><dd>Game mesh, round 2</dd></div><div><dt>Next</dt><dd>Materials and wear, then Unreal</dd></div></dl>
+      <p>Last updated <span id="updated"></span>.</p>
+      <p class="links"><a href="https://github.com/dylanisom1-lgtm/Lessons-Learned/blob/main/gunman-trooper/prompts/AGENTS.md">Read the agents’ standing rules</a><a href="https://github.com/dylanisom1-lgtm/Lessons-Learned/issues/new?title=Workflow%20idea%3A%20">Suggest an improvement</a></p>
+    </div>
+    <p class="fine">A fan project, not affiliated with the makers of <cite>Gunman Chronicles</cite>. The original tank belongs to its owners. The modeling and design sheets were made with AI. The colors on the new tank are stand&#8209;ins until the materials stage.</p>
+  </div>
+</section>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
