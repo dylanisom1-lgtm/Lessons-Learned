@@ -61,8 +61,8 @@ function check() {
   ] : [];
 
   // The list of entries
-  let entries = [], before = [];
-  try { entries = listOf(read('entries.js')); } catch (e) { fail('entries.js', `can't be read, so the front page would be empty. ${e.message}`); }
+  let entries = [], before = [], listed = true;
+  try { entries = listOf(read('entries.js')); } catch (e) { fail('entries.js', `can't be read, so the front page would be empty. ${e.message}`); listed = false; }
   if (!Array.isArray(entries)) { fail('entries.js', 'must hold a list called ENTRIES'); entries = []; }
   const old = from && git('show', `${from}:entries.js`);
   if (old) try { before = listOf(old); } catch { /* the published list was broken, so there is nothing to compare with */ }
@@ -99,11 +99,11 @@ function check() {
     const was = before.find(b => b.folder === e.folder);
     if (was && !was.draft && was.posted !== e.posted) fail(who, `"posted" was ${was.posted}. It's when the entry first went up, so it never changes`);
   }
-  for (const b of before) if (!entries.some(e => e.folder === b.folder)) (siteWork ? note : bad).push(`entries.js: "${b.folder}" was removed from the list`);
+  if (listed) for (const b of before) if (!entries.some(e => e.folder === b.folder)) (siteWork ? note : bad).push(`entries.js: "${b.folder}" was removed from the list`);
 
   // Each entry's folder
   for (const f of folders()) {
-    if (!seen.has(f)) fail(f, 'has no block in entries.js. Every folder at the top level is an entry');
+    if (listed && !seen.has(f)) fail(f, 'has no block in entries.js. Every folder at the top level is an entry');
     for (const n of ['index.html', 'README.md', 'img/share.jpg']) if (!exact(`${f}/${n}`)) fail(f, `needs ${n}`);
   }
   for (const f of seen) if (f && !exact(f)) fail(`entries.js, "${f}"`, 'has no folder with that name');
