@@ -1,0 +1,24 @@
+GOAL
+<One sentence. What exists at the end of this round that doesn't exist now?>
+
+ALREADY APPROVED, DON'T CHANGE
+<Files and features that are settled.>
+
+REFERENCES
+<Exact file paths. Say which one wins if they disagree.>
+
+WHAT I SEE NOW
+<Only for corrections. Name the picture, the place and a number.>
+
+DO
+1. <The cause to check first, if this is a correction.>
+2. <The work, in order, with a target number for each step where possible.>
+
+LIMITS
+<Triangles, texture sizes, real-world size, what is out of scope.>
+
+SHOW ME
+<Exact pictures: which views, beside which reference, from the same camera. Always include the back.>
+<The numbers to report.>
+
+Save a new numbered version. STOP and show me.

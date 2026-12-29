@@ -1,0 +1,24 @@
+NAME
+<What it's called.>
+
+ROLE, BUDGET AND SIZE
+Role in the game: <hero, crowd, vehicle, prop or building. How close does the player get, and how many are on screen?>
+Budget: <triangles, texture sets and sizes>
+Real size: <meters, and how it was worked out>
+
+WHAT THE ORIGINAL HAS
+<Every part you can name, from the original model, textures and in-game screenshots. Give file paths.>
+
+WHAT MOVES
+<Parts, pivots, ranges, and the original animations it must support.>
+
+REFERENCES, IN ORDER OF AUTHORITY
+1. <Original game files: shape, proportions, layout, color>
+2. <Approved design sheet>
+3. <Concept art: material and mood only>
+
+GAPS WE FILLED
+- <What the original doesn't show>: <our smallest reasonable guess>
+
+QUESTIONS FOR THE PERSON
+<Only those that change the design. Offer a recommendation for each.>
