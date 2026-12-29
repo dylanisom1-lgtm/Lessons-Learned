@@ -72,7 +72,10 @@ class Stage {
     }
     if (light) { gl.activeTexture(gl.TEXTURE1); load(light, false); gl.activeTexture(gl.TEXTURE0); }
     gl.uniform1i(this.u('light'), 1); gl.uniform1f(this.u('scale'), data.q); gl.uniform2fv(this.u('lightSize'), data.light || [1, 1]);
-    gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.depthFunc(gl.LEQUAL);
+    gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE);
+    // The game lists the corners of a model clockwise and those of a level the other way.
+    // Get this wrong and you see the inside of the far side instead of the outside of the near one.
+    gl.frontFace(data.lids ? gl.CCW : gl.CW); gl.depthFunc(gl.LEQUAL);
     this.bones = new Float32Array(192 * 4); for (let i = 0; i < 64; i++) this.bones.set([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0], i * 12);
     this.shapes = false; this.view = { yaw: 0, pitch: 10, far: 100, at: [0, 0, 0] }; this.limits = { near: 1, far: 1e4, low: -5, high: 85 };
     this.hands(); new ResizeObserver(() => this.draw()).observe(c);
@@ -192,6 +195,31 @@ window.PLACES = {
   all: { yaw: 45, pitch: 34, far: 3150, at: [-2420, -1130, 190] },
   ambush: { yaw: 52, pitch: 47, far: 1560, at: [-2700, -1170, 170] }
 };
+
+// ---- Before and after: one divider, six scenes ----
+document.querySelectorAll('.compare').forEach(box => {
+  const wipe = box.querySelector('.wipe'), [after, before] = wipe.querySelectorAll('img'), slide = wipe.querySelector('input'), title = box.querySelector('h3'), scenes = box.querySelector('.scenes');
+  const set = v => {
+    slide.value = v; const n = +slide.value; wipe.style.setProperty('--x', n + '%');
+    wipe.classList.toggle('most', n > 80); wipe.classList.toggle('least', n < 20);
+    slide.setAttribute('aria-valuetext', `${n}% original, ${100 - n}% concept art`);
+  };
+  const to = e => { const r = wipe.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); };
+  slide.addEventListener('input', () => set(slide.value));
+  wipe.addEventListener('pointerdown', to);
+  wipe.addEventListener('pointermove', e => { if (e.buttons) to(e); });
+  let asked = 0;
+  scenes.addEventListener('click', async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const name = b.value === 'robot' ? 'shot' : b.value, turn = ++asked, files = ['concept', 'original'].map(t => `img/${name}_${t}.webp`);
+    press(scenes, b);
+    await Promise.all(files.map(picture)).catch(() => {}); // swap both at once, so two scenes never mix
+    if (turn !== asked) return;
+    after.src = files[0]; before.src = files[1]; title.textContent = b.dataset.title;
+    after.alt = `${b.dataset.title}: the concept art`; before.alt = `${b.dataset.title}: a screenshot of the original game`; set(50);
+  });
+  set(50);
+});
 
 // Nothing is loaded until a viewer is nearly on screen. Without WebGL, its still picture stays.
 const start = { gunman, outpost };

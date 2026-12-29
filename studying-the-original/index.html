@@ -11,7 +11,7 @@
 <link rel="icon" href="../shared/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../shared/fonts.css?v=0ae567d9">
 <link rel="stylesheet" href="../shared/base.css?v=2d35d55d">
-<link rel="stylesheet" href="style.css?v=0599e519">
+<link rel="stylesheet" href="style.css?v=0aa8ffa8">
 </head>
 <body>
 
@@ -49,7 +49,7 @@
       <p>His <a href="../gunman-trooper/">remake</a> is judged against this.</p>
     </div>
     <div class="stage">
-      <img class="poster" src="img/gunman_still.webp" alt="The original trooper: gray cap and sleeves, brown vest and pack, a shotgun across his chest" loading="lazy">
+      <img class="poster" src="img/gunman_front.webp" alt="The original trooper from the front: gray cap with a gold badge, dark goatee, gray jacket with black straps, a shotgun across his chest" loading="lazy">
       <canvas tabindex="0" role="application" aria-label="The original trooper in 3D. Arrow keys turn him, plus and minus zoom."></canvas>
     </div>
     <div class="hold">
@@ -96,10 +96,26 @@
 <section>
   <div class="wrap">
     <h2>Before and after, from the same spot</h2>
-    <p class="lead">The director had old screenshots of the game repainted by an image generator. The camera stays put, or close to it, so the two can be compared piece by piece. Keep the big, simple shapes. Make every surface look real.</p>
-    <div class="pair big">
-      <figure><img src="img/shot_original.webp" width="960" height="720" alt="The original game: a squat robot walks across sand under a huge dish, with a stone wall behind it" loading="lazy"><figcaption>Before: a screenshot of the original game</figcaption></figure>
-      <figure><img src="img/shot_concept.webp" width="960" height="720" alt="The same scene repainted with rusted orange armor, soft sunlight and detailed stone" loading="lazy"><figcaption>After: the concept art we’re working towards. This look hasn’t been built yet</figcaption></figure>
+    <p class="lead">The director had six old screenshots of the game repainted by an image generator. The camera stays put, or close to it, so the two can be compared piece by piece. Keep the big, simple shapes. Make every surface look real.</p>
+    <div class="compare">
+      <div class="wipe">
+        <img src="img/shot_concept.webp" width="960" height="720" alt="The robot under the dish: the concept art" loading="lazy">
+        <img class="top" src="img/shot_original.webp" width="960" height="720" alt="The robot under the dish: a screenshot of the original game" loading="lazy">
+        <i aria-hidden="true"></i><span class="la" aria-hidden="true">Original</span><span class="lb" aria-hidden="true">Concept art</span>
+        <input type="range" min="0" max="100" value="50" aria-label="How much of the original to show">
+      </div>
+      <div class="choose">
+        <h3 aria-live="polite">The robot under the dish</h3>
+        <div class="scenes" role="group" aria-label="Which scene to compare">
+          <button type="button" value="robot" aria-pressed="true" data-title="The robot under the dish"><img src="img/robot_small.webp" width="280" height="210" alt="" loading="lazy">Robot</button>
+          <button type="button" value="bandit" aria-pressed="false" data-title="A bandit between two tanks"><img src="img/bandit_small.webp" width="280" height="210" alt="" loading="lazy">Bandit</button>
+          <button type="button" value="flyover" aria-pressed="false" data-title="A helicopter over the canyon"><img src="img/flyover_small.webp" width="280" height="210" alt="" loading="lazy">Flyover</button>
+          <button type="button" value="outpost" aria-pressed="false" data-title="The burning outpost"><img src="img/outpost_small.webp" width="280" height="210" alt="" loading="lazy">Outpost</button>
+          <button type="button" value="saucer" aria-pressed="false" data-title="Under the saucer"><img src="img/saucer_small.webp" width="280" height="210" alt="" loading="lazy">Saucer</button>
+          <button type="button" value="raptor" aria-pressed="false" data-title="A raptor out of its crate"><img src="img/raptor_small.webp" width="280" height="210" alt="" loading="lazy">Raptor</button>
+        </div>
+        <p class="how">Drag across the picture, or select it and use the arrow keys. None of the concept art has been built yet.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -172,6 +188,7 @@
       <ul class="points">
         <li><b>An engine from memory</b>Claude explained from memory how Unreal lights shapes that are made while a game runs. In the version we use, the setting it had in mind no longer does anything. Reading that version’s own code settled it.</li>
         <li><b>A sun straight overhead</b>The original yard’s sun points straight down, and the concept art’s hangs low. Our level file uses a low angle, but it’s a guess until we test the light.</li>
+        <li><b>A soldier with no face</b>Our 3D viewer first drew the trooper inside out, so you saw the inside of the back of his head. Two Claude sessions tested the page, and both missed it. The director saw it as soon as he turned the soldier around.</li>
       </ul>
     </div>
   </div>
@@ -199,11 +216,11 @@
       <div><dt>Next</dt><dd>A third picture for the robot’s yard, taken in Unreal from the same spot. Outpost One comes later</dd></div>
     </dl>
     <p class="fine">Dated 25 December 2026. Last updated 29 December 2026, so it includes work from the days between.</p>
-    <p class="fine">A fan project, not affiliated with the makers of <i>Gunman Chronicles</i>. The trooper, the robots, the levels and the old screenshot belong to the game’s owners and are shown here for study. The concept art is AI-generated. Claude did the measuring and made the plain rebuild and this page.</p>
+    <p class="fine">A fan project, not affiliated with the makers of <i>Gunman Chronicles</i>. The trooper, the robots, the levels and the old screenshots belong to the game’s owners and are shown here for study. The concept art is AI-generated. Claude did the measuring and made the plain rebuild and this page.</p>
   </div>
 </section>
 
 <script src="data.js?v=12e66a71" defer></script>
-<script src="app.js?v=7267de4f" defer></script>
+<script src="app.js?v=7194949f" defer></script>
 </body>
 </html>
