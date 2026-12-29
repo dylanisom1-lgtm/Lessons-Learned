@@ -1,0 +1,22 @@
+{
+  "draft": true,
+  "title": "[TITLE]",
+  "short": "[SHORT]",
+  "posted": "[POSTED]",
+  "updated": "[UPDATED]",
+  "about": "[ONE OR TWO SENTENCES: WHAT IT IS AND WHAT A READER GETS FROM IT]",
+  "status": "In progress",
+  "cutout": "cutout",
+  "then": "then",
+  "now": "now",
+  "back": "#dadadb",
+  "alt": [
+    "[WHAT THE FIRST PICTURE SHOWS]",
+    "[WHAT THE CURRENT PICTURE SHOWS]"
+  ],
+  "lessons": [
+    "[THE MOST USEFUL LESSON, IN ONE SENTENCE]",
+    "[THE NEXT ONE]",
+    "[AND ONE MORE]"
+  ]
+}

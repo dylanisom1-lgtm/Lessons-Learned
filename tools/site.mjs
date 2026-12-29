@@ -23,8 +23,8 @@ const LIMITS = { title: 45, short: 26, about: 170, lesson: 75, picture: 400, vid
 const at = (...p) => join(ROOT, ...p);
 const read = p => readFileSync(at(p), 'utf8').replace(/\r\n/g, '\n');
 const git = (...args) => { try { return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trimEnd(); } catch { return null; } };
-const listOf = code => vm.runInNewContext(`${code}\n;ENTRIES`, {}, { timeout: 2000 });
-const plain = v => JSON.stringify(v);
+const names = text => text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+const entryOf = folder => ({ ...JSON.parse(read(`${folder}/entry.json`)), folder });
 const now = () => {
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZoneName: 'longOffset' }).formatToParts(new Date()).map(x => [x.type, x.value]));
   const day = `${p.year}-${p.month}-${p.day}`;
@@ -61,22 +61,25 @@ function check() {
   ] : [];
 
   // The list of entries
-  let entries = [], before = [], listed = true;
-  try { entries = listOf(read('entries.js')); } catch (e) { fail('entries.js', `can't be read, so the front page would be empty. ${e.message}`); listed = false; }
-  if (!Array.isArray(entries)) { fail('entries.js', 'must hold a list called ENTRIES'); entries = []; }
-  const old = from && git('show', `${from}:entries.js`);
-  if (old) try { before = listOf(old); } catch { /* the published list was broken, so there is nothing to compare with */ }
+  const listed = names(read('entries.txt')), entries = [], before = [];
+  for (const f of listed) {
+    if (!exact(`${f}/entry.json`)) { fail('entries.txt', `lists "${f}", but there is no ${f}/entry.json`); continue; }
+    try { entries.push(entryOf(f)); } catch (e) { fail(`${f}/entry.json`, `can't be read, so the entry would be missing. ${e.message}`); }
+  }
+  if (listed.join() !== [...new Set(listed)].sort().join()) fail('entries.txt', 'should list each folder once, in alphabetical order');
+  for (const f of names((from && git('show', `${from}:entries.txt`)) || '')) {
+    try { before.push({ ...JSON.parse(git('show', `${from}:${f}/entry.json`)), folder: f }); } catch { before.push({ folder: f }); }
+  }
 
-  const seen = new Set(), today = now().day;
+  const today = now().day;
   for (const e of entries) {
-    const who = `entries.js, "${e.folder || e.title || 'an entry with no folder'}"`;
+    const who = `${e.folder}/entry.json`;
     const need = (k, max) => {
       if (typeof e[k] !== 'string' || !e[k].trim()) return fail(who, `needs "${k}"`);
       if (max && e[k].length > max) fail(who, `"${k}" is ${e[k].length} characters. Keep it to ${max} so it fits`);
     };
-    need('folder'); need('title', LIMITS.title); need('short', LIMITS.short); need('about', LIMITS.about); need('status'); need('back');
-    if (seen.has(e.folder)) fail(who, 'is in the list twice'); seen.add(e.folder);
-    if (e.folder && !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(e.folder)) fail(who, 'folder names use small letters, numbers and dashes only');
+    need('title', LIMITS.title); need('short', LIMITS.short); need('about', LIMITS.about); need('status'); need('back');
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(e.folder)) fail(e.folder, 'folder names use small letters, numbers and dashes only');
     if (e.status && !STATUSES.includes(e.status)) fail(who, `status must be one of: ${STATUSES.join(', ')}`);
     if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d[+-]\d\d:\d\d$/.test(e.posted || '') || isNaN(Date.parse(e.posted))) fail(who, '"posted" must look like 2026-12-28T11:11:00-05:00');
     else if (Date.parse(e.posted) > Date.now() + 36e5) fail(who, '"posted" is in the future');
@@ -97,16 +100,15 @@ function check() {
     if (JSON.stringify(e).match(/\[[A-Z][^\]a-z]{3,}\]/)) (e.draft ? note : bad).push(`${who}: still has placeholder text in [CAPITALS]`);
 
     const was = before.find(b => b.folder === e.folder);
-    if (was && !was.draft && was.posted !== e.posted) fail(who, `"posted" was ${was.posted}. It's when the entry first went up, so it never changes`);
+    if (was?.posted && !was.draft && was.posted !== e.posted) fail(who, `"posted" was ${was.posted}. It's when the entry first went up, so it never changes`);
   }
-  if (listed) for (const b of before) if (!entries.some(e => e.folder === b.folder)) (siteWork ? note : bad).push(`entries.js: "${b.folder}" was removed from the list`);
+  for (const b of before) if (!listed.includes(b.folder)) (siteWork ? note : bad).push(`entries.txt: "${b.folder}" was removed from the list`);
 
   // Each entry's folder
   for (const f of folders()) {
-    if (listed && !seen.has(f)) fail(f, 'has no block in entries.js. Every folder at the top level is an entry');
-    for (const n of ['index.html', 'README.md', 'img/share.jpg']) if (!exact(`${f}/${n}`)) fail(f, `needs ${n}`);
+    if (!listed.includes(f)) fail(f, 'is missing from entries.txt. Every folder at the top level is an entry');
+    for (const n of ['index.html', 'entry.json', 'README.md', 'img/share.jpg']) if (!exact(`${f}/${n}`)) fail(f, `needs ${n}`);
   }
-  for (const f of seen) if (f && !exact(f)) fail(`entries.js, "${f}"`, 'has no folder with that name');
 
   // Pages, styles and scripts
   const drafts = new Set(entries.filter(e => e.draft).map(e => e.folder));
@@ -173,13 +175,9 @@ function check() {
 
   // Staying in your own folder
   const touched = new Set(changed.map(([, f]) => f.split('/')[0]).filter(t => folders().includes(t) || before.some(b => b.folder === t)));
-  const siteFiles = [...new Set(changed.map(([, f]) => f).filter(f => f !== 'entries.js' && !touched.has(f.split('/')[0])))];
+  const siteFiles = [...new Set(changed.map(([, f]) => f).filter(f => f !== 'entries.txt' && !touched.has(f.split('/')[0])))];
   if (!siteWork && siteFiles.length) (onMain ? note : bad).push(`These files belong to the whole site: ${siteFiles.join(', ')}. Entry work shouldn't change them. If that's the job, use a branch named site/<what>`);
   if (!siteWork && touched.size > 1) (onMain ? note : bad).push(`This changes more than one entry: ${[...touched].join(', ')}. Use one branch for each`);
-  if (!siteWork && !onMain) for (const b of before) {
-    const e = entries.find(x => x.folder === b.folder);
-    if (e && !touched.has(b.folder) && plain(e) !== plain(b)) fail('entries.js', `the block for "${b.folder}" changed, but this branch isn't about that entry`);
-  }
   for (const e of entries) {
     const b = before.find(x => x.folder === e.folder);
     if (b && !e.draft && !b.draft && touched.has(e.folder) && e.updated === b.updated && e.updated < today) (onMain || siteWork ? note : bad).push(`"${e.folder}" changed but its date didn't. Run: node tools/site.mjs updated ${e.folder}`);
@@ -218,7 +216,7 @@ async function look(only) {
   await new Promise(ok => server.listen(0, '127.0.0.1', ok));
   const home = `http://127.0.0.1:${server.address().port}/Lessons-Learned/`, shots = at('.screenshots');
   mkdirSync(shots, { recursive: true });
-  const entries = listOf(read('entries.js')), shown = entries.filter(e => !e.draft).length;
+  const entries = names(read('entries.txt')).map(entryOf), shown = entries.filter(e => !e.draft).length;
   if (only && !entries.some(e => e.folder === only)) stop(`There is no entry called "${only}".`);
   const pages = only ? ['', only] : ['', ...entries.map(e => e.folder)];
   // Playwright's own browser if it's there, otherwise Chrome or Edge from this computer
@@ -253,13 +251,11 @@ async function look(only) {
 }
 
 // ---------------------------------------------------------------- new, publish, updated
-const block = folder => {
-  const s = read('entries.js'), i = s.indexOf(`    folder: '${folder}',`);
-  if (i < 0) stop(`There is no entry called "${folder}" in entries.js.`);
-  const from = s.lastIndexOf('\n  {', i) + 1, to = s.indexOf('\n  },', i) + 5;
-  return { s, from, to, text: s.slice(from, to) };
+const details = folder => {
+  if (!folder || !exact(`${folder}/entry.json`)) stop(`There is no entry called "${folder}".`);
+  return JSON.parse(read(`${folder}/entry.json`));
 };
-const save = ({ s, from, to }, text) => writeFileSync(at('entries.js'), s.slice(0, from) + text + s.slice(to));
+const save = (folder, e) => writeFileSync(at(folder, 'entry.json'), JSON.stringify(e, null, 2) + '\n');
 
 function start(folder, title) {
   if (!folder || !title) stop('Usage: node tools/site.mjs new <folder> "<Title>"');
@@ -269,37 +265,20 @@ function start(folder, title) {
   cpSync(at('template'), at(folder), { recursive: true });
   const safe = title.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   for (const f of ['index.html', 'README.md']) writeFileSync(at(folder, f), read(`${folder}/${f}`).replaceAll('[TITLE]', f === 'README.md' ? title : safe).replaceAll('[FOLDER]', folder));
-  const q = t => `'${t.replace(/\\/g, '\\\\').replace(/'/g, '’')}'`, t = now(), s = read('entries.js');
-  writeFileSync(at('entries.js'), s.replace('const ENTRIES = [\n', () => `const ENTRIES = [
-  {
-    folder: '${folder}',
-    draft: true,
-    title: ${q(title)},
-    short: ${q(title.slice(0, LIMITS.short).trim())},
-    posted: '${t.time}',
-    updated: '${t.day}',
-    about: '[ONE OR TWO SENTENCES: WHAT IT IS AND WHAT A READER GETS FROM IT]',
-    status: 'In progress',
-    cutout: 'cutout', then: 'then', now: 'now', back: '#dadadb',
-    alt: ['[WHAT THE FIRST PICTURE SHOWS]', '[WHAT THE CURRENT PICTURE SHOWS]'],
-    lessons: [
-      '[THE MOST USEFUL LESSON, IN ONE SENTENCE]',
-      '[THE NEXT ONE]',
-      '[AND ONE MORE]',
-    ],
-  },
-`));
-  console.log(`Started ${folder}/ as a hidden draft. Fill in the [CAPITALS] there and in entries.js, and replace the pictures in ${folder}/img/.`);
+  const t = now(), e = details(folder);
+  save(folder, { ...e, title, short: title.slice(0, LIMITS.short).trim(), posted: t.time, updated: t.day });
+  writeFileSync(at('entries.txt'), [...new Set([...names(read('entries.txt')), folder])].sort().join('\n') + '\n');
+  console.log(`Started ${folder}/ as a hidden draft. Fill in the [CAPITALS] in index.html, README.md and entry.json, and replace the pictures in ${folder}/img/.`);
 }
 function publish(folder) {
-  const b = block(folder); if (!/\n    draft: true,/.test(b.text)) stop(`"${folder}" is already on the front page.`);
-  const t = now();
-  save(b, b.text.replace(/\n    draft: true,/, '').replace(/posted: '[^']*'/, `posted: '${t.time}'`).replace(/updated: '[^']*'/, `updated: '${t.day}'`));
+  const { draft, ...e } = details(folder), t = now();
+  if (!draft) stop(`"${folder}" is already on the front page.`);
+  save(folder, { ...e, posted: t.time, updated: t.day });
   console.log(`"${folder}" will show on the front page, posted ${t.time}.`);
 }
 function updated(folder) {
-  const b = block(folder), t = now();
-  save(b, b.text.replace(/updated: '[^']*'/, `updated: '${t.day}'`));
+  const t = now();
+  save(folder, { ...details(folder), updated: t.day });
   console.log(`"${folder}" is marked as updated ${t.day}.`);
 }
 

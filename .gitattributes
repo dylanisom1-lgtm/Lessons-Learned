@@ -4,3 +4,5 @@
 *.png binary
 *.mp4 binary
 *.woff2 binary
+# When two branches each add a line, keep both
+entries.txt merge=union

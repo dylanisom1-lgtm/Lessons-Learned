@@ -1,0 +1,26 @@
+{
+  "title": "Rebuilding a 550‑triangle soldier",
+  "short": "A 550‑triangle soldier",
+  "posted": "2026-12-28T11:11:00-05:00",
+  "updated": "2026-12-29",
+  "about": "Directing AI agents to remake a trooper from Gunman Chronicles (2000) for Unreal Engine 5, with no 3D modeling experience.",
+  "status": "In progress",
+  "cutout": "cutout",
+  "then": "s0",
+  "now": "s11",
+  "back": "#dadadb",
+  "alt": [
+    "The trooper from the original game, 550 triangles",
+    "The rebuilt trooper, 178,210 triangles"
+  ],
+  "lessons": [
+    "Know when to stop correcting and start again a different way.",
+    "Look at it in the final engine early, and from every side.",
+    "Judge detail at the distance people will see it from.",
+    "A hunch from someone new is worth checking.",
+    "If you missed it once by eye, make it a measurement.",
+    "Passing every measurement still doesn’t mean it looks right.",
+    "Fix one thing at a time, and be sure it’s the thing that matters.",
+    "Write down when to stop, then thank the agent that does."
+  ]
+}

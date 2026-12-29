@@ -7,7 +7,7 @@ A record of learning new things by making them: what got built, what went wrong,
 ## How it's organized
 
 - Each entry has its own folder, such as [`gunman-trooper`](gunman-trooper) and [`workflow-automation`](workflow-automation).
-- [`entries.js`](entries.js) lists them all. The front page and its timeline are built from that list.
+- [`entries.txt`](entries.txt) names them all, and each folder's `entry.json` holds what the front page and its timeline show.
 - [`shared`](shared) holds the fonts and house style, and [`template`](template) is the starting point for new entries.
 - [`AGENTS.md`](AGENTS.md) has the rules for people and AI agents working on the site.
 

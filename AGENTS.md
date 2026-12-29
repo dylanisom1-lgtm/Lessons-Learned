@@ -8,8 +8,8 @@ Several agents work on this site, often at the same time and without seeing each
 
 | Path | What it is | Who changes it |
 |---|---|---|
-| `<entry>/` | One entry: `index.html`, `style.css`, `README.md`, `img/`, and `data.js` or `app.js` if it needs them | The agent working on that entry |
-| `entries.js` | One block per entry. The front page and timeline are built from it | Only the block for your entry |
+| `<entry>/` | One entry: `index.html`, `entry.json`, `style.css`, `README.md`, `img/`, and `data.js` or `app.js` if it needs them | The agent working on that entry |
+| `entries.txt` | The names of the entry folders, one per line, in alphabetical order | The tool adds your line. Leave the rest alone |
 | `index.html` | The front page and its timeline | Site work only |
 | `shared/` | Fonts, icon and the house style (`base.css`) | Site work only |
 | `template/` | The starting point for new entries | Site work only |
@@ -22,8 +22,8 @@ Files in an entry's `prompts/` folder are published examples from past projects.
 ## Adding an entry
 
 1. Get the latest `main` and make a branch named `entry/<folder>`.
-2. Run `node tools/site.mjs new <folder> "<Title>"`. Folder names are small letters and dashes, such as `jar-terrarium`. This copies the template and adds a hidden draft to `entries.js`.
-3. Fill in everything in `[CAPITALS]`, in the page, the README and your block. Replace all four pictures in `img/`.
+2. Run `node tools/site.mjs new <folder> "<Title>"`. Folder names are small letters and dashes, such as `jar-terrarium`. This copies the template as a hidden draft and adds its name to `entries.txt`.
+3. Fill in everything in `[CAPITALS]`, in `index.html`, `README.md` and `entry.json`. Replace all four pictures in `img/`.
 4. Run `node tools/site.mjs check` and fix what it lists. It also refreshes the `?v=` stamps in your page, so commit what it changes.
 5. Run `node tools/site.mjs look <folder>` and open the screenshots in `.screenshots/`. Look at the front page as well as your entry, at both sizes. The checker can't tell whether something looks right. You have to.
 6. When the person says it's ready to be seen, run `node tools/site.mjs publish <folder>`. That takes it out of draft and sets its date.
@@ -31,18 +31,19 @@ Files in an entry's `prompts/` folder are published examples from past projects.
 
 ## Updating an entry
 
-Work on a branch, change only that entry's folder and its block in `entries.js`, and run `node tools/site.mjs updated <folder>`. Then check, look and open a pull request, as above.
+Work on a branch, change only that entry's folder, and run `node tools/site.mjs updated <folder>`. Then check, look and open a pull request, as above.
 
 - `posted` is when the entry first went up. It never changes. `updated` is what moves.
 - Give a replaced picture or video a new file name, and delete the old file. Browsers keep files by name, so the same name can show visitors the old picture with the new page.
 - Keep the page's own status, dates and credits true. If a mistake it describes has since been fixed, say so.
 - Keep the stories that are there. An entry grows. It isn't rewritten each time.
 
-## Your block in `entries.js`
+## The front page tile: `entry.json`
+
+The front page and timeline are built from each entry's `entry.json`.
 
 | Field | What it's for |
 |---|---|
-| `folder` | The folder's name |
 | `draft` | `true` hides it from the front page. Leave the line out once it's public |
 | `title` | Up to 45 characters. Says what was made, not "My project" |
 | `short` | Up to 26 characters, for the timeline |
@@ -56,7 +57,7 @@ Work on a branch, change only that entry's folder and its block in `entries.js`,
 | `alt` | Two short descriptions, for `then` and `now` |
 | `lessons` | 3 to 8, up to 75 characters each, most useful first. The front page shows four |
 
-The order of blocks doesn't matter, because everything is sorted by `posted`. If two branches both added a block, keep both.
+The site sorts everything by `posted`. If two branches both added a line to `entries.txt` and git reports a conflict, keep both lines, in alphabetical order.
 
 ## How entries should look
 

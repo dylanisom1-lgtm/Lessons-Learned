@@ -120,18 +120,20 @@ ul.learned{margin:8px 0 0;padding:0;list-style:none;font-size:15.5px;line-height
 <main id="entries"></main>
 <footer class="wrap foot"><a href="https://github.com/dylanisom1-lgtm/Lessons-Learned">See the files on GitHub</a></footer>
 <script>
-// The list loads with a new address every five minutes, so nobody has to raise a version number when it changes.
-// One bad block is skipped, and if the whole file fails, the page says so instead of staying empty.
-const load = document.createElement('script');
-load.src = 'entries.js?' + Math.floor(Date.now() / 3e5);
-load.onload = load.onerror = () => {
-  const all = typeof ENTRIES === 'undefined' ? [] : ENTRIES;
-  const good = all.filter(e => e && !e.draft && e.folder && e.title && e.then && e.now && !isNaN(Date.parse(e.posted)));
-  if (good.length) return start(good);
-  document.querySelector('.history').hidden = true;
-  document.getElementById('entries').innerHTML = '<p>The list of entries didn’t load. You can still find them <a href="https://github.com/dylanisom1-lgtm/Lessons-Learned">on GitHub</a>.</p>';
-};
-document.body.append(load);
+// entries.txt names each entry's folder, and the folder's entry.json holds its details.
+// The addresses change every five minutes, so nobody sees an old list for long.
+// An entry that can't be read is skipped. If nothing loads, the page says so instead of staying empty.
+const fresh = '?' + Math.floor(Date.now() / 3e5);
+const get = async (file, as) => { const r = await fetch(file + fresh); if (!r.ok) throw new Error(file); return r[as](); };
+get('entries.txt', 'text')
+  .then(t => Promise.all(t.split('\n').map(f => f.trim()).filter(Boolean).map(folder => get(`${folder}/entry.json`, 'json').then(e => ({ ...e, folder })).catch(() => null))))
+  .catch(() => [])
+  .then(all => {
+    const good = all.filter(e => e && !e.draft && e.title && e.then && e.now && !isNaN(Date.parse(e.posted)));
+    if (good.length) return start(good);
+    document.querySelector('.history').hidden = true;
+    document.getElementById('entries').innerHTML = '<p>The list of entries didn’t load. You can still find them <a href="https://github.com/dylanisom1-lgtm/Lessons-Learned">on GitHub</a>.</p>';
+  });
 
 const start = entries => {
 const $ = s => document.querySelector(s), SHOWN = 4;
