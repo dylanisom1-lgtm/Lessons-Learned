@@ -29,6 +29,16 @@ Files in an entry's `prompts/` folder are published examples from past projects.
 6. When the person says it's ready to be seen, run `node tools/site.mjs publish <folder>`. That takes it out of draft and sets its date. If they want it dated earlier, add the day at the end, such as `2026-12-25`. The page then shows the day without a time.
 7. Open a pull request and stop. The person decides when it goes live. Don't merge it, and don't push to `main`, unless they've told you to.
 
+### If the pull request is refused
+
+Claude's cloud sessions always block `gh pr create`. It looks like a missing permission, but it isn't. Push your branch, then use this instead:
+
+```
+gh api repos/dylanisom1-lgtm/Lessons-Learned/pulls -f title="<title>" -f head="<your branch>" -f base=main -f body="<summary>"
+```
+
+If that's refused too, show the person the exact error and this link, so they can open it themselves: `https://github.com/dylanisom1-lgtm/Lessons-Learned/compare/main...<your branch>?expand=1`
+
 ## Updating an entry
 
 Work on a branch, change only that entry's folder, and run `node tools/site.mjs updated <folder>`. Then check, look and open a pull request, as above.
