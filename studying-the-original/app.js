@@ -21,8 +21,14 @@ void main(){
 // look: 0 painted model, 1 painted level, 2 plain shapes, 3 edges
 const PIXEL = `#version 300 es
 precision highp float;
-in vec2 uv, luv; in vec3 n, at; uniform sampler2D paint, light; uniform int look; uniform bool cut; uniform vec3 plain, eye, key; out vec4 color;
+in vec2 uv, luv; in vec3 n, at; uniform sampler2D paint, light; uniform int look; uniform bool cut; uniform vec3 plain, eye, key; uniform float top; uniform vec2 pits[4]; out vec4 color;
 void main(){
+  // The trapdoor pits go down into the stand, so they only show through their own openings
+  if (at.z < top - 2.) {
+    vec2 q = mix(eye, at, (eye.z - top) / (eye.z - at.z)).xy; float d = 1e9;
+    for (int i = 0; i < 4; i++) d = min(d, distance(q, pits[i]));
+    if (d > 100.) discard;
+  }
   if (look == 3) { if (dot(n, eye - at) < 0.) discard; color = vec4(plain, 1.); return; }
   vec4 t = texture(paint, uv); if (cut && t.a < .5) discard;
   vec3 m = normalize(n); float k = max(0., dot(m, key)), up = .5 + .5 * m.z;
@@ -31,6 +37,64 @@ void main(){
   vec3 l = pow(texture(light, luv).rgb, vec3(.62));
   color = vec4(t.rgb * (.20 + 1.12 * l), 1.);
 }`;
+
+// The stand each model sits on, and the drafting lines around it. Drawn on a flat canvas behind the model,
+// from the same camera, so it turns with the model. The two arrows stay in front, where they can be seen.
+class Stand {
+  constructor(stage, plan) {
+    this.stage = stage; Object.assign(this, plan); // outline, top, deep, step (how far apart the lines are), ring
+    this.canvas = document.createElement('canvas'); this.canvas.className = 'under'; stage.canvas.before(this.canvas); this.pen = this.canvas.getContext('2d');
+    this.mid = [0, 1].map(k => (Math.min(...this.outline.map(p => p[k])) + Math.max(...this.outline.map(p => p[k]))) / 2);
+  }
+  // Points in the scene to points on the canvas, dropping whatever is behind the camera
+  flat(points, closed) {
+    const m = this.stage.cam, { w, h } = this, near = this.stage.view.far * .1, P = points.map(p => [0, 1, 3].map(i => m[i] * p[0] + m[i + 4] * p[1] + m[i + 8] * p[2] + m[i + 12])), out = [];
+    P.forEach((a, i) => {
+      if (a[2] > near) out.push(a);
+      const b = P[i + 1] || (closed ? P[0] : null);
+      if (b && (a[2] > near) !== (b[2] > near)) { const k = (near - a[2]) / (b[2] - a[2]); out.push(a.map((v, j) => v + (b[j] - v) * k)); }
+    });
+    return out.map(([x, y, z]) => [(.5 + x / z / 2) * w, (.5 - y / z / 2) * h]);
+  }
+  path(points, closed) { const p = this.pen; p.beginPath(); this.flat(points, closed).forEach(([x, y], i) => i ? p.lineTo(x, y) : p.moveTo(x, y)); if (closed) p.closePath(); }
+  fill(points, color) { this.path(points, true); this.pen.fillStyle = this.pen.strokeStyle = color; this.pen.lineWidth = .7; this.pen.fill(); this.pen.stroke(); }
+  line(points, strength, dash = [], width = 1.1) { this.path(points); const p = this.pen; p.strokeStyle = `rgba(51,41,31,${strength})`; p.lineWidth = width; p.setLineDash(dash); p.stroke(); p.setLineDash([]); }
+  // The outline, moved outward
+  grown(by, z) {
+    const o = this.outline, n = o.length;
+    return o.map((p, i) => {
+      const [a, b] = [o[(i + n - 1) % n], o[(i + 1) % n]], out = (s, e) => { const l = Math.hypot(e[0] - s[0], e[1] - s[1]); return [(e[1] - s[1]) / l, (s[0] - e[0]) / l]; }, u = out(a, p), v = out(p, b), k = by / (1 + u[0] * v[0] + u[1] * v[1]);
+      return [p[0] + (u[0] + v[0]) * k, p[1] + (u[1] + v[1]) * k, z];
+    });
+  }
+  draw(w, h, sharp) {
+    const c = this.canvas, p = this.pen, { outline: o, top, step: s, stage } = this, floor = top - this.deep, W = Math.round(w * sharp), H = Math.round(h * sharp);
+    if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+    this.w = w; this.h = h; p.setTransform(sharp, 0, 0, sharp, 0, 0); p.clearRect(0, 0, w, h); p.lineJoin = p.lineCap = 'round';
+    for (const k of [.9, .6, .3]) this.fill(this.grown(s * k, floor), 'rgba(51,41,31,.05)');
+    if (this.round) {
+      const ring = (r, a = 0, b = 360) => Array.from({ length: Math.ceil((b - a) / 4) + 1 }, (_, i) => { const t = (a + (b - a) * i / Math.ceil((b - a) / 4)) * rad; return [this.mid[0] + Math.cos(t) * r, this.mid[1] + Math.sin(t) * r, floor]; });
+      this.line(ring(this.round + s), .5); this.line(ring(this.round + s * 1.35, 20, 340), .28);
+      for (let a = 0; a < 360; a += 15) { const t = a * rad, r = this.round + s * 1.35, q = k => [this.mid[0] + Math.cos(t) * k, this.mid[1] + Math.sin(t) * k, floor]; this.line([q(r), q(r + s * (a % 45 ? .35 : .9))], a % 45 ? .3 : .5); }
+      for (const a of [0, 90]) for (const e of [1, -1]) { const t = a * rad, q = k => [this.mid[0] + Math.cos(t) * k * e, this.mid[1] + Math.sin(t) * k * e, floor]; this.line([q(this.round + s * 2.6), q(this.round + s * 5)], .34, [5, 5]); }
+    } else {
+      // Two outlines whose lines run past the corners, as if drawn with a ruler, then dashed guides further out
+      [[1, 1.5, .5], [1.5, .8, .3], [3.2, 3, .3, [5, 5]]].forEach(([by, past, strength, dash]) => {
+        const g = this.grown(s * by, floor);
+        g.forEach((a, i) => { const b = g[(i + 1) % g.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]), k = s * (past + (i % 3) * .5) / l, d = [b[0] - a[0], b[1] - a[1]]; this.line([[a[0] - d[0] * k, a[1] - d[1] * k, floor], [b[0] + d[0] * k, b[1] + d[1] * k, floor]], strength, dash); });
+      });
+    }
+    const sides = o.map((a, i) => { const b = o[(i + 1) % o.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return { a, b, out: [(b[1] - a[1]) / l, (a[0] - b[0]) / l] }; }).filter(({ a, out }) => (stage.eye[0] - a[0]) * out[0] + (stage.eye[1] - a[1]) * out[1] > 0);
+    for (const { a, b, out } of sides) { const k = 1 + .32 * Math.max(0, out[0] * stage.right[0] * -1 + out[1] * stage.right[1] * -1); this.fill([[...a, floor], [...b, floor], [...b, top], [...a, top]], `rgb(${[51, 41, 31].map(v => Math.round(v * k))})`); }
+    this.fill(o.map(q => [...q, top]), '#33291f'); this.fill(this.grown(-s * .22, top), '#ddd3c5');
+    if (this.shade) for (let k = 1; k > .3; k -= .07) this.fill(Array.from({ length: 40 }, (_, i) => [Math.cos(i * 9 * rad) * this.shade * k, Math.sin(i * 9 * rad) * this.shade * k * 1.15, top]), 'rgba(51,41,31,.05)');
+    // Which way to drag
+    for (const e of [1, -1]) {
+      const at = (a, r = this.ring) => { const t = (stage.view.yaw + a * e) * rad; return [this.mid[0] + Math.cos(t) * r, this.mid[1] + Math.sin(t) * r, floor]; }, arc = Array.from({ length: 12 }, (_, i) => at(24 + i * 3.2)), end = 24 + 11 * 3.2;
+      this.line(arc, .85, [], 2.6); this.line([at(end - 6, this.ring * 1.045), at(end + .6), at(end - 6, this.ring * .955)], .85, [], 2.6);
+    }
+  }
+}
 
 class Stage {
   constructor(box, data, paint, light) {
@@ -71,7 +135,7 @@ class Stage {
       p.tex = load(sheet, true);
     }
     if (light) { gl.activeTexture(gl.TEXTURE1); load(light, false); gl.activeTexture(gl.TEXTURE0); }
-    gl.uniform1i(this.u('light'), 1); gl.uniform1f(this.u('scale'), data.q); gl.uniform2fv(this.u('lightSize'), data.light || [1, 1]);
+    gl.uniform1i(this.u('light'), 1); gl.uniform1f(this.u('top'), data.lids ? 158 : -1e9); if (data.lids) gl.uniform2fv(this.u('pits'), data.lids.flatMap(l => l.manAt.slice(0, 2))); gl.uniform1f(this.u('scale'), data.q); gl.uniform2fv(this.u('lightSize'), data.light || [1, 1]);
     gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE);
     // The game lists the corners of a model clockwise and those of a level the other way.
     // Get this wrong and you see the inside of the far side instead of the outside of the near one.
@@ -97,7 +161,7 @@ class Stage {
       if (go) { e.preventDefault(); go(); }
     });
   }
-  moved() { cancelAnimationFrame(this.flight); this.draw(); }
+  moved() { this.box.classList.add('played'); cancelAnimationFrame(this.flight); this.draw(); }
   // Glide to a saved camera
   fly(to) {
     cancelAnimationFrame(this.flight); const from = { ...this.view, at: [...this.view.at] }, t0 = performance.now();
@@ -132,7 +196,7 @@ class Stage {
     gl.uniform1i(u('look'), this.shapes ? 2 : data.lids ? 1 : 0); gl.uniform3fv(u('plain'), this.plain);
     for (const p of data.parts) { gl.bindTexture(gl.TEXTURE_2D, p.tex); gl.uniform2f(u('tile'), p.t[2], p.t[3]); gl.uniform1i(u('cut'), p.a); gl.drawElements(gl.TRIANGLES, p.n, gl.UNSIGNED_SHORT, p.i * 2); }
     if (this.shapes) { gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.edges); gl.uniform1i(u('look'), 3); gl.uniform3fv(u('plain'), this.line); gl.drawElements(gl.LINES, this.edgeCount, gl.UNSIGNED_SHORT, 0); }
-    this.after?.();
+    this.stand?.draw(c.clientWidth, c.clientHeight, sharp); this.after?.();
   }
 }
 
@@ -147,8 +211,9 @@ const common = (box, stage) => {
 // ---- The trooper ----
 async function gunman(box) {
   const d = window.STUDY.gunman, s = new Stage(box, d, await picture(box.dataset.paint));
-  s.plain = [.70, .69, .66]; s.line = [.16, .15, .15]; s.shape = .8; s.fov = 26;
-  s.limits = { near: 60, far: 330, low: -12, high: 80 }; s.view = { yaw: -32, pitch: 6, far: 184, at: [0, 0, 36.5] };
+  s.plain = [.70, .69, .66]; s.line = [.16, .15, .15]; s.shape = .95; s.fov = 26;
+  s.limits = { near: 60, far: 360, low: 3, high: 80 }; s.view = { yaw: -32, pitch: 12, far: 226, at: [0, 0, 28.5] };
+  s.stand = new Stand(s, { outline: Array.from({ length: 72 }, (_, i) => [Math.cos(i * 5 * rad) * 25, Math.sin(i * 5 * rad) * 25]), round: 25, top: -.3, deep: 4, step: 3, ring: 39, shade: 13 });
   for (const c of Object.values(d.clips)) c.n = new Int16Array(bytes(c.m).buffer);
   let clip = d.clips.Stand, t = 0, last = 0, run = 0;
   const pose = () => {
@@ -165,8 +230,9 @@ async function gunman(box) {
 // ---- Outpost One ----
 async function outpost(box) {
   const d = window.STUDY.map, [paint, light] = await Promise.all([picture(box.dataset.paint), picture(box.dataset.light)]), s = new Stage(box, d, paint, light);
-  s.plain = [.80, .71, .60]; s.line = [.36, .27, .20]; s.shape = 1.2; s.fov = 34;
+  s.plain = [.80, .71, .60]; s.line = [.36, .27, .20]; s.shape = 1.3; s.fov = 34;
   s.limits = { near: 500, far: 6000, low: 4, high: 89 };
+  s.stand = new Stand(s, { outline: [[-3180, -2028], [-1572, -2028], [-1572, -352], [-3180, -352]], top: 157, deep: 100, step: 62, ring: 1420 });
   const places = window.PLACES; s.view = { ...places.all, at: [...places.all.at] };
   const row = box.querySelector('.clock'), slide = row.querySelector('input'), said = row.querySelector('output'), play = row.querySelector('button'), pins = [...box.querySelectorAll('.pin')];
   let ambush = false, run = 0;
@@ -192,7 +258,7 @@ async function outpost(box) {
 
 // Saved cameras: which way, how high, how far and what they look at
 window.PLACES = {
-  all: { yaw: 45, pitch: 34, far: 3150, at: [-2420, -1130, 190] },
+  all: { yaw: 45, pitch: 32, far: 3700, at: [-2390, -1160, 60] },
   ambush: { yaw: 52, pitch: 47, far: 1560, at: [-2700, -1170, 170] }
 };
 
