@@ -10,6 +10,8 @@ The tank isn't finished, so this page is still growing.
 
 The build steps, rules and tool limits are in [`data.js`](data.js). The rest is in [`index.html`](index.html). There is no build step. Commit a change and the site updates itself.
 
+Browsers can keep an old copy of a file for a while. After changing `style.css`, `data.js` or `app.js`, raise the `?v=` number after their names in `index.html` so nobody gets a mix of old and new.
+
 The agents' standing rules are shared with the trooper: [`gunman-trooper/prompts/AGENTS.md`](../gunman-trooper/prompts/AGENTS.md).
 
 ## Credits

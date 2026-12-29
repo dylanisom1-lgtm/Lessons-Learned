@@ -36,8 +36,8 @@ const STAGES = [
   { name: 'Head and hair', short: 'Head', img: 's11', title: 'One man, not two halves',
     did: 'The face and the uniform had been built apart, so the collar, cap and neck had to meet cleanly. His beard also got simpler versions for when he is far away.',
     why: 'Hair that looks right up close can turn into a black smudge at eight meters. It was checked at five distances, not one.' },
-  { name: 'Walk', short: 'Walk', img: 'walk', video: true, title: 'He walks like he did in 2000',
-    did: 'The original’s own walk, moved onto the new body: the same lean, the same head turns, the same weight on each step. Flip the switch to see the 2000 version at the same moment.',
+  { name: 'Walk', short: 'Walk', img: 'walk_pair', video: true, title: 'He walks like he did in 2000',
+    did: 'The original’s own walk, moved onto the new body: the same lean, the same head turns, the same weight on each step. Switch to the 2000 original and he stays in step.',
     why: 'Stills hide what movement shows. The walk took six versions, and two of the worst faults only appeared from the side.' },
 ];
 

@@ -38,14 +38,15 @@ header p{margin-top:18px;max-width:36ch}
 /* The file holds both walks side by side; the box shows one half */
 .walk video{display:block;width:200%;height:100%;max-width:none;object-fit:fill}
 .walk.old video{transform:translateX(-50%)}
-.walk-ui{position:absolute;left:0;bottom:calc(min(100cqh,136.4cqw) - 42px);display:flex;gap:4px;z-index:3;visibility:hidden}
+/* Hangs below the intro so the other steps don't move when it appears */
+.walk-ui{position:absolute;left:0;top:calc(100% + 26px);display:flex;gap:4px;white-space:nowrap;visibility:hidden}
 .walking .walk-ui{visibility:visible}
-.walk-ui button{border:0;height:42px;background:var(--wool);color:#efeeea;font-weight:600;font-size:16px;display:flex;align-items:center;cursor:pointer}
+.walk-ui button{border:0;height:46px;background:var(--wool);color:#efeeea;font-weight:600;font-size:16px;display:flex;align-items:center;cursor:pointer}
 #swap{padding:4px}
-#swap span{padding:0 9px;height:34px;line-height:34px}
+#swap span{padding:0 12px;height:38px;line-height:38px}
 #swap .on{background:var(--gold);color:var(--ink)}
 #swap:hover span:not(.on){background:#fff2}
-#pause{width:36px;padding:0;justify-content:center}#pause:hover{background:#56545a}
+#pause{width:46px;padding:0;justify-content:center}#pause:hover{background:#56545a}
 #pause svg{width:18px;fill:currentColor}
 .stage{align-self:end;padding-bottom:5vh;max-width:40ch}
 .stage h2{font-size:34px}
@@ -168,6 +169,8 @@ dt{font-weight:600}dd{margin:0}
   body{font-size:16.5px}
   .hero-in{grid-template-columns:minmax(0,1fr);gap:8px}
   .hero header p{font-size:16px}
+  .walk-ui{top:calc(100% + 6px)}
+  .walk-ui button{height:40px}#swap span{height:32px;line-height:32px;font-size:15px}
   .figure{height:50svh;order:1}
   .scrub{order:2;grid-template-columns:44px 1fr 44px;gap:2px}
   .stage{order:3;padding:6px 0 20px;min-height:20em;max-width:none}

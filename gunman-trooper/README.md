@@ -10,6 +10,8 @@ The trooper isn't finished, so this page is still growing.
 
 Nearly all of the content is in [`data.js`](data.js): the build stages, who worked on what, the small tests, the prompt breakdown and the ideas for next time. The "What went wrong" stories are in [`index.html`](index.html). There is no build step. Commit a change and the site updates itself.
 
+Browsers can keep an old copy of a file for a while. After changing `style.css`, `data.js` or `app.js`, raise the `?v=` number after their names in `index.html` so nobody gets a mix of old and new.
+
 To preview it on your own computer, run `python3 -m http.server` in the top folder and open http://localhost:8000/gunman-trooper/.
 
 ## The prompts

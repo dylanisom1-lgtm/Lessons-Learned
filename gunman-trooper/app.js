@@ -10,7 +10,7 @@ $('#ticks').innerHTML = STAGES.map((s, i) => `<li><button type="button" data-i="
 
 // ---- Walk: ours and the original are two halves of one video, so they can never drift apart ----
 const walk = fig.querySelector('.walk'), film = walk.querySelector('video');
-fig.insertAdjacentHTML('beforeend', `<div class="walk-ui"><button type="button" id="swap"><span>2000</span><span>New</span></button><button type="button" id="pause"><svg viewBox="0 0 24 24"><path/></svg></button></div>`);
+$('.hero header').insertAdjacentHTML('beforeend', `<div class="walk-ui"><button type="button" id="swap"><span>2000 original</span><span>New model</span></button><button type="button" id="pause"><svg viewBox="0 0 24 24"><path/></svg></button></div>`);
 const swap = $('#swap'), pause = $('#pause');
 let paused = still;
 const paint = () => {
@@ -36,7 +36,7 @@ const show = i => {
     e.classList.toggle('on', on);
     if (e === walk) { on && !paused ? film.play().catch(() => {}) : film.pause(); } else e.alt = label;
   });
-  fig.classList.toggle('walking', !!s.video);
+  $('.hero').classList.toggle('walking', !!s.video);
   box.querySelector('h2').textContent = s.title;
   box.querySelector('.did').textContent = s.did;
   box.querySelector('.why').textContent = s.why;
