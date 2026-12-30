@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rebuilding a 550-triangle soldier</title>
-<meta name="claude:search" content="An illustrated, interactive walkthrough of rebuilding the trooper from Gunman Chronicles (2000) for Unreal Engine 5 by directing AI agents. Scrub through twelve stages, see which agent held which tool, compare mistakes before and after, and read a real prompt taken apart.">
-<meta name="description" content="How one person with no modeling experience rebuilt a character from Gunman Chronicles (2000) for Unreal Engine 5 by directing AI agents: the stages, the mistakes and the prompts.">
+<meta name="claude:search" content="An illustrated, interactive walkthrough of rebuilding the trooper from Gunman Chronicles (2000) for Unreal Engine 5 by directing AI agents. Scrub through twelve stages, see which agent held which tool, compare mistakes before and after, and see him turn from the 2000 model into the remake.">
+<meta name="description" content="How one person with no modeling experience rebuilt a character from Gunman Chronicles (2000) for Unreal Engine 5 by directing AI agents: the stages, the mistakes and the fixes.">
 <meta property="og:title" content="Rebuilding a 550-triangle soldier">
-<meta property="og:description" content="The stages, the mistakes and the prompts behind an AI-directed game character.">
+<meta property="og:description" content="The stages, the mistakes and the fixes behind an AI-directed game character.">
 <meta property="og:image" content="https://dylanisom1-lgtm.github.io/Lessons-Learned/gunman-trooper/img/share.jpg">
 <link rel="icon" href="../shared/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../shared/fonts.css?v=0ae567d9">
-<link rel="stylesheet" href="style.css?v=762f28fc">
+<link rel="stylesheet" href="style.css?v=445dd89f">
 </head>
 <body>
 
@@ -37,6 +37,17 @@
       </div>
       <button type="button" id="next" aria-label="Next stage"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
     </div>
+  </div>
+</section>
+
+<section class="studio" id="then-and-now">
+  <div class="wrap sweep">
+    <div>
+      <h2>The same man, 26 years apart</h2>
+      <p class="lead">As the line crosses him, the model from 2000 turns into the remake. They walk in step, so he changes in the middle of a stride without missing one.</p>
+      <p class="lead">Both were filmed in Unreal with the same camera and the same lights.</p>
+    </div>
+    <figure class="film"><video src="img/sweep.mp4" poster="img/sweep.webp" muted loop playsinline preload="none" aria-label="The trooper walking toward the camera. A thin line moves across him from right to left and turns the 2000 model into the remake."></video><figcaption><span>Left of the line: the original, 2000</span><span>Right of the line: the remake, 2026</span></figcaption></figure>
   </div>
 </section>
 
@@ -145,19 +156,18 @@
   </div>
 </section>
 
-<section class="leather" id="prompt">
-  <div class="wrap">
-    <h2>Anatomy of a prompt</h2>
-    <p class="lead">These are lines from the real message that fixed the dark leather. Pick a part to see what it’s doing there.</p>
-    <div class="anatomy">
-      <div class="parts" id="parts" role="tablist" aria-label="Parts of the prompt"></div>
-      <div class="page" id="page"></div>
+<section class="studio" id="up-close">
+  <div class="wrap close">
+    <h2>Old and new, up close</h2>
+    <div class="cols">
+      <p>Find the same things on both men: the badge on his cap, the stripes on his sleeves, the medal ribbon and the computer on his wrist. In 2000, each was a small patch of paint. Now each one is something he wears.</p>
+      <p>It isn’t a perfect match. The remake holds his shotgun a little higher, and its metal is a warmer color than the original’s gray-green. The studio lights also make the old face look paler than it was painted.</p>
     </div>
-    <p class="links"><a href="https://github.com/dylanisom1-lgtm/Lessons-Learned/blob/main/gunman-trooper/prompts/trooper_prompts.md">Read every prompt</a> <a href="https://github.com/dylanisom1-lgtm/Lessons-Learned/blob/main/gunman-trooper/prompts/AGENTS.md">Read the agents’ standing rules</a></p>
+    <figure class="film"><figcaption><span>The original, 2000</span><span>The remake, 2026</span></figcaption><video src="img/waist_up.mp4" poster="img/waist_up.webp" muted loop playsinline preload="none" aria-label="The 2000 trooper and the remake side by side from the waist up, walking in step with their shotguns."></video></figure>
   </div>
 </section>
 
-<section class="wool" id="next">
+<section class="leather" id="next-time">
   <div class="wrap">
     <h2>What we’d do differently</h2>
     <p class="lead">The reviewer’s suggestions from the first weeks. Some are now being tried on <a href="../workflow-automation/">a tank</a>, where an AI also took over writing the prompts and checking the work. If you’ve built characters for games, we’d like to hear yours.</p>
@@ -171,9 +181,9 @@
     <div>
       <h2>Where he stands</h2>
       <dl>
-        <div><dt>Done</dt><dd>Shotgun, uniform, face, rig and walk</dd></div>
+        <div><dt>Done</dt><dd>Shotgun, uniform, face, rig, walk and a side-by-side with the original</dd></div>
         <div><dt>Now</dt><dd>Putting the shotgun down and picking it back up</dd></div>
-        <div><dt>Next</dt><dd>A side-by-side with the original, then running and shooting</dd></div>
+        <div><dt>Next</dt><dd>Running and shooting</dd></div>
       </dl>
       <p>Last updated <span id="updated"></span>. This page grows as he does.</p>
     </div>
@@ -181,7 +191,7 @@
   </div>
 </footer>
 
-<script src="data.js?v=9c8cf1d9"></script>
-<script src="app.js?v=f358df4b"></script>
+<script src="data.js?v=4808c4be"></script>
+<script src="app.js?v=48d1aabd"></script>
 </body>
 </html>
