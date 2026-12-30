@@ -84,6 +84,14 @@ header p{margin-top:18px;max-width:36ch}
 .job b{font:700 26px/1.2 "Zilla Slab",serif;display:block;margin-bottom:4px}
 .wool .fine{color:#c4c2bf}
 
+/* The showpiece: the page takes the films' backdrop color, so they show no edges */
+.studio{background:#2e3032;color:#efeeea}
+.sweep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px clamp(28px,5vw,72px);align-items:center;padding-block:clamp(40px,5vw,64px)}
+.sweep video{-webkit-mask:linear-gradient(#0000,#000 6%,#000 95%,#0000);mask:linear-gradient(#0000,#000 6%,#000 95%,#0000)}
+.sweep figcaption,.close figcaption{text-align:center}
+.close{padding-bottom:0}
+.close .film{margin-top:44px}
+
 /* Tests */
 .tests{margin-top:48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 36px}
 .tests img{width:100%;aspect-ratio:16/11;object-fit:cover}
@@ -154,7 +162,7 @@ dt{font-weight:600}dd{margin:0}
   .figure{height:min(64svh,620px)}
   .people{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tests,.slips{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .case,.case.wide,.anatomy,.cols,.foot{grid-template-columns:minmax(0,1fr)}
+  .case,.case.wide,.anatomy,.cols,.foot,.sweep{grid-template-columns:minmax(0,1fr)}
   .flip>:first-child{order:0}
   .parts{display:flex;flex-wrap:wrap;gap:6px}
   .parts button{border-left:0;border-bottom:5px solid #8a5a41;padding:6px 12px;font-size:16px}

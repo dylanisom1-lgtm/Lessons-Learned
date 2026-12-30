@@ -115,7 +115,10 @@ $('#ideas').innerHTML = IDEAS.map(i => `<li><b>${i.t}</b>${i.d}${i.s ? `<i>${i.s
 // ---- Short loops play only while they can be seen ----
 document.querySelectorAll('.film video').forEach(v => {
   if (still) { v.controls = true; return; }
-  v.addEventListener('click', () => v.paused ? v.play() : v.pause());
+  const flip = () => { v.paused ? v.play() : v.pause(); };
+  v.tabIndex = 0;
+  v.addEventListener('click', flip);
+  v.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); } });
   new IntersectionObserver(([e]) => e.isIntersecting ? v.play().catch(() => {}) : v.pause(), { threshold: .3 }).observe(v);
 });
 $('#updated').textContent = UPDATED;
