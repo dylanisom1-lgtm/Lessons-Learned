@@ -87,7 +87,7 @@ document.querySelectorAll('.ba').forEach(el => {
 });
 
 // ---- Faces, always beside the target ----
-const faces = $('#faces'), order = [0, 2, 3, 4, 5];
+const faces = $('#faces'), order = [0, 2, 3, 4, 5, 6];
 faces.innerHTML = `<div><figure><img src="${pic('f1')}" alt="The target face"><figcaption>The target</figcaption></figure><figure><img id="face" alt=""><figcaption id="face-t"></figcaption></figure></div>` +
   order.map(i => `<button type="button" data-i="${i}" aria-pressed="false"><img src="${pic(FACES[i].img)}" alt="">${FACES[i].t}</button>`).join('') + '<p id="face-d" aria-live="polite"></p>';
 const pickFace = i => {
@@ -97,18 +97,6 @@ const pickFace = i => {
 };
 faces.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pickFace(+b.dataset.i); });
 pickFace(2);
-
-// ---- Prompt anatomy ----
-const parts = $('#parts'), page = $('#page');
-parts.innerHTML = REAL_PROMPT.map((p, i) => `<button type="button" role="tab" data-i="${i}" aria-controls="page">${p.k}</button>`).join('');
-page.innerHTML = '<em aria-live="polite"></em>' + REAL_PROMPT.map((p, i) => `<p data-i="${i}">${p.t}</p>`).join('');
-const pickPart = i => {
-  parts.querySelectorAll('button').forEach((b, n) => b.setAttribute('aria-selected', n === i));
-  page.querySelectorAll('p').forEach((b, n) => b.classList.toggle('on', n === i));
-  page.querySelector('em').textContent = REAL_PROMPT[i].n;
-};
-[parts, page].forEach(n => n.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) pickPart(+b.dataset.i); }));
-pickPart(0);
 
 $('#ideas').innerHTML = IDEAS.map(i => `<li><b>${i.t}</b>${i.d}${i.s ? `<i>${i.s}</i>` : ''}</li>`).join('');
 

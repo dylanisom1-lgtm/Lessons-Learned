@@ -86,32 +86,14 @@ const TESTS = [
   { img: 't_level', small: 'A gray mannequin', big: 'judging him in the scene', r: 'The light was matched to the concept art using a dummy, so nobody tuned the sun to flatter him.' },
 ];
 
-const REAL_PROMPT = [
-  { k: 'Say what’s settled', n: 'Opens with what is approved, so the agent does not reopen finished work.',
-    t: 'The import is approved. Before the head goes on, fix one thing: he is too dark, mostly in the black leather and from behind. Work from 08.01 and save as 08.02. Keep every 07.07 and 08.01 file.' },
-  { k: 'Describe it with numbers', n: '“Too dark” is an opinion. “A tenth as bright” can be checked.',
-    t: 'In your comparison pictures the wool, pouch, steel and boots are roughly half as bright as in Blender. The gloves and shoulder straps are far darker than that, down to about a tenth, and so is the pack.' },
-  { k: 'Offer a guess, ask for proof', n: 'The reviewer only sees pictures. The agent can open the files, so it has to test the theory before acting on it.',
-    t: 'My guess is two causes: the level has little light from behind, and Blender’s bright white background was hiding leather that is painted too black. Check that guess first.' },
-  { k: 'Fix the cause first', n: 'Lighting before paint. The other way round would have baked a lighting mistake into his clothes.',
-    t: 'Add soft, neutral side and back light until the card reads within 15% of the front in all four directions. […] With the light fixed, lighten only what is still too dark.' },
-  { k: 'Give a target', n: 'A number the agent can hit and report back.',
-    t: 'Average base color to aim for, in sRGB: straps about 45, gloves about 50 to 55, pack about 60 to 65 and a warm brown.' },
-  { k: 'Fence off the rest', n: 'Without this, a fix in one place tends to drift into others.',
-    t: 'The pouch, boots, belt edges and steel stay as they are. […] Don’t change the shape, UVs, skeleton or head.' },
-  { k: 'Ask for evidence', n: 'Before-and-after pictures from the same camera, so nobody has to take anyone’s word for it.',
-    t: 'Neutral: front, left and back, each as design sheet / 08.01 / 08.02. Close-ups before and after: a glove, a shoulder strap, the pack from behind, the cap.' },
-  { k: 'Stop', n: 'The most useful word in the file. Every stage ends here, and a person looks.',
-    t: 'Save everything. STOP and show me.' },
-];
-
 const FACES = [
   { img: 'f0', t: 'The 2000 face', d: 'Mostly a painted texture.' },
   { img: 'f1', t: 'The target', d: 'A reference sheet to match.' },
   { img: 'f2', t: 'First try', d: 'The prompt listed strong features and never said “keep him human.” He became a caricature.' },
   { img: 'f3', t: 'Second try', d: 'Believable, but asking for “hooded” eyes made him sleepy, and the skin came out too dark and red.' },
   { img: 'f4', t: 'Third try', d: 'A fresh start, blending MetaHuman’s preset faces and adding a custom beard. Thin, arched brows still let him down.' },
-  { img: 'f5', t: 'Now', d: 'Brow positions measured from the target and handed over as a picture.' },
+  { img: 'f5', t: 'Fourth try', d: 'Brow positions measured from the target and handed over as a picture.' },
+  { img: 'f6', t: 'Now', d: 'The same head, scowling under his cap. The scowl is a setting that sits on top of any animation, so it can be turned up or down.' },
 ];
 
 const IDEAS = [
